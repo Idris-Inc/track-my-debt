@@ -1,7 +1,13 @@
 import { useState, useRef } from 'react';
 import { toast } from 'sonner';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { Search, Filter, Upload, Plus } from 'lucide-react';
+import { Search, Filter, Upload, Plus, MoreHorizontal, Eye, Phone, DollarSign, FileText, Sparkles, Trash2 } from 'lucide-react';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
+import AddDebtorDialog from '@/components/debtors/AddDebtorDialog';
+import LogActivityDialog from '@/components/debtors/LogActivityDialog';
+import RecordPaymentDialog from '@/components/debtors/RecordPaymentDialog';
+import type { Debtor } from '@/data/debtors';
 import { formatCurrency, getStatusColor, DebtorStatus } from '@/data/debtors';
 import { useStore } from '@/data/store';
 
@@ -10,7 +16,7 @@ export default function DebtorsPage() {
   const [search, setSearch] = useState(params.get('q') ?? '');
   const [statusFilter, setStatusFilter] = useState<DebtorStatus | 'all'>('all');
   const navigate = useNavigate();
-  const { debtors: sampleDebtors, addDebtors } = useStore();
+  const { debtors: sampleDebtors, addDebtors, deleteDebtor } = useStore();
   const fileRef = useRef<HTMLInputElement>(null);
   const importCsv = async (f?: File) => {
     if (!f) return;
@@ -20,13 +26,10 @@ export default function DebtorsPage() {
     const rows = lines.map(l => l.split(',')).map(r => ({ name: col(r, 'name'), contact: col(r, 'contact') || col(r, 'phone'), balance: Number(col(r, 'balance').replace(/[^0-9.]/g, '')) || 0, currency: 'TZS', reason: col(r, 'reason') || '—', status: 'unreached' as const, registeredDate: new Date().toISOString().slice(0, 10) })).filter(r => r.name);
     addDebtors(rows); toast.success(`Imported ${rows.length} debtors`);
   };
-  const addOne = () => {
-    const name = window.prompt('Debtor name:'); if (!name) return;
-    const contact = window.prompt('Phone:') || ''; const balance = Number(window.prompt('Balance (TZS):') || 0);
-    const reason = window.prompt('Reason:') || '—';
-    addDebtors([{ name, contact, balance, currency: 'TZS', reason, status: 'unreached', registeredDate: new Date().toISOString().slice(0, 10) }]);
-    toast.success('Debtor added');
-  };
+  const [addOpen, setAddOpen] = useState(false);
+  const [logFor, setLogFor] = useState<Debtor | null>(null);
+  const [payFor, setPayFor] = useState<Debtor | null>(null);
+  const [delFor, setDelFor] = useState<Debtor | null>(null);
 
   const filtered = sampleDebtors.filter(d => {
     const matchesSearch = d.name.toLowerCase().includes(search.toLowerCase()) ||
@@ -48,7 +51,7 @@ export default function DebtorsPage() {
           <button onClick={() => fileRef.current?.click()} title="CSV with columns: name, contact, balance, reason" className="flex items-center gap-2 px-4 py-2 bg-muted text-foreground rounded-lg text-sm hover:bg-muted/80 transition-colors">
             <Upload className="w-4 h-4" /> Import
           </button>
-          <button onClick={addOne} className="flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-lg text-sm font-medium hover:bg-primary/90 transition-colors">
+          <button onClick={() => setAddOpen(true)} className="flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-lg text-sm font-medium hover:bg-primary/90 transition-colors">
             <Plus className="w-4 h-4" /> Add Debtor
           </button>
         </div>
@@ -96,6 +99,7 @@ export default function DebtorsPage() {
               <th className="text-left text-xs text-muted-foreground font-medium py-3 px-4">Reason</th>
               <th className="text-left text-xs text-muted-foreground font-medium py-3 px-4">Status</th>
               <th className="text-left text-xs text-muted-foreground font-medium py-3 px-4">Last Contact</th>
+              <th className="w-12 py-3 px-4"><span className="sr-only">Actions</span></th>
             </tr>
           </thead>
           <tbody>
@@ -117,6 +121,23 @@ export default function DebtorsPage() {
                   </span>
                 </td>
                 <td className="py-3 px-4 text-sm text-muted-foreground">{debtor.lastContact || '—'}</td>
+                <td className="py-2 px-4" onClick={e => e.stopPropagation()}>
+                  <DropdownMenu>
+                    <DropdownMenuTrigger aria-label={`Actions for ${debtor.name}`} className="p-2 rounded-lg hover:bg-muted text-muted-foreground hover:text-foreground">
+                      <MoreHorizontal className="w-4 h-4" />
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end" className="w-48">
+                      <DropdownMenuItem onClick={() => navigate(`/debtors/${debtor.id}`)}><Eye className="w-4 h-4 mr-2" /> View profile</DropdownMenuItem>
+                      <DropdownMenuItem onClick={() => navigate(`/debtors/${debtor.id}`)}><Sparkles className="w-4 h-4 mr-2" /> AI next action</DropdownMenuItem>
+                      <DropdownMenuItem onClick={() => setLogFor(debtor)}><Phone className="w-4 h-4 mr-2" /> Log activity</DropdownMenuItem>
+                      <DropdownMenuItem onClick={() => setPayFor(debtor)}><DollarSign className="w-4 h-4 mr-2" /> Record payment</DropdownMenuItem>
+                      <DropdownMenuItem onClick={() => navigate('/letters')}><FileText className="w-4 h-4 mr-2" /> Generate letter</DropdownMenuItem>
+                      <DropdownMenuItem asChild><a href={`tel:${debtor.contact}`}><Phone className="w-4 h-4 mr-2" /> Call {debtor.contact}</a></DropdownMenuItem>
+                      <DropdownMenuSeparator />
+                      <DropdownMenuItem onClick={() => setDelFor(debtor)} className="text-destructive focus:text-destructive"><Trash2 className="w-4 h-4 mr-2" /> Delete</DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                </td>
               </tr>
             ))}
           </tbody>
@@ -125,6 +146,21 @@ export default function DebtorsPage() {
           <div className="p-12 text-center text-muted-foreground">No debtors found matching your criteria.</div>
         )}
       </div>
+      <AddDebtorDialog open={addOpen} onOpenChange={setAddOpen} />
+      <LogActivityDialog debtor={logFor} open={!!logFor} onOpenChange={o => !o && setLogFor(null)} />
+      <RecordPaymentDialog debtor={payFor} open={!!payFor} onOpenChange={o => !o && setPayFor(null)} />
+      <AlertDialog open={!!delFor} onOpenChange={o => !o && setDelFor(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Delete {delFor?.name}?</AlertDialogTitle>
+            <AlertDialogDescription>This removes the debtor and their activity history. This can't be undone.</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={() => { if (delFor) { deleteDebtor(delFor.id); toast.success('Debtor deleted'); } setDelFor(null); }}>Delete</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }
