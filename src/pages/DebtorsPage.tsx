@@ -1,12 +1,14 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Search, Filter, Upload, Plus } from 'lucide-react';
-import { sampleDebtors, formatCurrency, getStatusColor, DebtorStatus } from '@/data/debtors';
+import { formatCurrency, getStatusColor, DebtorStatus } from '@/data/debtors';
+import { useStore } from '@/data/store';
 
 export default function DebtorsPage() {
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<DebtorStatus | 'all'>('all');
   const navigate = useNavigate();
+  const { debtors: sampleDebtors } = useStore();
 
   const filtered = sampleDebtors.filter(d => {
     const matchesSearch = d.name.toLowerCase().includes(search.toLowerCase()) ||

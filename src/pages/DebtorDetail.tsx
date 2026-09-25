@@ -1,10 +1,12 @@
 import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Phone, MapPin, Mail, Building, CreditCard, Calendar, FileText, DollarSign, AlertTriangle } from 'lucide-react';
-import { sampleDebtors, formatCurrency, getStatusColor } from '@/data/debtors';
+import { formatCurrency, getStatusColor } from '@/data/debtors';
+import { useStore } from '@/data/store';
 
 export default function DebtorDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const { debtors: sampleDebtors } = useStore();
   const debtor = sampleDebtors.find(d => d.id === id);
 
   if (!debtor) {
