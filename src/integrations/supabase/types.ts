@@ -14,16 +14,296 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      activities: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          date: string
+          debtor_id: string
+          description: string
+          id: string
+          outcome: string | null
+          type: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          date?: string
+          debtor_id: string
+          description?: string
+          id?: string
+          outcome?: string | null
+          type: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          date?: string
+          debtor_id?: string
+          description?: string
+          id?: string
+          outcome?: string | null
+          type?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "activities_debtor_id_fkey"
+            columns: ["debtor_id"]
+            isOneToOne: false
+            referencedRelation: "debtors"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      debtors: {
+        Row: {
+          address: string | null
+          assigned_to: string | null
+          balance: number
+          contact: string
+          created_at: string
+          currency: string
+          customer_code: string | null
+          employer: string | null
+          id: string
+          id_number: string | null
+          last_contact: string | null
+          name: string
+          reason: string
+          ref_number: string
+          registered_date: string
+          repayment_plan: Json | null
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          address?: string | null
+          assigned_to?: string | null
+          balance?: number
+          contact?: string
+          created_at?: string
+          currency?: string
+          customer_code?: string | null
+          employer?: string | null
+          id?: string
+          id_number?: string | null
+          last_contact?: string | null
+          name: string
+          reason?: string
+          ref_number: string
+          registered_date?: string
+          repayment_plan?: Json | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          address?: string | null
+          assigned_to?: string | null
+          balance?: number
+          contact?: string
+          created_at?: string
+          currency?: string
+          customer_code?: string | null
+          employer?: string | null
+          id?: string
+          id_number?: string | null
+          last_contact?: string | null
+          name?: string
+          reason?: string
+          ref_number?: string
+          registered_date?: string
+          repayment_plan?: Json | null
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      letters: {
+        Row: {
+          body: string
+          channel: string | null
+          created_at: string
+          created_by: string | null
+          debtor_id: string
+          delivered_at: string | null
+          id: string
+          language: string
+          sent_at: string | null
+          status: string
+          template: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          body: string
+          channel?: string | null
+          created_at?: string
+          created_by?: string | null
+          debtor_id: string
+          delivered_at?: string | null
+          id?: string
+          language?: string
+          sent_at?: string | null
+          status?: string
+          template: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          body?: string
+          channel?: string | null
+          created_at?: string
+          created_by?: string | null
+          debtor_id?: string
+          delivered_at?: string | null
+          id?: string
+          language?: string
+          sent_at?: string | null
+          status?: string
+          template?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "letters_debtor_id_fkey"
+            columns: ["debtor_id"]
+            isOneToOne: false
+            referencedRelation: "debtors"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      org_settings: {
+        Row: {
+          address: string
+          company: string
+          email: string
+          id: number
+          phone: string
+          signatory: string
+          updated_at: string
+        }
+        Insert: {
+          address?: string
+          company?: string
+          email?: string
+          id?: number
+          phone?: string
+          signatory?: string
+          updated_at?: string
+        }
+        Update: {
+          address?: string
+          company?: string
+          email?: string
+          id?: number
+          phone?: string
+          signatory?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      payments: {
+        Row: {
+          amount: number
+          created_at: string
+          created_by: string | null
+          date: string
+          debtor_id: string
+          id: string
+          method: string
+          reference: string
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          created_by?: string | null
+          date?: string
+          debtor_id: string
+          id?: string
+          method: string
+          reference?: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          created_by?: string | null
+          date?: string
+          debtor_id?: string
+          id?: string
+          method?: string
+          reference?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payments_debtor_id_fkey"
+            columns: ["debtor_id"]
+            isOneToOne: false
+            referencedRelation: "debtors"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          email: string
+          full_name: string
+          id: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          email?: string
+          full_name?: string
+          id: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          full_name?: string
+          id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      can_access_debtor: { Args: { _debtor: string }; Returns: boolean }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+      is_staff: { Args: { _user_id: string }; Returns: boolean }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "supervisor" | "collector"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +430,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "supervisor", "collector"],
+    },
   },
 } as const
