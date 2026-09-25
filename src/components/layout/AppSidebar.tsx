@@ -3,9 +3,8 @@ import {
   LayoutDashboard, Users, FileText, CreditCard, BarChart3,
   Settings, Zap, ChevronLeft, ChevronRight
 } from 'lucide-react';
-import { useState } from 'react';
 
-const navItems = [
+export const navItems = [
   { to: '/', icon: LayoutDashboard, label: 'Dashboard' },
   { to: '/debtors', icon: Users, label: 'Debtors' },
   { to: '/letters', icon: FileText, label: 'Letters' },
@@ -14,12 +13,11 @@ const navItems = [
   { to: '/settings', icon: Settings, label: 'Settings' },
 ];
 
-export default function AppSidebar() {
-  const [collapsed, setCollapsed] = useState(false);
+export default function AppSidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: () => void }) {
   const location = useLocation();
 
   return (
-    <aside className={`fixed left-0 top-0 h-screen bg-sidebar border-r border-sidebar-border flex flex-col z-50 transition-all duration-300 ${collapsed ? 'w-16' : 'w-60'}`}>
+    <aside className={`fixed left-0 top-0 h-screen bg-sidebar border-r border-sidebar-border hidden md:flex flex-col z-50 transition-all duration-300 ${collapsed ? 'w-16' : 'w-60'}`}>
       {/* Logo */}
       <div className="h-16 flex items-center px-4 border-b border-sidebar-border gap-2">
         <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center shrink-0">
@@ -51,7 +49,7 @@ export default function AppSidebar() {
 
       {/* Collapse toggle */}
       <button
-        onClick={() => setCollapsed(!collapsed)}
+        onClick={onToggle}
         className="m-2 p-2 rounded-lg text-sidebar-foreground hover:bg-sidebar-accent transition-colors"
       >
         {collapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}

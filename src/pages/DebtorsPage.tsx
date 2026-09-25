@@ -1,12 +1,13 @@
 import { useState, useRef } from 'react';
 import { toast } from 'sonner';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Search, Filter, Upload, Plus } from 'lucide-react';
 import { formatCurrency, getStatusColor, DebtorStatus } from '@/data/debtors';
 import { useStore } from '@/data/store';
 
 export default function DebtorsPage() {
-  const [search, setSearch] = useState('');
+  const [params] = useSearchParams();
+  const [search, setSearch] = useState(params.get('q') ?? '');
   const [statusFilter, setStatusFilter] = useState<DebtorStatus | 'all'>('all');
   const navigate = useNavigate();
   const { debtors: sampleDebtors, addDebtors } = useStore();
@@ -37,7 +38,7 @@ export default function DebtorsPage() {
 
   return (
     <div className="space-y-6 animate-fade-in">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold text-foreground">Debtors</h1>
           <p className="text-muted-foreground text-sm mt-1">{sampleDebtors.length} registered debtors</p>
@@ -65,7 +66,7 @@ export default function DebtorsPage() {
             className="w-full bg-muted rounded-lg pl-10 pr-4 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary"
           />
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 overflow-x-auto pb-1">
           <Filter className="w-4 h-4 text-muted-foreground" />
           {(['all', 'unreached', 'contacted', 'negotiated', 'paying', 'defaulted'] as const).map(status => (
             <button
