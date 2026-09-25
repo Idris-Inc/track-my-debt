@@ -1,20 +1,21 @@
 import { TrendingUp, TrendingDown, Users, DollarSign, Phone, AlertTriangle } from 'lucide-react';
-import { sampleDebtors, formatCurrency, getStatusColor } from '@/data/debtors';
+import { formatCurrency, getStatusColor } from '@/data/debtors';
+import { useStore } from '@/data/store';
 import { useNavigate } from 'react-router-dom';
-
-const totalDebt = sampleDebtors.reduce((sum, d) => sum + d.balance, 0);
-const totalRecovered = 50000;
-const recoveryRate = ((totalRecovered / (totalDebt + totalRecovered)) * 100).toFixed(1);
-
-const stats = [
-  { label: 'Total Outstanding', value: formatCurrency(totalDebt), icon: DollarSign, trend: '-2.3%', trendUp: false, color: 'text-destructive' },
-  { label: 'Total Recovered', value: formatCurrency(totalRecovered), icon: TrendingUp, trend: '+12.5%', trendUp: true, color: 'text-success' },
-  { label: 'Active Cases', value: sampleDebtors.length.toString(), icon: Users, trend: '+3', trendUp: false, color: 'text-info' },
-  { label: 'Recovery Rate', value: `${recoveryRate}%`, icon: TrendingUp, trend: '+1.8%', trendUp: true, color: 'text-warning' },
-];
 
 export default function Dashboard() {
   const navigate = useNavigate();
+  const { debtors: sampleDebtors, payments } = useStore();
+const totalDebt = sampleDebtors.reduce((sum, d) => sum + d.balance, 0);
+  const totalRecovered = payments.reduce((s, p) => s + p.amount, 0);
+  const recoveryRate = ((totalRecovered / (totalDebt + totalRecovered)) * 100).toFixed(1);
+  
+  const stats = [
+    { label: 'Total Outstanding', value: formatCurrency(totalDebt), icon: DollarSign, trend: '-2.3%', trendUp: false, color: 'text-destructive' },
+    { label: 'Total Recovered', value: formatCurrency(totalRecovered), icon: TrendingUp, trend: '+12.5%', trendUp: true, color: 'text-success' },
+    { label: 'Active Cases', value: sampleDebtors.length.toString(), icon: Users, trend: '+3', trendUp: false, color: 'text-info' },
+    { label: 'Recovery Rate', value: `${recoveryRate}%`, icon: TrendingUp, trend: '+1.8%', trendUp: true, color: 'text-warning' },
+  ];
 
   return (
     <div className="space-y-6 animate-fade-in">
