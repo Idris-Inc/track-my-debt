@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
+import { toast } from 'sonner';
 import { useNavigate } from 'react-router-dom';
 import { Search, Filter, Upload, Plus } from 'lucide-react';
 import { formatCurrency, getStatusColor, DebtorStatus } from '@/data/debtors';
@@ -8,7 +9,23 @@ export default function DebtorsPage() {
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<DebtorStatus | 'all'>('all');
   const navigate = useNavigate();
-  const { debtors: sampleDebtors } = useStore();
+  const { debtors: sampleDebtors, addDebtors } = useStore();
+  const fileRef = useRef<HTMLInputElement>(null);
+  const importCsv = async (f?: File) => {
+    if (!f) return;
+    const lines = (await f.text()).split(/\r?\n/).filter(Boolean);
+    const head = lines.shift()!.toLowerCase().split(',').map(h => h.trim());
+    const col = (row: string[], k: string) => row[head.findIndex(h => h.includes(k))]?.trim() ?? '';
+    const rows = lines.map(l => l.split(',')).map(r => ({ name: col(r, 'name'), contact: col(r, 'contact') || col(r, 'phone'), balance: Number(col(r, 'balance').replace(/[^0-9.]/g, '')) || 0, currency: 'TZS', reason: col(r, 'reason') || '—', status: 'unreached' as const, registeredDate: new Date().toISOString().slice(0, 10) })).filter(r => r.name);
+    addDebtors(rows); toast.success(`Imported ${rows.length} debtors`);
+  };
+  const addOne = () => {
+    const name = window.prompt('Debtor name:'); if (!name) return;
+    const contact = window.prompt('Phone:') || ''; const balance = Number(window.prompt('Balance (TZS):') || 0);
+    const reason = window.prompt('Reason:') || '—';
+    addDebtors([{ name, contact, balance, currency: 'TZS', reason, status: 'unreached', registeredDate: new Date().toISOString().slice(0, 10) }]);
+    toast.success('Debtor added');
+  };
 
   const filtered = sampleDebtors.filter(d => {
     const matchesSearch = d.name.toLowerCase().includes(search.toLowerCase()) ||
@@ -26,10 +43,11 @@ export default function DebtorsPage() {
           <p className="text-muted-foreground text-sm mt-1">{sampleDebtors.length} registered debtors</p>
         </div>
         <div className="flex gap-2">
-          <button className="flex items-center gap-2 px-4 py-2 bg-muted text-foreground rounded-lg text-sm hover:bg-muted/80 transition-colors">
+          <input ref={fileRef} type="file" accept=".csv" hidden onChange={e => importCsv(e.target.files?.[0])} />
+          <button onClick={() => fileRef.current?.click()} title="CSV with columns: name, contact, balance, reason" className="flex items-center gap-2 px-4 py-2 bg-muted text-foreground rounded-lg text-sm hover:bg-muted/80 transition-colors">
             <Upload className="w-4 h-4" /> Import
           </button>
-          <button className="flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-lg text-sm font-medium hover:bg-primary/90 transition-colors">
+          <button onClick={addOne} className="flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-lg text-sm font-medium hover:bg-primary/90 transition-colors">
             <Plus className="w-4 h-4" /> Add Debtor
           </button>
         </div>
