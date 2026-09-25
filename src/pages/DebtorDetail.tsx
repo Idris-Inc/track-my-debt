@@ -1,10 +1,12 @@
 import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Phone, MapPin, Mail, Building, CreditCard, Calendar, FileText, DollarSign, AlertTriangle } from 'lucide-react';
-import { sampleDebtors, formatCurrency, getStatusColor } from '@/data/debtors';
+import { formatCurrency, getStatusColor } from '@/data/debtors';
+import { useStore } from '@/data/store';
 
 export default function DebtorDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const { debtors: sampleDebtors, addActivity } = useStore();
   const debtor = sampleDebtors.find(d => d.id === id);
 
   if (!debtor) {
@@ -53,10 +55,10 @@ export default function DebtorDetail() {
           <p className="text-muted-foreground text-sm mt-0.5 font-mono">{debtor.refNumber}</p>
         </div>
         <div className="flex gap-2">
-          <button className="flex items-center gap-2 px-4 py-2 bg-muted text-foreground rounded-lg text-sm hover:bg-muted/80 transition-colors">
+          <button onClick={() => navigate('/letters')} className="flex items-center gap-2 px-4 py-2 bg-muted text-foreground rounded-lg text-sm hover:bg-muted/80 transition-colors">
             <FileText className="w-4 h-4" /> Generate Letter
           </button>
-          <button className="flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-lg text-sm font-medium hover:bg-primary/90 transition-colors">
+          <button onClick={() => { const desc = window.prompt('Describe the call/visit:'); if (!desc) return; const outcome = window.prompt('Outcome (optional):') || undefined; addActivity(debtor.id, { type: 'call', date: new Date().toISOString().slice(0, 10), description: desc, outcome }, debtor.status === 'unreached' ? 'contacted' : undefined); }} className="flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-lg text-sm font-medium hover:bg-primary/90 transition-colors">
             <Phone className="w-4 h-4" /> Log Activity
           </button>
         </div>
@@ -127,7 +129,7 @@ export default function DebtorDetail() {
           <div className="relative">
             <div className="absolute left-4 top-0 bottom-0 w-px bg-border" />
             <div className="space-y-6">
-              {debtor.activities
+              {[...debtor.activities]
                 .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
                 .map((activity, i) => (
                   <div key={activity.id} className="relative pl-12 animate-slide-in" style={{ animationDelay: `${i * 100}ms` }}>

@@ -7,13 +7,18 @@ import AppLayout from "./components/layout/AppLayout";
 import Dashboard from "./pages/Dashboard";
 import DebtorsPage from "./pages/DebtorsPage";
 import DebtorDetail from "./pages/DebtorDetail";
-import PlaceholderPage from "./pages/PlaceholderPage";
+import LettersPage from "./pages/LettersPage";
+import PaymentsPage from "./pages/PaymentsPage";
+import ReportsPage from "./pages/ReportsPage";
+import SettingsPage from "./pages/SettingsPage";
+import { StoreProvider } from "./data/store";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
+    <StoreProvider>
     <TooltipProvider>
       <Toaster />
       <Sonner />
@@ -23,15 +28,16 @@ const App = () => (
             <Route path="/" element={<Dashboard />} />
             <Route path="/debtors" element={<DebtorsPage />} />
             <Route path="/debtors/:id" element={<DebtorDetail />} />
-            <Route path="/letters" element={<PlaceholderPage title="Letter Generation" />} />
-            <Route path="/payments" element={<PlaceholderPage title="Payments" />} />
-            <Route path="/reports" element={<PlaceholderPage title="Reports & Analytics" />} />
-            <Route path="/settings" element={<PlaceholderPage title="Settings" />} />
+            <Route path="/letters" element={<LettersPage />} />
+            <Route path="/payments" element={<PaymentsPage />} />
+            <Route path="/reports" element={<ReportsPage />} />
+            <Route path="/settings" element={<SettingsPage />} />
           </Route>
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
     </TooltipProvider>
+    </StoreProvider>
   </QueryClientProvider>
 );
 
