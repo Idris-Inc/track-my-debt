@@ -29,6 +29,8 @@ interface Store {
   addActivity: (debtorId: string, a: Omit<Activity, 'id'>, status?: DebtorStatus) => void;
   addPayment: (p: Omit<Payment, 'id'>) => void;
   updateSettings: (s: Settings) => void;
+  updateDebtor: (id: string, patch: Partial<Debtor>) => void;
+  deleteDebtor: (id: string) => void;
   addMember: (m: Omit<TeamMember, 'id'>) => void;
   removeMember: (id: string) => void;
 }
@@ -88,6 +90,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     <Ctx.Provider value={{
       debtors, payments, settings, team, addDebtors, addActivity, addPayment,
       updateSettings: setSettings,
+      updateDebtor: (id, patch) => setDebtors(p => p.map(d => d.id === id ? { ...d, ...patch } : d)),
+      deleteDebtor: id => setDebtors(p => p.filter(d => d.id !== id)),
       addMember: m => setTeam(t => [...t, { ...m, id: uid() }]),
       removeMember: id => setTeam(t => t.filter(m => m.id !== id)),
     }}>{children}</Ctx.Provider>
