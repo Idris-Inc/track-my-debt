@@ -36,7 +36,7 @@ export default function AppLayout() {
             </div>
           </div>
         </header>
-        <main className="p-4 md:p-8 pb-24 md:pb-8 max-w-[1400px] mx-auto [&_table]:min-w-[640px] [&_.glass-card:has(table)]:overflow-x-auto">
+        <main className="p-4 md:p-8 pb-24 md:pb-8 max-w-[1400px] mx-auto [&_table]:min-w-[640px] [&_td]:whitespace-nowrap [&_.glass-card:has(table)]:overflow-x-auto">
           <Outlet />
         </main>
       </div>
