@@ -12,6 +12,7 @@ import PaymentsPage from "./pages/PaymentsPage";
 import ReportsPage from "./pages/ReportsPage";
 import SettingsPage from "./pages/SettingsPage";
 import { StoreProvider } from "./data/store";
+import FieldSite from "./pages/FieldSite";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -24,8 +25,9 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <Routes>
+          <Route path="/" element={<FieldSite />} />
           <Route element={<AppLayout />}>
-            <Route path="/" element={<Dashboard />} />
+            <Route path="/app" element={<Dashboard />} />
             <Route path="/debtors" element={<DebtorsPage />} />
             <Route path="/debtors/:id" element={<DebtorDetail />} />
             <Route path="/letters" element={<LettersPage />} />

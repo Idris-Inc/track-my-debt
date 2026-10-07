@@ -5,7 +5,7 @@ import {
 } from 'lucide-react';
 
 export const navItems = [
-  { to: '/', icon: LayoutDashboard, label: 'Dashboard' },
+  { to: '/app', icon: LayoutDashboard, label: 'Dashboard' },
   { to: '/debtors', icon: Users, label: 'Debtors' },
   { to: '/letters', icon: FileText, label: 'Letters' },
   { to: '/payments', icon: CreditCard, label: 'Payments' },

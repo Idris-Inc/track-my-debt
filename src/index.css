@@ -1,8 +1,9 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 
 @layer base {
   :root {
@@ -104,3 +105,28 @@
 .animate-slide-in {
   animation: slide-in-right 0.3s ease-out forwards;
 }
+
+/* East Coastal Tanzania Field site theme (scoped) */
+.ectf {
+  --background: 40 33% 97%;
+  --foreground: 200 45% 12%;
+  --card: 0 0% 100%;
+  --card-foreground: 200 45% 12%;
+  --primary: 192 70% 24%;
+  --primary-foreground: 40 33% 97%;
+  --secondary: 38 60% 90%;
+  --secondary-foreground: 200 45% 12%;
+  --muted: 40 25% 92%;
+  --muted-foreground: 200 15% 38%;
+  --accent: 16 78% 56%;
+  --accent-foreground: 0 0% 100%;
+  --border: 40 20% 86%;
+  --ring: 192 70% 24%;
+  --ocean-deep: 198 62% 14%;
+  font-family: 'Manrope', system-ui, sans-serif;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+.ectf .font-display { font-family: 'Fraunces', Georgia, serif; letter-spacing: -0.02em; }
+.ectf .bg-ocean { background: hsl(var(--ocean-deep)); }
+.ectf .hero-shade { background: linear-gradient(180deg, hsl(var(--ocean-deep) / 0.25) 0%, hsl(var(--ocean-deep) / 0.85) 100%); }
