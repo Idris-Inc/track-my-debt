@@ -1,7 +1,7 @@
 # Roadmap
 
 ## Active
-- [ ] East Coastal Tanzania Field (ECTF) website: modern church conference site on the home page
+- [x] East Coastal Tanzania Field website on the home page (needs real contacts, stats, news, logo)
 
 ## Pending: LLEKTA AI debt app (paused by user, all reachable at /app)
 - [x] Database tables, roles and access rules created (admin / supervisor / collector)
