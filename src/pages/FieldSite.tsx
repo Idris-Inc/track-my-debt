@@ -123,9 +123,9 @@ export default function FieldSite() {
             </div>
             <a href="#" className="inline-flex items-center gap-2 font-semibold text-primary">All news <ArrowRight className="w-4 h-4" /></a>
           </div>
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-2 gap-8">
             {news.map((n, i) => (
-              <article key={n.title} className={`group bg-card rounded-3xl overflow-hidden border border-border ${i === 0 ? 'md:col-span-3 md:grid md:grid-cols-2' : ''}`}>
+              <article key={n.title} className={`group bg-card rounded-3xl overflow-hidden border border-border ${i === 0 ? 'md:col-span-2 md:grid md:grid-cols-2' : ''}`}>
                 <div className="overflow-hidden"><img src={n.img} alt={n.title} loading="lazy" width={1024} height={768} className={`w-full object-cover group-hover:scale-105 transition-transform duration-700 ${i === 0 ? 'h-72 md:h-full' : 'h-56'}`} /></div>
                 <div className={`p-7 ${i === 0 ? 'md:p-12 md:flex md:flex-col md:justify-center' : ''}`}>
                   <div className="flex items-center gap-3 text-xs"><span className="px-3 py-1 rounded-full bg-primary text-primary-foreground font-semibold">{n.tag}</span><span className="text-muted-foreground">{n.date}</span></div>
@@ -185,7 +185,7 @@ export default function FieldSite() {
 
       {/* Give */}
       <section id="give" className="max-w-7xl mx-auto px-5 md:px-8 py-24">
-        <div className="rounded-[2rem] bg-accent text-accent-foreground p-10 md:p-16 grid md:grid-cols-3 gap-8 items-center">
+        <div className="rounded-[2rem] bg-accent text-accent-foreground p-10 md:p-16 grid md:grid-cols-2 gap-8 items-center">
           <div className="md:col-span-2">
             <h2 className="font-display text-4xl md:text-5xl font-semibold leading-tight">Your faithful giving carries the gospel further.</h2>
             <p className="mt-4 opacity-90 max-w-xl">Return tithe and offerings securely by mobile money or bank transfer.</p>
