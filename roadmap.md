@@ -1,7 +1,9 @@
 # Roadmap
 
 ## Active
-- [x] East Coastal Tanzania Field website on the home page (needs real contacts, stats, news, logo)
+- [x] Church website on the home page (needs real contacts, stats, news, logo)
+- [x] Correct church name to East-Coastal Tanzania Field (ECF)
+- [ ] Modernize church website design using General Conference SDA fonts (awaiting visual direction)
 
 ## Pending: LLEKTA AI debt app (paused by user, all reachable at /app)
 - [x] Database tables, roles and access rules created (admin / supervisor / collector)
