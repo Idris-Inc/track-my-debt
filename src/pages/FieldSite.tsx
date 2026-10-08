@@ -48,7 +48,7 @@ export default function FieldSite() {
           <a href="#" className="flex items-center gap-3">
             <span className="w-10 h-10 rounded-full border border-primary-foreground/60 grid place-items-center font-display text-lg">E</span>
             <span className="leading-tight">
-              <span className="block font-display text-lg font-semibold">East Coastal Tanzania Field</span>
+              <span className="block font-display text-lg font-semibold">East-Coastal Tanzania Field (ECF)</span>
               <span className="block text-[11px] uppercase tracking-[0.2em] opacity-80">Seventh-day Adventist Church</span>
             </span>
           </a>
@@ -99,7 +99,7 @@ export default function FieldSite() {
         <div className="lg:col-span-5">
           <p className="text-accent font-semibold uppercase tracking-[0.2em] text-xs">Our mission</p>
           <h2 className="font-display text-4xl md:text-5xl font-semibold mt-4 leading-tight">Making disciples who reflect Christ in every coastal town.</h2>
-          <p className="mt-6 text-muted-foreground leading-relaxed">The East Coastal Tanzania Field serves members across Dar es Salaam, Pwani, Tanga, Lindi and Mtwara. Together we worship on the Sabbath, care for our communities and prepare for the soon return of Jesus.</p>
+          <p className="mt-6 text-muted-foreground leading-relaxed">The East-Coastal Tanzania Field serves members across Dar es Salaam, Pwani, Tanga, Lindi and Mtwara. Together we worship on the Sabbath, care for our communities and prepare for the soon return of Jesus.</p>
           <dl className="mt-10 grid grid-cols-3 gap-6">
             {[['150+', 'Churches'], ['48k', 'Members'], ['5', 'Regions']].map(([n, l]) => (
               <div key={l}><dt className="font-display text-4xl font-semibold text-primary">{n}</dt><dd className="text-sm text-muted-foreground mt-1">{l}</dd></div>
@@ -198,7 +198,7 @@ export default function FieldSite() {
       <footer id="churches" className="bg-ocean text-primary-foreground">
         <div className="max-w-7xl mx-auto px-5 md:px-8 py-16 grid md:grid-cols-4 gap-10 text-sm">
           <div className="md:col-span-2">
-            <p className="font-display text-2xl font-semibold">East Coastal Tanzania Field</p>
+            <p className="font-display text-2xl font-semibold">East-Coastal Tanzania Field (ECF)</p>
             <p className="mt-3 opacity-75 max-w-sm">Seventh-day Adventist Church · Southern Tanzania Union Mission · East-Central Africa Division</p>
             <div className="flex gap-3 mt-6">
               {[Facebook, Youtube, Instagram].map((I, i) => <a key={i} href="#" aria-label="Social link" className="w-10 h-10 rounded-full border border-primary-foreground/30 grid place-items-center hover:bg-primary-foreground/10"><I className="w-4 h-4" /></a>)}
@@ -216,7 +216,7 @@ export default function FieldSite() {
             <Link to="/app" className="block hover:underline">Staff portal</Link>
           </div>
         </div>
-        <p className="text-center text-xs opacity-60 pb-8">© {new Date().getFullYear()} East Coastal Tanzania Field. All rights reserved.</p>
+        <p className="text-center text-xs opacity-60 pb-8">© {new Date().getFullYear()} East-Coastal Tanzania Field. All rights reserved.</p>
       </footer>
     </div>
   );
