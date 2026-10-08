@@ -2,7 +2,7 @@
 
 ## Active
 - [x] Church website on the home page (needs real contacts, stats, news, logo)
-- [ ] Correct church name to East-Coastal Tanzania Field (ECF)
+- [x] Correct church name to East-Coastal Tanzania Field (ECF)
 - [ ] Modernize church website design using General Conference SDA fonts (awaiting visual direction)
 
 ## Pending: LLEKTA AI debt app (paused by user, all reachable at /app)
