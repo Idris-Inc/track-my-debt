@@ -3,7 +3,7 @@
 ## Active
 - [x] Church website on the home page (needs real contacts, stats, news, logo)
 - [x] Correct church name to East-Coastal Tanzania Field (ECF)
-- [ ] Build selected layout 1 as Home, layout 2 as News, and layout 3 as About using General Conference SDA fonts
+- [x] Build selected layout 1 as Home, layout 2 as News, and layout 3 as About using General Conference SDA fonts
 
 ## Pending: LLEKTA AI debt app (paused by user, all reachable at /app)
 - [x] Database tables, roles and access rules created (admin / supervisor / collector)
