@@ -13,6 +13,8 @@ import ReportsPage from "./pages/ReportsPage";
 import SettingsPage from "./pages/SettingsPage";
 import { StoreProvider } from "./data/store";
 import FieldSite from "./pages/FieldSite";
+import NewsPage from "./pages/NewsPage";
+import AboutPage from "./pages/AboutPage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -26,6 +28,8 @@ const App = () => (
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<FieldSite />} />
+          <Route path="/news" element={<NewsPage />} />
+          <Route path="/about" element={<AboutPage />} />
           <Route element={<AppLayout />}>
             <Route path="/app" element={<Dashboard />} />
             <Route path="/debtors" element={<DebtorsPage />} />
