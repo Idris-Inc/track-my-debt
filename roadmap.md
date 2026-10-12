@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Active
+- [ ] Add the NAD-inspired latest updates layout and “Searching for something more?” invitation
 - [x] Redesign the ECF homepage with inspiration from the NAD Adventist homepage
 - [x] Church website on the home page (needs real contacts, stats, news, logo)
 - [x] Correct church name to East-Coastal Tanzania Field (ECF)

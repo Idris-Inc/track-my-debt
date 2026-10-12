@@ -42,6 +42,12 @@ const resources = [
   { name: 'Upcoming events', href: '#events', terms: 'calendar congress retreat evangelism' },
   { name: 'Find a church', href: '#churches', terms: 'directory worship congregation' },
 ];
+const faithLinks = [
+  { label: 'Find answers', href: 'https://www.adventist.org/jesus/' },
+  { label: 'Understand the Bible', href: 'https://www.adventist.org/bible/' },
+  { label: 'What do Adventists believe?', href: 'https://www.adventist.org/beliefs/' },
+  { label: 'Ask for prayer', href: 'https://www.adventist.org/prayer/' },
+];
 
 export default function FieldSite() {
   const [active, setActive] = useState(0);
@@ -103,13 +109,38 @@ export default function FieldSite() {
           <img src={church} alt="An Adventist church on the Tanzanian coast" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
           <div className="absolute inset-0 home-hero-shade" /><div className="relative max-w-7xl mx-auto w-full px-6 md:px-8 py-16 text-primary-foreground"><p className="text-accent text-xs font-semibold mb-4">ONE FAITH. ONE MISSION.</p><h2 className="text-3xl md:text-5xl font-semibold leading-tight max-w-2xl">Reflecting Christ in every coastal community.</h2><p className="story-copy mt-5 max-w-xl leading-relaxed">Together we worship on the Sabbath, care for our communities and prepare for the soon return of Jesus.</p><Button asChild variant="outline" className="mt-7 bg-transparent border-primary-foreground/50 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground rounded-sm"><Link to="/about">Who we are<ArrowRight /></Link></Button></div>
         </section>
-        <section id="events" className="section-anchor bg-secondary py-16 md:py-20">
-          <div className="max-w-7xl mx-auto px-6 md:px-8 grid lg:grid-cols-2 gap-12 lg:gap-20">
-            <div><p className="text-primary text-xs font-semibold mb-3">COME TOGETHER</p><h2 className="text-3xl font-semibold">Upcoming events</h2><ul className="mt-7 divide-y divide-border">{events.map((event) => <li key={event.title} className="flex items-center gap-5 py-6"><div className="w-14 shrink-0 text-center"><p className="text-3xl font-semibold text-primary">{event.day}</p><p className="text-xs mt-1 text-muted-foreground">{event.month}</p></div><div><h3 className="text-lg font-semibold">{event.title}</h3><p className="text-sm text-muted-foreground mt-1 flex items-center gap-1"><MapPin className="w-3 h-3" />{event.place}</p></div></li>)}</ul></div>
-            <div id="watch" className="section-anchor"><div className="relative aspect-[16/9] overflow-hidden"><img src={church} alt="A church ready for Sabbath worship" loading="lazy" className="w-full h-full object-cover" /><div className="absolute inset-0 hero-shade" /><PlayCircle className="absolute left-6 bottom-6 w-12 h-12 text-primary-foreground" /></div><h2 className="text-2xl font-semibold mt-6">Join Sabbath worship</h2><p className="story-copy text-muted-foreground mt-3 leading-relaxed">A time to pause, worship and grow together in God’s word.</p><Button asChild variant="link" className="px-0 mt-3"><a href="https://www.adventist.org/find-a-church/" target="_blank" rel="noopener noreferrer">Find a congregation<ArrowRight /></a></Button></div>
+        <section id="latest" className="section-anchor bg-secondary py-16 md:py-20" aria-labelledby="latest-heading">
+          <div className="max-w-7xl mx-auto px-6 md:px-8">
+            <h2 id="latest-heading" className="text-3xl md:text-4xl font-semibold text-center leading-tight">The Latest from East-Coastal Tanzania Field</h2>
+            <div className="flex justify-center gap-3 mt-4 mb-10"><Button asChild variant="link"><Link to="/news">All News</Link></Button><Button asChild variant="link"><a href="#events">All Events</a></Button></div>
+            <div className="grid lg:grid-cols-[1fr_1.3fr_1fr] gap-5 items-stretch">
+              <article className="bg-background border border-border rounded-md p-6 md:p-7 flex flex-col">
+                <h3 className="text-xl font-semibold mb-6">Recent News</h3>
+                <ul className="space-y-6 flex-1">{stories.map((story) => <li key={story.title}><Link to="/news" className="group flex gap-4"><img src={story.image} alt="" loading="lazy" className="w-20 h-20 shrink-0 rounded-sm object-cover" /><div className="min-w-0"><h4 className="text-sm font-semibold leading-relaxed group-hover:underline">{story.title}</h4><p className="flex items-center gap-1.5 text-xs text-muted-foreground mt-2"><CalendarDays className="w-3 h-3 shrink-0" />{story.date}</p></div></Link></li>)}</ul>
+                <Button asChild variant="link" className="self-start px-0 mt-6"><Link to="/news">All News<ArrowRight /></Link></Button>
+              </article>
+              <article className="bg-primary text-primary-foreground rounded-md p-6 md:p-8 flex flex-col">
+                <p className="text-accent text-xs font-semibold mb-2">FAITH IN ACTION</p><h3 className="text-xl font-semibold mb-6">Latest in Service & Community</h3>
+                <ul className="space-y-6 flex-1">{[stories[1], stories[0], stories[2]].map((story) => story && <li key={story.title}><Link to="/news" className="group flex gap-4"><img src={story.image} alt="" loading="lazy" className="w-24 h-24 shrink-0 rounded-sm object-cover" /><div className="min-w-0"><p className="text-accent text-xs mb-1">{story.category}</p><h4 className="text-sm font-semibold leading-relaxed group-hover:underline">{story.title}</h4><p className="flex items-center gap-1.5 text-xs opacity-75 mt-2"><CalendarDays className="w-3 h-3 shrink-0" />{story.date}</p></div></Link></li>)}</ul>
+                <Button asChild variant="link" className="self-start px-0 mt-6 text-primary-foreground"><Link to="/news">Community News<ArrowRight /></Link></Button>
+              </article>
+              <article id="events" className="section-anchor bg-background border border-border rounded-md p-6 md:p-7 flex flex-col">
+                <h3 className="text-xl font-semibold mb-6">Upcoming Events</h3>
+                <ul className="space-y-6 flex-1">{events.map((event) => <li key={event.title} className="flex gap-4"><div className="w-16 h-20 shrink-0 bg-secondary rounded-sm flex flex-col items-center justify-center"><span className="text-2xl font-semibold text-primary">{event.day}</span><span className="text-xs text-muted-foreground mt-1">{event.month}</span></div><div><h4 className="text-sm font-semibold leading-relaxed">{event.title}</h4><p className="text-xs text-muted-foreground mt-2">{event.month === 'OCT' ? 'October' : 'November'} {event.day}, 2026</p><p className="text-xs text-muted-foreground mt-2 flex gap-1.5 items-center"><MapPin className="w-3 h-3 shrink-0" />{event.place}</p></div></li>)}</ul>
+                <Button asChild variant="link" className="self-start px-0 mt-6"><a href="#events">All Events<ArrowRight /></a></Button>
+              </article>
+            </div>
           </div>
         </section>
+        <section id="watch" className="section-anchor max-w-7xl mx-auto px-6 md:px-8 py-16 grid md:grid-cols-2 items-center gap-8 md:gap-14"><div className="relative aspect-[16/9] overflow-hidden"><img src={church} alt="A church ready for Sabbath worship" loading="lazy" className="w-full h-full object-cover" /><div className="absolute inset-0 hero-shade" /><PlayCircle className="absolute left-6 bottom-6 w-12 h-12 text-primary-foreground" /></div><div><h2 className="text-3xl font-semibold">Join Sabbath worship</h2><p className="story-copy text-muted-foreground mt-4 leading-relaxed">A time to pause, worship and grow together in God’s word.</p><Button asChild variant="link" className="px-0 mt-4"><a href="https://www.adventist.org/find-a-church/" target="_blank" rel="noopener noreferrer">Find a congregation<ArrowRight /></a></Button></div></section>
         <section id="give" className="section-anchor bg-accent text-accent-foreground"><div className="max-w-7xl mx-auto px-6 md:px-8 py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6"><div><h2 className="text-2xl md:text-3xl font-semibold">Your giving carries hope further.</h2><p className="mt-3 max-w-xl">Faithful stewardship supports worship, ministry and community service.</p></div><Button asChild className="rounded-sm shrink-0"><a href="https://www.adventist.org/stewardship/" target="_blank" rel="noopener noreferrer">Explore stewardship<ArrowRight /></a></Button></div></section>
+        <section id="find-jesus" className="section-anchor relative overflow-hidden py-20 md:py-28" aria-labelledby="faith-heading">
+          <img src={hero} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover" /><div className="absolute inset-0 hero-shade" />
+          <div className="relative max-w-7xl mx-auto px-6 md:px-8 grid md:grid-cols-2 gap-10 md:gap-16 items-center text-primary-foreground">
+            <div><h2 id="faith-heading" className="text-3xl md:text-4xl font-semibold leading-tight">Searching for something more?</h2><p className="story-copy text-lg mt-5 leading-relaxed max-w-lg">Find Jesus in the Seventh-day Adventist Church.</p></div>
+            <div className="border-t border-primary-foreground/30">{faithLinks.map((item) => <Button key={item.label} asChild variant="ghost" className="w-full h-auto min-h-14 py-4 px-0 justify-between whitespace-normal text-left rounded-none border-b border-primary-foreground/30 hover:bg-primary-foreground/10 hover:text-primary-foreground"><a href={item.href} target="_blank" rel="noopener noreferrer"><span>{item.label}</span><ArrowRight /></a></Button>)}</div>
+          </div>
+        </section>
       </main>
       <footer id="churches" className="section-anchor bg-background"><div className="max-w-7xl mx-auto px-6 md:px-8 py-14 grid md:grid-cols-2 lg:grid-cols-3 gap-10"><div><p className="text-2xl font-semibold">East-Coastal Tanzania Field</p><p className="text-sm text-muted-foreground mt-3">Seventh-day Adventist Church</p><p className="story-copy mt-5 text-sm text-muted-foreground">Sharing faith, hope and wholeness.</p></div><div><h2 className="font-semibold mb-4">Connect with ECF</h2><div className="grid grid-cols-2 gap-3 text-sm"><Link to="/about" className="hover:underline">About us</Link><Link to="/news" className="hover:underline">News & stories</Link><a href="#ministries" className="hover:underline">Ministries</a><a href="#events" className="hover:underline">Events</a></div></div><div><h2 className="font-semibold mb-4">Find your community</h2><Button asChild variant="outline" className="rounded-sm"><a href="https://www.adventist.org/find-a-church/" target="_blank" rel="noopener noreferrer">Adventist church directory<ArrowRight /></a></Button></div></div><div className="max-w-7xl mx-auto px-6 md:px-8 py-6 border-t border-border flex flex-wrap justify-between gap-4 text-xs text-muted-foreground"><p>© {new Date().getFullYear()} East-Coastal Tanzania Field (ECF)</p><Link to="/app" className="hover:text-primary">Staff portal</Link></div></footer>
     </div>
