@@ -1,0 +1,2 @@
+ALTER POLICY "Profiles readable by signed-in users" ON public.profiles USING (id = (SELECT auth.uid()) OR public.is_staff((SELECT auth.uid())));
+ALTER POLICY "Signed-in read settings" ON public.org_settings USING (public.is_staff((SELECT auth.uid())) OR public.has_role((SELECT auth.uid()), 'collector'::public.app_role));
