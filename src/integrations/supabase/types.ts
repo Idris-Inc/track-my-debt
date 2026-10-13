@@ -55,6 +55,33 @@ export type Database = {
           },
         ]
       }
+      church_content: {
+        Row: {
+          data: Json
+          id: string
+          kind: string
+          position: number
+          published: boolean
+          updated_at: string
+        }
+        Insert: {
+          data?: Json
+          id?: string
+          kind: string
+          position?: number
+          published?: boolean
+          updated_at?: string
+        }
+        Update: {
+          data?: Json
+          id?: string
+          kind?: string
+          position?: number
+          published?: boolean
+          updated_at?: string
+        }
+        Relationships: []
+      }
       debtors: {
         Row: {
           address: string | null

@@ -8,6 +8,13 @@
       "when": 1791863449511,
       "tag": "0000_restrict_staff_contact_visibility",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1791867520542,
+      "tag": "0001_church_content_management",
+      "breakpoints": true
     }
   ]
 }
