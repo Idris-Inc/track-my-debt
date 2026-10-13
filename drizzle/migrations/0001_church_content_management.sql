@@ -1,0 +1,12 @@
+CREATE TABLE public.church_content (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), kind text NOT NULL, data jsonb NOT NULL DEFAULT '{}'::jsonb, position integer NOT NULL DEFAULT 0, published boolean NOT NULL DEFAULT false, updated_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT ON public.church_content TO anon;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.church_content TO authenticated;
+GRANT ALL ON public.church_content TO service_role;
+ALTER TABLE public.church_content ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Published church content" ON public.church_content FOR SELECT TO anon, authenticated USING (published OR public.has_role(auth.uid(), 'admin'));
+CREATE POLICY "Admins manage church content" ON public.church_content FOR ALL TO authenticated USING (public.has_role(auth.uid(), 'admin')) WITH CHECK (public.has_role(auth.uid(), 'admin'));
+CREATE TRIGGER church_content_updated BEFORE UPDATE ON public.church_content FOR EACH ROW EXECUTE FUNCTION public.update_updated_at_column();
+CREATE POLICY "Church media for public website" ON storage.objects FOR SELECT TO anon, authenticated USING (bucket_id = 'church-media');
+CREATE POLICY "Admins upload church media" ON storage.objects FOR INSERT TO authenticated WITH CHECK (bucket_id = 'church-media' AND public.has_role(auth.uid(), 'admin'));
+CREATE POLICY "Admins update church media" ON storage.objects FOR UPDATE TO authenticated USING (bucket_id = 'church-media' AND public.has_role(auth.uid(), 'admin')) WITH CHECK (bucket_id = 'church-media' AND public.has_role(auth.uid(), 'admin'));
+CREATE POLICY "Admins delete church media" ON storage.objects FOR DELETE TO authenticated USING (bucket_id = 'church-media' AND public.has_role(auth.uid(), 'admin'));
