@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Active
+- [ ] Save multiple gallery photos together; distinguish top leaders and expand flipped profiles for full biographies
 - [x] Editable quick/faith links, Swahili-default language switch, header socials, ECF footer address, staff permissions, broadcast schedule, partner logo slider, dark footer, gallery albums
 - [x] Editable home text, custom pages, renameable menu, footer on all pages, visitor analytics, admin-fed Watch Live
 - [x] Admin sign-in help (password reset), ministries menu, prayer section, team page, admin logo, churches page — all admin-managed
