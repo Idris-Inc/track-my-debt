@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Active
+- [x] Admin sign-in help (password reset), ministries menu, prayer section, team page, admin logo, churches page — all admin-managed
 - [x] Replace generated church photos, add automatic hero slides, and match the uploaded Spotlight layout
 - [x] Add secure church content administration with shared publishing and photo uploads
 - [x] Add the NAD-inspired latest updates layout and “Searching for something more?” invitation
