@@ -1,8 +1,8 @@
 # Roadmap
 
 ## Active
-- [ ] Replace generated church photos, add automatic hero slides, and match the uploaded Spotlight layout
-- [ ] Add secure church content administration with shared publishing and photo uploads
+- [x] Replace generated church photos, add automatic hero slides, and match the uploaded Spotlight layout
+- [x] Add secure church content administration with shared publishing and photo uploads
 - [x] Add the NAD-inspired latest updates layout and “Searching for something more?” invitation
 - [x] Resolve profile and organisation-contact visibility warnings with authorised-staff access rules
 - [x] Redesign the ECF homepage with inspiration from the NAD Adventist homepage

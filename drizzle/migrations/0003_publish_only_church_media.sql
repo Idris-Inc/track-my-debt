@@ -1,0 +1,1 @@
+ALTER POLICY "Church media for public website" ON storage.objects USING (bucket_id='church-media' AND (public.is_church_admin() OR EXISTS(SELECT 1 FROM public.church_content c WHERE c.published AND EXISTS(SELECT 1 FROM jsonb_each_text(c.data) field WHERE field.value = 'storage:' || name))));

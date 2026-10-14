@@ -135,6 +135,7 @@
 .ectf .home-hero img { object-position: center 40%; }
 .ectf .home-hero-shade { background: linear-gradient(90deg, hsl(var(--ocean-deep) / 0.82), hsl(var(--ocean-deep) / 0.4) 48%, hsl(var(--ocean-deep) / 0.08)), linear-gradient(0deg, hsl(var(--ocean-deep) / 0.75), transparent 45%); }
 .ectf input[type="checkbox"] { accent-color: hsl(var(--primary)); }
+.ectf #news aside img { object-position: center 24%; }
 @media (max-width: 640px) {
   .ectf .home-hero { height: 84svh; min-height: 620px; max-height: 800px; }
 }

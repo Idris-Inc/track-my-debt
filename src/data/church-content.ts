@@ -53,7 +53,7 @@ export function useChurchContent() {
     if (error) throw error;
     return resolveContent(data as ContentItem[]);
   }, refetchInterval: 60000 });
-  const items = query.data?.length ? query.data : defaults;
+  const items = query.data ?? defaults;
   const byKind = (kind: string) => items.filter((item) => item.kind === kind);
   return { items, byKind, loading: query.isLoading };
 }

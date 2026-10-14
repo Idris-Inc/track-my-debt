@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, BookOpen, CalendarDays, GraduationCap, HeartHandshake, MapPin, Music, PlayCircle, Search, Stethoscope, Users, Baby, Pause, Play } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import ChurchHeader from '@/components/church/ChurchHeader';
-import { useChurchContent, photos, safeLink } from '@/data/church-content';
+import { useChurchContent, photos, safeLink, type ContentData } from '@/data/church-content';
 const hero = photos.group;
 const church = photos.preacher;
 const ministries = [
@@ -35,7 +35,7 @@ const faithLinks = [
 export default function FieldSite() {
   const { byKind } = useChurchContent();
   const slides = byKind('slide').map(item => item.data);
-  const stories = byKind('story').map(item => ({ ...item.data, id: item.id }));
+  const stories = byKind('story').map<ContentData>(item => ({ ...item.data, id: item.id }));
   const events = byKind('event').map(item => item.data);
   const home = byKind('home')[0]?.data;
   const [active, setActive] = useState(0);
@@ -57,7 +57,7 @@ export default function FieldSite() {
   }, [paused, hovered, focused, reduced, slides.length]);
   const [query, setQuery] = useState('');
   const slide = slides[active % slides.length];
-  if (!slide) return null;
+  if (!slide) return <div className="ectf min-h-screen bg-background"><ChurchHeader /><main className="max-w-7xl mx-auto px-6 py-20"><h1 className="text-4xl font-semibold">East-Coastal Tanzania Field (ECF)</h1><Link to="/news" className="inline-block mt-6 text-primary">News from the Field</Link></main></div>;
   const results = resources.filter((item) => `${item.name} ${item.terms}`.toLowerCase().includes(query.trim().toLowerCase()));
   return (
     <div className="ectf min-h-screen bg-background">
@@ -75,8 +75,8 @@ export default function FieldSite() {
             </Button>
           </div>
           <div className="absolute bottom-6 inset-x-6 md:inset-x-12 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div className="flex items-center gap-3 text-primary-foreground" aria-label="Featured slides">
-              <span className="text-xs tabular-nums mr-2">0{active + 1} / {String(slides.length).padStart(2, '0')}</span>
+            <div className="flex flex-wrap items-center gap-1 sm:gap-3 text-primary-foreground" aria-label="Featured slides">
+              <span className="text-xs tabular-nums whitespace-nowrap shrink-0 mr-2">{String(active + 1).padStart(2, '0')} / {String(slides.length).padStart(2, '0')}</span>
               {slides.map((item, index) => <Button key={item.title} variant="ghost" size="icon" className="h-9 w-9 hover:bg-primary-foreground/10" aria-label={`Show slide ${index + 1}`} aria-pressed={active === index} onClick={() => setActive(index)}><span className={`block h-1 w-6 ${active === index ? 'bg-accent' : 'bg-primary-foreground/40'}`} /></Button>)}
               <Button variant="ghost" size="icon" title="Previous slide" aria-label="Previous slide" className="hover:bg-primary-foreground/10" onClick={() => setActive((active + slides.length - 1) % slides.length)}><ArrowLeft /></Button>
               <Button variant="ghost" size="icon" title="Next slide" aria-label="Next slide" className="hover:bg-primary-foreground/10" onClick={() => setActive((active + 1) % slides.length)}><ArrowRight /></Button>
