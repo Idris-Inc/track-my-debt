@@ -1,4 +1,5 @@
-import { useSyncExternalStore } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
+import { pageText } from './page-text';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import group from '@/assets/DSC04263.jpg.asset.json';
@@ -43,13 +44,23 @@ export const defaults: ContentItem[] = [
 ];
 
 export const textKey = (key: string) => !/(image|href|link|slug|email|phone|facebook|instagram|youtube|whatsapp|^x$|isLive|featured|icon|album|day|date|time|position)/i.test(key) && !key.endsWith('_en');
+// Every fixed page phrase written as t(sw, en) can be overridden by admins via the "pagetext" content item.
+export const tKey = (en: string) => `tx_${en.toLowerCase().replace(/[aeiou]/g, '').replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 48)}`;
+export const pageTextLabels: Record<string, string> = Object.fromEntries(pageText.map(([, en]) => [tKey(en), en]));
+const pageTextDefaults: ContentData = Object.fromEntries(pageText.flatMap(([sw, en]) => [[tKey(en), sw], [`${tKey(en)}_en`, en]]));
+defaults.push({ id: 'pagetext', kind: 'pagetext', position: 0, published: true, data: pageTextDefaults });
 type Lang = 'sw' | 'en';
 const listeners = new Set<() => void>();
 let lang: Lang = (typeof localStorage !== 'undefined' && localStorage.getItem('ecf-lang') === 'en') ? 'en' : 'sw';
-export function setLang(next: Lang) { lang = next; localStorage.setItem('ecf-lang', next); document.documentElement.lang = next; listeners.forEach((l) => l()); }
+let overrides: ContentData = {};
+let version = 0;
+function setOverrides(next: ContentData) { if (JSON.stringify(next) === JSON.stringify(overrides)) return; overrides = next; version++; listeners.forEach((l) => l()); }
+export function setLang(next: Lang) { lang = next; localStorage.setItem('ecf-lang', next); document.documentElement.lang = next; version++; listeners.forEach((l) => l()); }
 export function useLang() {
-  const current = useSyncExternalStore((l) => { listeners.add(l); return () => listeners.delete(l); }, () => lang);
-  return { lang: current, setLang, t: (sw: string, en: string) => (current === 'en' ? en : sw) };
+  useSyncExternalStore((l) => { listeners.add(l); return () => listeners.delete(l); }, () => version);
+  const current = lang;
+  const t = (sw: string, en: string) => { const k = tKey(en); return (current === 'en' ? overrides[`${k}_en`] : overrides[k]) || (current === 'en' ? en : sw); };
+  return { lang: current, setLang, t };
 }
 function localize(data: ContentData, current: Lang): ContentData {
   if (current !== 'en') return data;
@@ -77,6 +88,8 @@ export function useChurchContent() {
     return resolveContent(data as ContentItem[]);
   }, refetchInterval: 60000 });
   const items = query.data ?? defaults;
+  const pageItem = query.data?.find((item) => item.kind === 'pagetext');
+  useEffect(() => { setOverrides(pageItem?.data ?? {}); }, [pageItem]);
   const { lang: current } = useLang();
   const optional = ['album', 'photo', 'stream', 'leader', 'church', 'page'];
   const byKind = (kind: string) => {
