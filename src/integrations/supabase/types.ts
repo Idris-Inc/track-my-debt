@@ -287,6 +287,42 @@ export type Database = {
           },
         ]
       }
+      prayer_requests: {
+        Row: {
+          approved: boolean
+          created_at: string
+          email: string | null
+          id: string
+          keep_private: boolean
+          kind: string
+          message: string
+          name: string | null
+          prayed_count: number
+        }
+        Insert: {
+          approved?: boolean
+          created_at?: string
+          email?: string | null
+          id?: string
+          keep_private?: boolean
+          kind?: string
+          message: string
+          name?: string | null
+          prayed_count?: number
+        }
+        Update: {
+          approved?: boolean
+          created_at?: string
+          email?: string | null
+          id?: string
+          keep_private?: boolean
+          kind?: string
+          message?: string
+          name?: string | null
+          prayed_count?: number
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           created_at: string
@@ -344,6 +380,18 @@ export type Database = {
       }
       is_church_admin: { Args: never; Returns: boolean }
       is_staff: { Args: { _user_id: string }; Returns: boolean }
+      pray_for: { Args: { _id: string }; Returns: number }
+      prayer_wall: {
+        Args: never
+        Returns: {
+          created_at: string
+          display_name: string
+          id: string
+          kind: string
+          message: string
+          prayed_count: number
+        }[]
+      }
     }
     Enums: {
       app_role: "admin" | "supervisor" | "collector"

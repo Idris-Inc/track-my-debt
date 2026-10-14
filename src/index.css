@@ -142,3 +142,8 @@
 @media (prefers-reduced-motion: reduce) {
   .ectf *, .ectf *::before, .ectf *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+.ectf .flip-card { perspective: 1200px; }
+.ectf .flip-inner { position: relative; transform-style: preserve-3d; transition: transform 0.6s ease; }
+.ectf .flip-inner.is-flipped { transform: rotateY(180deg); }
+.ectf .flip-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.ectf .flip-back { transform: rotateY(180deg); }
