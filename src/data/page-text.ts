@@ -325,6 +325,18 @@ export const pageText: [string, string][] = [
 "No matches found."
 ],
 [
+"Imani yetu",
+"Our beliefs"
+],
+[
+"Tafuta kanisa",
+"Find a church"
+],
+[
+"Vijana na Watafuta Njia",
+"Youth & Pathfinders"
+],
+[
 "Habari zote",
 "All news"
 ],
