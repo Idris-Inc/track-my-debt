@@ -38,6 +38,6 @@ export default function SiteFooter() {
         {footer.email && <p className="flex gap-2"><Mail className="w-4 h-4 shrink-0 mt-0.5" />{footer.email}</p>}
         <Link to="/churches" className="text-accent hover:underline block">{t('Tafuta kanisa karibu nawe', 'Find a church near you')}</Link></div></div>
     </div>
-    <div className="max-w-7xl mx-auto px-6 md:px-8 py-6 border-t border-primary-foreground/20 flex flex-wrap justify-between gap-4 text-xs opacity-80"><p>© {new Date().getFullYear()} {footer.title}</p><div className="flex gap-5"><Link to="/admin" className="hover:text-accent">Website admin</Link><Link to="/app" className="hover:text-accent">Staff portal</Link></div></div>
+    <div className="max-w-7xl mx-auto px-6 md:px-8 py-6 border-t border-primary-foreground/20 flex flex-wrap justify-between gap-4 text-xs opacity-80"><p>© {new Date().getFullYear()} {footer.title}</p><div className="flex gap-5"><Link to="/admin" className="hover:text-accent">{t('Msimamizi wa tovuti', 'Website admin')}</Link><Link to="/app" className="hover:text-accent">{t('Lango la watumishi', 'Staff portal')}</Link></div></div>
   </footer></>;
 }
