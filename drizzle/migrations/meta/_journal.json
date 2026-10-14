@@ -15,6 +15,13 @@
       "when": 1791867520542,
       "tag": "0001_church_content_management",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1791947424144,
+      "tag": "0002_isolate_church_admin_access",
+      "breakpoints": true
     }
   ]
 }

@@ -55,6 +55,21 @@ export type Database = {
           },
         ]
       }
+      church_admins: {
+        Row: {
+          created_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       church_content: {
         Row: {
           data: Json
@@ -327,6 +342,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      is_church_admin: { Args: never; Returns: boolean }
       is_staff: { Args: { _user_id: string }; Returns: boolean }
     }
     Enums: {
