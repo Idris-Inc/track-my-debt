@@ -59,7 +59,7 @@ export function useChurchContent() {
   const items = query.data ?? defaults;
   const byKind = (kind: string) => {
     const found = items.filter((item) => item.kind === kind);
-    return found.length || optionalKinds.includes(kind) ? found : defaults.filter((item) => item.kind === kind);
+    return found.length ? found : defaults.filter((item) => item.kind === kind);
   };
   return { items, byKind, loading: query.isLoading };
 }
