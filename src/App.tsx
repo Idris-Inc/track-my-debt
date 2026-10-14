@@ -17,6 +17,10 @@ import NewsPage from "./pages/NewsPage";
 import AboutPage from "./pages/AboutPage";
 import ChurchAdmin from "./pages/ChurchAdmin";
 import NotFound from "./pages/NotFound";
+import MinistriesPage from "./pages/MinistriesPage";
+import TeamPage from "./pages/TeamPage";
+import ChurchesPage from "./pages/ChurchesPage";
+import ResetPassword from "./pages/ResetPassword";
 
 const queryClient = new QueryClient();
 
@@ -33,6 +37,11 @@ const App = () => (
           <Route path="/news/:id" element={<NewsPage />} />
           <Route path="/admin" element={<ChurchAdmin />} />
           <Route path="/about" element={<AboutPage />} />
+          <Route path="/ministries" element={<MinistriesPage />} />
+          <Route path="/ministries/:id" element={<MinistriesPage />} />
+          <Route path="/team" element={<TeamPage />} />
+          <Route path="/churches" element={<ChurchesPage />} />
+          <Route path="/reset-password" element={<ResetPassword />} />
           <Route element={<AppLayout />}>
             <Route path="/app" element={<Dashboard />} />
             <Route path="/debtors" element={<DebtorsPage />} />

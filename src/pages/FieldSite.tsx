@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, BookOpen, CalendarDays, GraduationCap, HeartHandshake, MapPin, Music, PlayCircle, Search, Stethoscope, Users, Baby, Pause, Play } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import ChurchHeader from '@/components/church/ChurchHeader';
+import PrayerSection from '@/components/church/PrayerSection';
 import { useChurchContent, photos, safeLink, type ContentData } from '@/data/church-content';
 const hero = photos.group;
 const church = photos.preacher;
@@ -13,7 +14,7 @@ const ministries = [
   { icon: Music, name: 'Music' }, { icon: MapPin, name: 'Evangelism' },
 ];
 const shortcuts = [
-  { icon: MapPin, label: 'Find a church', href: '#churches' },
+  { icon: MapPin, label: 'Find a church', href: '/churches' },
   { icon: PlayCircle, label: 'Sabbath worship', href: '#watch' },
   { icon: CalendarDays, label: 'Upcoming events', href: '#events' },
   { icon: HeartHandshake, label: 'Tithes & offerings', href: '#give' },
@@ -23,13 +24,13 @@ const resources = [
   { name: 'News from the Field', href: '/news', terms: 'stories youth health community' },
   { name: 'Ministries', href: '#ministries', terms: 'children women education music sabbath school pathfinders' },
   { name: 'Upcoming events', href: '#events', terms: 'calendar congress retreat evangelism' },
-  { name: 'Find a church', href: '#churches', terms: 'directory worship congregation' },
+  { name: 'Find a church', href: '/churches', terms: 'directory worship congregation' },
 ];
 const faithLinks = [
   { label: 'Find answers', href: 'https://www.adventist.org/jesus/' },
   { label: 'Understand the Bible', href: 'https://www.adventist.org/bible/' },
   { label: 'What do Adventists believe?', href: 'https://www.adventist.org/beliefs/' },
-  { label: 'Ask for prayer', href: 'https://www.adventist.org/prayer/' },
+  { label: 'Ask for prayer', href: '#prayer' },
 ];
 
 export default function FieldSite() {
@@ -38,6 +39,8 @@ export default function FieldSite() {
   const stories = byKind('story').map<ContentData>(item => ({ ...item.data, id: item.id }));
   const events = byKind('event').map(item => item.data);
   const home = byKind('home')[0]?.data;
+  const ministryItems = byKind('ministry');
+  const prayer = byKind('prayer')[0]?.data;
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
@@ -98,7 +101,7 @@ export default function FieldSite() {
         <section className="px-6 py-14 md:py-16 max-w-3xl mx-auto text-center" aria-label="Search ECF">
           <h2 className="text-2xl md:text-3xl font-semibold">What are you looking for?</h2>
           <div className="relative mt-6"><Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" /><input type="search" aria-label="Search ECF pages and resources" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Find a ministry, story, event or church…" className="w-full h-14 rounded-sm border border-border bg-background pl-12 pr-4 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring" /></div>
-          {query.trim() ? <div className="mt-3 border border-border text-left" aria-live="polite">{results.length ? results.map((item) => <Button key={item.name} asChild variant="ghost" className="w-full justify-between rounded-none"><Link to={item.href}>{item.name}<ArrowRight /></Link></Button>) : <p className="p-4 text-sm text-muted-foreground">No matches found.</p>}</div> : <div className="flex flex-wrap justify-center gap-x-5 gap-y-2 mt-4">{[{ name: 'Our beliefs', href: '/about' }, { name: 'Find a church', href: '#churches' }, { name: 'Youth & Pathfinders', href: '#ministries' }].map((item) => <Link key={item.name} to={item.href} className="text-xs text-muted-foreground underline underline-offset-4 hover:text-primary">{item.name}</Link>)}</div>}
+          {query.trim() ? <div className="mt-3 border border-border text-left" aria-live="polite">{results.length ? results.map((item) => <Button key={item.name} asChild variant="ghost" className="w-full justify-between rounded-none"><Link to={item.href}>{item.name}<ArrowRight /></Link></Button>) : <p className="p-4 text-sm text-muted-foreground">No matches found.</p>}</div> : <div className="flex flex-wrap justify-center gap-x-5 gap-y-2 mt-4">{[{ name: 'Our beliefs', href: '/about' }, { name: 'Find a church', href: '/churches' }, { name: 'Youth & Pathfinders', href: '#ministries' }].map((item) => <Link key={item.name} to={item.href} className="text-xs text-muted-foreground underline underline-offset-4 hover:text-primary">{item.name}</Link>)}</div>}
         </section>
         <section id="news" className="section-anchor bg-ocean text-primary-foreground py-14 md:py-20">
           <div className="max-w-7xl mx-auto px-6 md:px-8">
@@ -111,7 +114,7 @@ export default function FieldSite() {
         </section>
         <section id="ministries" className="section-anchor max-w-7xl mx-auto px-6 md:px-8 py-16 md:py-20">
           <div className="grid md:grid-cols-3 gap-8 mb-10"><div><p className="text-primary text-xs font-semibold mb-3">GROW · CONNECT · SERVE</p><h2 className="text-3xl md:text-4xl font-semibold">Explore our ministries</h2></div><p className="story-copy text-muted-foreground leading-relaxed md:col-span-2 md:max-w-lg md:justify-self-end">A place for every generation to grow in faith and share their gifts. Together, we put the love of Christ into practice.</p></div>
-          <div className="grid grid-cols-2 lg:grid-cols-4 border-t border-border">{ministries.map(({ icon: Icon, name }) => <div key={name} className="py-7 px-2 md:px-5 border-b border-border flex items-center gap-4"><Icon className="w-6 h-6 shrink-0 text-primary" /><h3 className="font-semibold text-sm md:text-base">{name}</h3></div>)}</div>
+          <div className="grid grid-cols-2 lg:grid-cols-4 border-t border-border">{ministryItems.map((item, index) => { const Icon = ministries[index % ministries.length].icon; return <Link key={item.id} to={`/ministries/${item.id}`} className="py-7 px-2 md:px-5 border-b border-border flex items-center gap-4 hover:bg-secondary"><Icon className="w-6 h-6 shrink-0 text-primary" /><h3 className="font-semibold text-sm md:text-base">{item.data.title}</h3></Link>; })}</div>
         </section>
         <section id="about" className="section-anchor relative min-h-[440px] flex items-center">
           <img src={home?.aboutImage || photos.participant} alt="A participant at a church gathering" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
@@ -141,6 +144,7 @@ export default function FieldSite() {
           </div>
         </section>
         <section id="watch" className="section-anchor max-w-7xl mx-auto px-6 md:px-8 py-16 grid md:grid-cols-2 items-center gap-8 md:gap-14"><div className="relative aspect-[16/9] overflow-hidden"><img src={home?.worshipImage || church} alt="A speaker sharing a message at church" loading="lazy" className="w-full h-full object-cover" /><div className="absolute inset-0 hero-shade" /><PlayCircle className="absolute left-6 bottom-6 w-12 h-12 text-primary-foreground" /></div><div><h2 className="text-3xl font-semibold">Join Sabbath worship</h2><p className="story-copy text-muted-foreground mt-4 leading-relaxed">A time to pause, worship and grow together in God’s word.</p><Button asChild variant="link" className="px-0 mt-4"><a href="https://www.adventist.org/find-a-church/" target="_blank" rel="noopener noreferrer">Find a congregation<ArrowRight /></a></Button></div></section>
+        <PrayerSection content={prayer} />
         <section id="give" className="section-anchor bg-accent text-accent-foreground"><div className="max-w-7xl mx-auto px-6 md:px-8 py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6"><div><h2 className="text-2xl md:text-3xl font-semibold">{home?.givingTitle}</h2><p className="mt-3 max-w-xl">{home?.givingText}</p></div><Button asChild className="rounded-sm shrink-0"><a href="https://www.adventist.org/stewardship/" target="_blank" rel="noopener noreferrer">Explore stewardship<ArrowRight /></a></Button></div></section>
         <section id="find-jesus" className="section-anchor relative overflow-hidden py-20 md:py-28" aria-labelledby="faith-heading">
           <img src={home?.faithImage || hero} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover" /><div className="absolute inset-0 hero-shade" />
@@ -150,7 +154,7 @@ export default function FieldSite() {
           </div>
         </section>
       </main>
-      <footer id="churches" className="section-anchor bg-background"><div className="max-w-7xl mx-auto px-6 md:px-8 py-14 grid md:grid-cols-2 lg:grid-cols-3 gap-10"><div><p className="text-2xl font-semibold">East-Coastal Tanzania Field</p><p className="text-sm text-muted-foreground mt-3">Seventh-day Adventist Church</p><p className="story-copy mt-5 text-sm text-muted-foreground">Sharing faith, hope and wholeness.</p></div><div><h2 className="font-semibold mb-4">Connect with ECF</h2><div className="grid grid-cols-2 gap-3 text-sm"><Link to="/about" className="hover:underline">About us</Link><Link to="/news" className="hover:underline">News & stories</Link><a href="#ministries" className="hover:underline">Ministries</a><a href="#events" className="hover:underline">Events</a></div></div><div><h2 className="font-semibold mb-4">Find your community</h2><Button asChild variant="outline" className="rounded-sm"><a href="https://www.adventist.org/find-a-church/" target="_blank" rel="noopener noreferrer">Adventist church directory<ArrowRight /></a></Button></div></div><div className="max-w-7xl mx-auto px-6 md:px-8 py-6 border-t border-border flex flex-wrap justify-between gap-4 text-xs text-muted-foreground"><p>© {new Date().getFullYear()} East-Coastal Tanzania Field (ECF)</p><div className="flex gap-5"><Link to="/admin" className="hover:text-primary">Website admin</Link><Link to="/app" className="hover:text-primary">Staff portal</Link></div></div></footer>
+      <footer id="churches" className="section-anchor bg-background"><div className="max-w-7xl mx-auto px-6 md:px-8 py-14 grid md:grid-cols-2 lg:grid-cols-3 gap-10"><div><p className="text-2xl font-semibold">East-Coastal Tanzania Field</p><p className="text-sm text-muted-foreground mt-3">Seventh-day Adventist Church</p><p className="story-copy mt-5 text-sm text-muted-foreground">Sharing faith, hope and wholeness.</p></div><div><h2 className="font-semibold mb-4">Connect with ECF</h2><div className="grid grid-cols-2 gap-3 text-sm"><Link to="/about" className="hover:underline">About us</Link><Link to="/news" className="hover:underline">News & stories</Link><a href="#ministries" className="hover:underline">Ministries</a><a href="#events" className="hover:underline">Events</a><Link to="/team" className="hover:underline">Our leaders</Link><Link to="/churches" className="hover:underline">Churches</Link><a href="#prayer" className="hover:underline">Prayer</a></div></div><div><h2 className="font-semibold mb-4">Find your community</h2><Button asChild variant="outline" className="rounded-sm"><a href="https://www.adventist.org/find-a-church/" target="_blank" rel="noopener noreferrer">Adventist church directory<ArrowRight /></a></Button></div></div><div className="max-w-7xl mx-auto px-6 md:px-8 py-6 border-t border-border flex flex-wrap justify-between gap-4 text-xs text-muted-foreground"><p>© {new Date().getFullYear()} East-Coastal Tanzania Field (ECF)</p><div className="flex gap-5"><Link to="/admin" className="hover:text-primary">Website admin</Link><Link to="/app" className="hover:text-primary">Staff portal</Link></div></div></footer>
     </div>
   );
 }
