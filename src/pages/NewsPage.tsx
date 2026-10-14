@@ -1,3 +1,4 @@
+import SiteFooter from '@/components/church/SiteFooter';
 import { ArrowRight } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import ChurchHeader from "@/components/church/ChurchHeader";
@@ -49,7 +50,7 @@ export default function NewsPage() {
             </div>
           </div>
         </section>
-      </main>
+      </main><SiteFooter />
     </div>
   );
 }

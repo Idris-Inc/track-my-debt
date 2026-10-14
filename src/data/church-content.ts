@@ -29,12 +29,16 @@ export const defaults: ContentItem[] = [
     { day: '22', month: 'NOV', title: 'Coastal Evangelism Launch', place: 'Lindi' },
   ].map((data, position) => ({ id: `event-${position}`, kind: 'event', data, position, published: true })),
   { id: 'about', kind: 'about', position: 0, published: true, data: { title: 'East-Coastal Tanzania Field', text: 'A family of Seventh-day Adventist believers sharing hope through worship, health, education and service.', mission: 'Make disciples who reflect Christ in every coastal town.', image: photos.group, secondaryImage: photos.discussion } },
-  { id: 'home', kind: 'home', position: 0, published: true, data: { aboutTitle: 'Reflecting Christ in every coastal community.', aboutText: 'Together we worship on the Sabbath, care for our communities and prepare for the soon return of Jesus.', aboutImage: photos.participant, worshipImage: photos.preacher, faithImage: photos.group, faithTitle: 'Searching for something more?', faithText: 'Find Jesus in the Seventh-day Adventist Church.', givingTitle: 'Your giving carries hope further.', givingText: 'Faithful stewardship supports worship, ministry and community service.' } },
+  { id: 'home', kind: 'home', position: 0, published: true, data: { aboutTitle: 'Reflecting Christ in every coastal community.', aboutText: 'Together we worship on the Sabbath, care for our communities and prepare for the soon return of Jesus.', aboutImage: photos.participant, worshipImage: photos.preacher, faithImage: photos.group, faithTitle: 'Searching for something more?', faithText: 'Find Jesus in the Seventh-day Adventist Church.', givingTitle: 'Your giving carries hope further.', givingText: 'Faithful stewardship supports worship, ministry and community service.', searchTitle: 'What are you looking for?', spotlightEyebrow: 'FAITH IN ACTION', spotlightTitle: 'Spotlight from the Field', ministriesEyebrow: 'GROW · CONNECT · SERVE', ministriesTitle: 'Explore our ministries', ministriesText: 'A place for every generation to grow in faith and share their gifts. Together, we put the love of Christ into practice.', aboutEyebrow: 'ONE FAITH. ONE MISSION.', aboutButton: 'Who we are', latestTitle: 'The Latest from East-Coastal Tanzania Field', worshipTitle: 'Join Sabbath worship', worshipText: 'A time to pause, worship and grow together in God’s word.', givingButton: 'Explore stewardship', givingLink: 'https://www.adventist.org/stewardship/' } },
+  ...[['About', '/about'], ['Ministries', '/ministries'], ['Team', '/team'], ['News', '/news'], ['Events', '/#events'], ['Churches', '/churches'], ['Give', '/#give']].map(([title, href], position) => ({ id: `nav-${position}`, kind: 'nav', position, published: true, data: { title, href } })),
+  { id: 'footer', kind: 'footer', position: 0, published: true, data: { title: 'East-Coastal Tanzania Field', subtitle: 'Seventh-day Adventist Church', text: 'Sharing faith, hope and wholeness.', address: '', phone: '', email: '', facebook: '', youtube: '', instagram: '' } },
+  { id: 'live', kind: 'live', position: 0, published: true, data: { title: 'Sabbath worship live', buttonLabel: 'Watch Live', streamLink: '', isLive: 'no', text: 'Join us for worship. When we are not live, the most recent service is shown here.' } },
   ...['Youth & Pathfinders', 'Children', 'Women', 'Health', 'Education', 'Sabbath School', 'Music', 'Evangelism'].map((title, position) => ({ id: `ministry-${position}`, kind: 'ministry', position, published: true, data: { title, text: 'Details for this ministry will be shared soon.', body: '', image: photos.meeting, leader: '', contact: '' } })),
   { id: 'brand', kind: 'brand', position: 0, published: true, data: { title: 'East-Coastal Tanzania Field', subtitle: 'Seventh-day Adventist Church', logoImage: '' } },
   { id: 'prayer', kind: 'prayer', position: 0, published: true, data: { title: 'A place to pray together', subtitle: 'Every voice, every need', text: 'Our Prayer Ministry unites members in interceding for one another, giving thanks for answered prayers, and inviting anyone to share a request or a testimony of God’s goodness.', promiseTitle: 'God is near to every heart that calls on Him.', verses: '"Fear not, for I am with you." | Isaiah 41:10\n"The Lord is near to all who call on him." | Psalm 145:18\n"Cast all your anxiety on him because he cares for you." | 1 Peter 5:7\n"God is our refuge and strength, an ever-present help in trouble." | Psalm 46:1', prayerHours: '04:30 | 13:00 | 19:00', image: photos.preacher, joinLink: '' } },
 ];
 
+export const singletonKinds = ['home', 'about', 'brand', 'prayer', 'footer', 'live'];
 export function safeLink(value: string) {
   return /^(\/(?!\/)|#|https:\/\/)/.test(value) ? value : '/';
 }
@@ -59,7 +63,9 @@ export function useChurchContent() {
   const items = query.data ?? defaults;
   const byKind = (kind: string) => {
     const found = items.filter((item) => item.kind === kind);
-    return found.length ? found : defaults.filter((item) => item.kind === kind);
+    if (!found.length) return defaults.filter((item) => item.kind === kind);
+    const base = singletonKinds.includes(kind) ? defaults.find((item) => item.kind === kind) : undefined;
+    return base ? found.map((item) => ({ ...item, data: { ...base.data, ...item.data } })) : found;
   };
   return { items, byKind, loading: query.isLoading };
 }

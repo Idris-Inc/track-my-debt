@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Active
+- [x] Editable home text, custom pages, renameable menu, footer on all pages, visitor analytics, admin-fed Watch Live
 - [x] Admin sign-in help (password reset), ministries menu, prayer section, team page, admin logo, churches page — all admin-managed
 - [x] Replace generated church photos, add automatic hero slides, and match the uploaded Spotlight layout
 - [x] Add secure church content administration with shared publishing and photo uploads
