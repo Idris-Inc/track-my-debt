@@ -1,0 +1,459 @@
+// Generated from t(sw, en) calls in public pages; admins override these under "Page wording".
+export const pageText: [string, string][] = [
+[
+"Lugha",
+"Language"
+],
+[
+"Tazama Mubashara",
+"Watch Live"
+],
+[
+"Funga menyu",
+"Close menu"
+],
+[
+"Fungua menyu",
+"Open menu"
+],
+[
+"Asante. Timu yetu ya maombi italipitia ombi lako.",
+"Thank you. Our prayer team will review your request."
+],
+[
+"UTUNZAJI NA JAMII",
+"CARE & COMMUNITY"
+],
+[
+"SHUHUDA ZA SIFA",
+"PRAISE REPORTS"
+],
+[
+"Imeshirikiwa kwa shukrani",
+"Shared with gratitude"
+],
+[
+"Sema amina",
+"Say amen"
+],
+[
+"AHADI YA KUSHIKILIA",
+"A PROMISE TO HOLD ON TO"
+],
+[
+"SAA ZA MAOMBI: ",
+"PRAYER HOURS: "
+],
+[
+"JIUNGE NA MAOMBI",
+"JOIN PRAYER HOUR"
+],
+[
+"KONA YA MAOMBI",
+"PRAYER CORNER"
+],
+[
+"IMESHIRIKIWA KWA UPENDO",
+"SHARED WITH CARE"
+],
+[
+"Nimeomba",
+"I prayed"
+],
+[
+"HAUKO PEKE YAKO",
+"YOU ARE NOT ALONE"
+],
+[
+"Shiriki ombi, sifa au ombi la kutembelewa",
+"Share a prayer, praise, or visitation request"
+],
+[
+"Jina",
+"Name"
+],
+[
+"(si lazima)",
+"(optional)"
+],
+[
+"Barua pepe",
+"Email"
+],
+[
+"Ninashiriki *",
+"I am sharing *"
+],
+[
+"Ombi la maombi",
+"A prayer request"
+],
+[
+"Ushuhuda wa sifa",
+"A praise report"
+],
+[
+"Ombi la kutembelewa",
+"A visitation request"
+],
+[
+"Ujumbe wako *",
+"Your message *"
+],
+[
+"Tukuombee nini?",
+"How can we pray for you?"
+],
+[
+"Usionyeshe jina langu",
+"Keep my name private"
+],
+[
+"Kila ombi hukaguliwa kwanza na timu ya maombi kabla ya kuonyeshwa.",
+"Every submission is first reviewed by our prayer team before it can be shared on the prayer wall."
+],
+[
+"INATUMA…",
+"SENDING…"
+],
+[
+"TUMA OMBI",
+"SHARE REQUEST"
+],
+[
+"Washirika na kampeni",
+"Partners and initiatives"
+],
+[
+"Gundua",
+"Explore"
+],
+[
+"Tazama mubashara",
+"Watch live"
+],
+[
+"Maombi",
+"Prayer"
+],
+[
+"Wasiliana nasi",
+"Contact us"
+],
+[
+"Tafuta kanisa karibu nawe",
+"Find a church near you"
+],
+[
+"Msimamizi wa tovuti",
+"Website admin"
+],
+[
+"Lango la watumishi",
+"Staff portal"
+],
+[
+"Ukweli wa Biblia",
+"Biblical truth"
+],
+[
+"Kukua kama wanafunzi kupitia Maandiko, maombi na ibada ya Sabato.",
+"Growing as disciples through Scripture, prayer and Sabbath worship."
+],
+[
+"Huduma ya huruma",
+"Compassionate service"
+],
+[
+"Kukidhi mahitaji halisi kwa upendo na utunzaji wa Yesu.",
+"Meeting practical needs with the love and care of Jesus."
+],
+[
+"Jumuiya iliyoungana",
+"Connected community"
+],
+[
+"Kujenga makanisa yenye ukarimu kwa kila kizazi.",
+"Building welcoming congregations for every generation."
+],
+[
+"Utume wa Injili",
+"Gospel mission"
+],
+[
+"Kushiriki tumaini la milele katika pwani ya mashariki ya Tanzania.",
+"Sharing eternal hope throughout Tanzania’s eastern coast."
+],
+[
+"Washiriki wa ECF wakiabudu pamoja",
+"ECF members worshipping together"
+],
+[
+"Kuhusu ECF",
+"About ECF"
+],
+[
+"Utume wetu",
+"Our mission"
+],
+[
+"Pamoja tunaabudu siku ya Sabato, tunahudumia jamii zetu na kujiandaa kwa kurudi kwa Yesu karibuni.",
+"Together we worship on the Sabbath, care for our communities and prepare for the soon return of Jesus."
+],
+[
+"150+",
+"150+"
+],
+[
+"Makanisa",
+"Churches"
+],
+[
+"48k",
+"48k"
+],
+[
+"Washiriki",
+"Members"
+],
+[
+"5",
+"5"
+],
+[
+"Mikoa",
+"Regions"
+],
+[
+"Washiriki wa kanisa wakizungumza",
+"Church members in conversation"
+],
+[
+"Kinachotuongoza",
+"What guides us"
+],
+[
+"Kristo kwanza. Jamii moyoni. Tumaini tele.",
+"Christ-centred. Community-minded. Hope-filled."
+],
+[
+"PATA JUMUIYA YAKO",
+"FIND YOUR COMMUNITY"
+],
+[
+"Makanisa ya ECF",
+"Churches in ECF"
+],
+[
+"Tafuta makanisa",
+"Search churches"
+],
+[
+"Tafuta kwa kanisa, mtaa, mchungaji au mji…",
+"Search by church, district, pastor or town…"
+],
+[
+"Mchungaji atatangazwa",
+"Pastor to be announced"
+],
+[
+"Mchungaji wa mtaa",
+"District pastor"
+],
+[
+"Fungua ramani",
+"Open in maps"
+],
+[
+"Hakuna kanisa linalolingana na utafutaji wako.",
+"No churches match your search."
+],
+[
+"Makanisa yataonekana hapa yakiongezwa na msimamizi.",
+"Churches will appear here once added by the website administrator."
+],
+[
+"Inapakia…",
+"Loading…"
+],
+[
+"Ukurasa haukupatikana",
+"Page not found"
+],
+[
+"Hakuna kilichopatikana.",
+"No matches found."
+],
+[
+"Habari zote",
+"All news"
+],
+[
+"Tazama mtandaoni",
+"Watch online"
+],
+[
+"Albamu zote",
+"All albums"
+],
+[
+"Picha",
+"Photo"
+],
+[
+"Picha za albamu hii zitaongezwa hivi karibuni.",
+"Photos for this album will be added soon."
+],
+[
+"MATUKIO KWA PICHA",
+"MOMENTS IN PICTURES"
+],
+[
+"Picha",
+"Gallery"
+],
+[
+"picha",
+"photos"
+],
+[
+"Albamu haikupatikana.",
+"Album not found."
+],
+[
+"Albamu zitaonekana hapa zikiongezwa na msimamizi.",
+"Albums will appear here once added by the administrator."
+],
+[
+"Mtazamo wa picha",
+"Photo viewer"
+],
+[
+"Funga",
+"Close"
+],
+[
+"Iliyotangulia",
+"Previous"
+],
+[
+"Inayofuata",
+"Next"
+],
+[
+"MUBASHARA SASA",
+"LIVE NOW"
+],
+[
+"IBADA MTANDAONI",
+"WORSHIP ONLINE"
+],
+[
+"MATANGAZO YAJAYO",
+"NEXT BROADCAST"
+],
+[
+"Hakuna matangazo kwa sasa. Ratiba itaonekana hapa.",
+"No broadcast right now. The schedule will appear here."
+],
+[
+"Fungua kwenye tovuti ya matangazo",
+"Open on the streaming site"
+],
+[
+"Tazama hapa",
+"Watch here"
+],
+[
+"Hakuna matangazo yaliyopangwa kwa sasa.",
+"No broadcasts are scheduled yet."
+],
+[
+"Huduma zote",
+"All ministries"
+],
+[
+"Maelezo zaidi kuhusu huduma hii yatatolewa hivi karibuni.",
+"More about this ministry will be shared soon."
+],
+[
+"KUA · UNGANA · HUDUMU",
+"GROW · CONNECT · SERVE"
+],
+[
+"Huduma zetu",
+"Our ministries"
+],
+[
+"Huduma hiyo haikupatikana.",
+"That ministry could not be found."
+],
+[
+"Jifunze zaidi",
+"Learn more"
+],
+[
+"Inapakia habari…",
+"Loading story…"
+],
+[
+"Habari hii haipatikani.",
+"This story is not available."
+],
+[
+"Habari na simulizi",
+"News & stories"
+],
+[
+"Imani kwa vitendo katika pwani yetu.",
+"Faith in action across our coast."
+],
+[
+"Simulizi za ibada, huduma na ukuaji kutoka makanisa na jamii kote East-Coastal Tanzania Field.",
+"Stories of worship, service and growth from churches and communities throughout East-Coastal Tanzania Field."
+],
+[
+"Habari mpya kutoka ECF",
+"Latest from ECF"
+],
+[
+"Taarifa za Field",
+"Field updates"
+],
+[
+"Soma habari",
+"Read story"
+],
+[
+"Maelezo ya",
+"Details for"
+],
+[
+"Funga maelezo ya",
+"Close details for"
+],
+[
+"Maelezo yatapatikana hivi karibuni.",
+"Profile details coming soon."
+],
+[
+"UONGOZI WA HUDUMA",
+"SERVANT LEADERSHIP"
+],
+[
+"Viongozi wa ECF",
+"Our ECF leaders"
+],
+[
+"Uongozi mkuu",
+"Top leadership"
+],
+[
+"Viongozi wa huduma",
+"Ministry leadership"
+],
+[
+"Taarifa za viongozi zitaonekana zikiongezwa na msimamizi.",
+"Leader profiles will appear here once added by the website administrator."
+]
+];
