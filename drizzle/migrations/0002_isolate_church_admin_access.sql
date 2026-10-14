@@ -1,0 +1,14 @@
+CREATE TABLE public.church_admins (user_id uuid PRIMARY KEY, created_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT ON public.church_admins TO authenticated;
+GRANT ALL ON public.church_admins TO service_role;
+ALTER TABLE public.church_admins ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Read own church admin role" ON public.church_admins FOR SELECT TO authenticated USING (user_id = auth.uid());
+CREATE OR REPLACE FUNCTION public.is_church_admin() RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$ SELECT EXISTS(SELECT 1 FROM public.church_admins WHERE user_id = auth.uid()) $$;
+CREATE OR REPLACE FUNCTION public.handle_new_user() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$ BEGIN INSERT INTO public.profiles(id,full_name,email) VALUES(new.id,coalesce(new.raw_user_meta_data->>'full_name',new.raw_user_meta_data->>'name',split_part(new.email,'@',1)),coalesce(new.email,'')); INSERT INTO public.user_roles(user_id,role) VALUES(new.id,'collector'); RETURN new; END; $$;
+CREATE OR REPLACE FUNCTION public.assign_verified_church_admin() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$ BEGIN IF lower(new.email) = 'idrisinc03@gmail.com' AND new.email_confirmed_at IS NOT NULL THEN INSERT INTO public.church_admins(user_id) VALUES(new.id) ON CONFLICT DO NOTHING; END IF; RETURN new; END; $$;
+CREATE TRIGGER church_admin_verified AFTER INSERT OR UPDATE OF email_confirmed_at ON auth.users FOR EACH ROW EXECUTE FUNCTION public.assign_verified_church_admin();
+ALTER POLICY "Published church content" ON public.church_content USING (published OR public.is_church_admin());
+ALTER POLICY "Admins manage church content" ON public.church_content USING (public.is_church_admin()) WITH CHECK (public.is_church_admin());
+ALTER POLICY "Admins upload church media" ON storage.objects WITH CHECK (bucket_id='church-media' AND public.is_church_admin());
+ALTER POLICY "Admins update church media" ON storage.objects USING (bucket_id='church-media' AND public.is_church_admin()) WITH CHECK (bucket_id='church-media' AND public.is_church_admin());
+ALTER POLICY "Admins delete church media" ON storage.objects USING (bucket_id='church-media' AND public.is_church_admin());

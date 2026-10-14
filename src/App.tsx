@@ -15,6 +15,7 @@ import { StoreProvider } from "./data/store";
 import FieldSite from "./pages/FieldSite";
 import NewsPage from "./pages/NewsPage";
 import AboutPage from "./pages/AboutPage";
+import ChurchAdmin from "./pages/ChurchAdmin";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -29,6 +30,8 @@ const App = () => (
         <Routes>
           <Route path="/" element={<FieldSite />} />
           <Route path="/news" element={<NewsPage />} />
+          <Route path="/news/:id" element={<NewsPage />} />
+          <Route path="/admin" element={<ChurchAdmin />} />
           <Route path="/about" element={<AboutPage />} />
           <Route element={<AppLayout />}>
             <Route path="/app" element={<Dashboard />} />
