@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ChevronDown, Facebook, Instagram, Menu, MessageCircle, Twitter, X, Youtube } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useChurchContent } from "@/data/church-content";
+import { useChurchContent, useLang } from "@/data/church-content";
 
 
 type ChurchHeaderProps = { overlay?: boolean; floating?: boolean };
@@ -14,11 +14,20 @@ export default function ChurchHeader({ overlay = false, floating = false }: Chur
   const brand = byKind("brand")[0]?.data;
   const live = byKind("live")[0]?.data;
   const links = byKind("nav").map((item) => ({ label: item.data.title, href: item.data.href || "/" }));
+  const footer = byKind("footer")[0]?.data ?? {};
+  const { lang, setLang, t } = useLang();
+  const socials = [{ k: "facebook", I: Facebook }, { k: "youtube", I: Youtube }, { k: "instagram", I: Instagram }, { k: "x", I: Twitter }, { k: "whatsapp", I: MessageCircle }].filter(({ k }) => /^https:\/\//.test(footer[k] || ""));
   const ink = overlay ? "text-primary-foreground" : "text-foreground";
 
   return (
     <header className={`${floating ? "absolute inset-x-3 top-3 md:inset-x-6 md:top-6 bg-card text-card-foreground rounded-md" : overlay ? "absolute inset-x-0 top-0" : "relative bg-card border-b border-border"} z-30`}>
-      <div className={`max-w-7xl mx-auto px-4 md:px-6 min-h-20 flex items-center justify-between gap-3 ${floating ? "text-foreground" : ink}`}>
+      <div className={`max-w-7xl mx-auto px-4 md:px-6 pt-2 flex items-center justify-end gap-1 text-xs ${floating ? "text-foreground" : ink}`}>
+        {socials.map(({ k, I }) => <a key={k} href={footer[k]} target="_blank" rel="noopener noreferrer" aria-label={k} className="w-7 h-7 grid place-items-center rounded-full opacity-75 hover:opacity-100 hover:text-accent"><I className="w-3.5 h-3.5" /></a>)}
+        <div className="ml-2 flex border border-current/30 rounded-full overflow-hidden" role="group" aria-label={t("Lugha", "Language")}>
+          {(["sw", "en"] as const).map((code) => <button key={code} type="button" aria-pressed={lang === code} onClick={() => setLang(code)} className={`px-2.5 py-0.5 font-semibold ${lang === code ? "bg-accent text-accent-foreground" : "opacity-75 hover:opacity-100"}`}>{code === "sw" ? "SW" : "EN"}</button>)}
+        </div>
+      </div>
+      <div className={`max-w-7xl mx-auto px-4 md:px-6 min-h-16 flex items-center justify-between gap-3 ${floating ? "text-foreground" : ink}`}>
         <Link to="/" className="flex items-center gap-3" aria-label="ECF home">
           {brand?.logoImage ? <img src={brand.logoImage} alt="ECF logo" className="w-11 h-11 shrink-0 object-contain" /> : <span className="w-10 h-10 shrink-0 border border-current/40 grid place-items-center font-bold text-sm">ECF</span>}
           <span className="leading-tight max-w-[240px]">
@@ -36,9 +45,9 @@ export default function ChurchHeader({ overlay = false, floating = false }: Chur
               </div>
             </div>
           </div> : <Link key={item.label} to={item.href} className="opacity-85 hover:opacity-100 hover:text-accent transition-colors">{item.label}</Link>)}
-          <Button asChild className="bg-accent text-accent-foreground hover:bg-accent/90"><Link to="/live">{live?.isLive === "yes" && <span className="w-2 h-2 rounded-full bg-destructive animate-pulse" />}{live?.buttonLabel || "Watch Live"}</Link></Button>
+          <Button asChild className="bg-accent text-accent-foreground hover:bg-accent/90"><Link to="/live">{live?.isLive === "yes" && <span className="w-2 h-2 rounded-full bg-destructive animate-pulse" />}{live?.buttonLabel || t("Tazama Mubashara", "Watch Live")}</Link></Button>
         </nav>
-        <Button variant="ghost" size="icon" className="lg:hidden shrink-0 text-current" aria-expanded={open} aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen((value) => !value)}>
+        <Button variant="ghost" size="icon" className="lg:hidden shrink-0 text-current" aria-expanded={open} aria-label={open ? t("Funga menyu", "Close menu") : t("Fungua menyu", "Open menu")} onClick={() => setOpen((value) => !value)}>
           {open ? <X /> : <Menu />}
         </Button>
       </div>
@@ -46,7 +55,7 @@ export default function ChurchHeader({ overlay = false, floating = false }: Chur
         <nav className="lg:hidden mx-4 mb-4 bg-card text-card-foreground border border-border shadow-xl p-3 max-h-[70vh] overflow-y-auto" aria-label="Mobile navigation">
           {links.map((item) => <Link key={item.label} to={item.href} onClick={() => setOpen(false)} className="block px-3 py-3 hover:bg-muted font-semibold">{item.label}</Link>)}
           {ministries.map((item) => <Link key={item.id} to={`/ministries/${item.id}`} onClick={() => setOpen(false)} className="block pl-7 pr-3 py-2 text-sm hover:bg-muted">{item.data.title}</Link>)}
-          <Button asChild className="w-full bg-accent text-accent-foreground mt-2"><Link to="/live" onClick={() => setOpen(false)}>{live?.buttonLabel || "Watch Live"}</Link></Button>
+          <Button asChild className="w-full bg-accent text-accent-foreground mt-2"><Link to="/live" onClick={() => setOpen(false)}>{live?.buttonLabel || t("Tazama Mubashara", "Watch Live")}</Link></Button>
         </nav>
       )}
     </header>

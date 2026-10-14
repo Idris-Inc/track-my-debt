@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import group from '@/assets/DSC04263.jpg.asset.json';
@@ -29,30 +30,45 @@ export const defaults: ContentItem[] = [
     { day: '22', month: 'NOV', title: 'Coastal Evangelism Launch', place: 'Lindi' },
   ].map((data, position) => ({ id: `event-${position}`, kind: 'event', data, position, published: true })),
   { id: 'about', kind: 'about', position: 0, published: true, data: { title: 'East-Coastal Tanzania Field', text: 'A family of Seventh-day Adventist believers sharing hope through worship, health, education and service.', mission: 'Make disciples who reflect Christ in every coastal town.', image: photos.group, secondaryImage: photos.discussion } },
-  { id: 'home', kind: 'home', position: 0, published: true, data: { aboutTitle: 'Reflecting Christ in every coastal community.', aboutText: 'Together we worship on the Sabbath, care for our communities and prepare for the soon return of Jesus.', aboutImage: photos.participant, worshipImage: photos.preacher, faithImage: photos.group, faithTitle: 'Searching for something more?', faithText: 'Find Jesus in the Seventh-day Adventist Church.', givingTitle: 'Your giving carries hope further.', givingText: 'Faithful stewardship supports worship, ministry and community service.', searchTitle: 'What are you looking for?', spotlightEyebrow: 'FAITH IN ACTION', spotlightTitle: 'Spotlight from the Field', ministriesEyebrow: 'GROW · CONNECT · SERVE', ministriesTitle: 'Explore our ministries', ministriesText: 'A place for every generation to grow in faith and share their gifts. Together, we put the love of Christ into practice.', aboutEyebrow: 'ONE FAITH. ONE MISSION.', aboutButton: 'Who we are', latestTitle: 'The Latest from East-Coastal Tanzania Field', worshipTitle: 'Join Sabbath worship', worshipText: 'A time to pause, worship and grow together in God’s word.', givingButton: 'Explore stewardship', givingLink: 'https://www.adventist.org/stewardship/' } },
-  ...[['About', '/about'], ['Ministries', '/ministries'], ['Team', '/team'], ['News', '/news'], ['Events', '/#events'], ['Churches', '/churches'], ['Give', '/#give']].map(([title, href], position) => ({ id: `nav-${position}`, kind: 'nav', position, published: true, data: { title, href } })),
-  { id: 'footer', kind: 'footer', position: 0, published: true, data: { title: 'East-Coastal Tanzania Field', subtitle: 'Seventh-day Adventist Church', text: 'Sharing faith, hope and wholeness.', address: '', phone: '', email: '', facebook: '', youtube: '', instagram: '' } },
-  { id: 'live', kind: 'live', position: 0, published: true, data: { title: 'Sabbath worship live', buttonLabel: 'Watch Live', streamLink: '', isLive: 'no', text: 'Join us for worship. When we are not live, the most recent service is shown here.' } },
-  ...['Youth & Pathfinders', 'Children', 'Women', 'Health', 'Education', 'Sabbath School', 'Music', 'Evangelism'].map((title, position) => ({ id: `ministry-${position}`, kind: 'ministry', position, published: true, data: { title, text: 'Details for this ministry will be shared soon.', body: '', image: photos.meeting, leader: '', contact: '' } })),
+  { id: 'home', kind: 'home', position: 0, published: true, data: { aboutTitle: 'Reflecting Christ in every coastal community.', aboutText: 'Together we worship on the Sabbath, care for our communities and prepare for the soon return of Jesus.', aboutImage: photos.participant, worshipImage: photos.preacher, faithImage: photos.group, faithTitle: 'Searching for something more?', faithText: 'Find Jesus in the Seventh-day Adventist Church.', givingTitle: 'Your giving carries hope further.', givingText: 'Faithful stewardship supports worship, ministry and community service.', searchTitle: 'Unatafuta nini?', searchTitle_en: 'What are you looking for?', spotlightEyebrow: 'IMANI KWA VITENDO', spotlightEyebrow_en: 'FAITH IN ACTION', spotlightTitle: 'Habari kuu kutoka Field', spotlightTitle_en: 'Spotlight from the Field', ministriesEyebrow: 'KUA · UNGANA · HUDUMU', ministriesEyebrow_en: 'GROW · CONNECT · SERVE', ministriesTitle: 'Gundua huduma zetu', ministriesTitle_en: 'Explore our ministries', ministriesText: 'Mahali kwa kila kizazi kukua katika imani na kushiriki karama zao. Pamoja, tunatenda upendo wa Kristo.', ministriesText_en: 'A place for every generation to grow in faith and share their gifts. Together, we put the love of Christ into practice.', aboutEyebrow: 'IMANI MOJA. UTUME MMOJA.', aboutEyebrow_en: 'ONE FAITH. ONE MISSION.', aboutButton: 'Sisi ni nani', aboutButton_en: 'Who we are', latestTitle: 'Habari mpya kutoka East-Coastal Tanzania Field', latestTitle_en: 'The Latest from East-Coastal Tanzania Field', worshipTitle: 'Jiunge na ibada ya Sabato', worshipTitle_en: 'Join Sabbath worship', worshipText: 'Wakati wa kutulia, kuabudu na kukua pamoja katika neno la Mungu.', worshipText_en: 'A time to pause, worship and grow together in God’s word.', givingButton: 'Jifunze kuhusu uwakili', givingButton_en: 'Explore stewardship', givingLink: 'https://www.adventist.org/stewardship/' } },
+  ...[['Kuhusu', 'About', '/about'], ['Huduma', 'Ministries', '/ministries'], ['Viongozi', 'Team', '/team'], ['Habari', 'News', '/news'], ['Picha', 'Gallery', '/gallery'], ['Makanisa', 'Churches', '/churches'], ['Toa', 'Give', '/#give']].map(([title, title_en, href], position) => ({ id: `nav-${position}`, kind: 'nav', position, published: true, data: { title, title_en, href } })),
+  { id: 'footer', kind: 'footer', position: 0, published: true, data: { title: 'East-Coastal Tanzania Field', subtitle: 'Seventh-day Adventist Church', text: 'Tukishiriki imani, tumaini na ukamilifu.', text_en: 'Sharing faith, hope and wholeness.', address: 'East-Coastal Tanzania Field, Dar es Salaam, Tanzania', phone: '', email: '', facebook: '', youtube: '', instagram: '', x: '', whatsapp: '' } },
+  ...[['Tafuta kanisa', 'Find a church', '/churches', 'map'], ['Ibada ya Sabato', 'Sabbath worship', '/live', 'play'], ['Matukio yajayo', 'Upcoming events', '/#events', 'calendar'], ['Zaka na sadaka', 'Tithes & offerings', '/#give', 'heart']].map(([title, title_en, href, icon], position) => ({ id: `shortcut-${position}`, kind: 'shortcut', position, published: true, data: { title, title_en, href, icon } })),
+  ...[['Pata majibu', 'Find answers', 'https://www.adventist.org/jesus/'], ['Elewa Biblia', 'Understand the Bible', 'https://www.adventist.org/bible/'], ['Waadventista wanaamini nini?', 'What do Adventists believe?', 'https://www.adventist.org/beliefs/'], ['Omba maombi', 'Ask for prayer', '/#prayer']].map(([title, title_en, href], position) => ({ id: `faith-${position}`, kind: 'faithlink', position, published: true, data: { title, title_en, href } })),
+  ...['One Voice 27', 'I Will Go', 'Hope Channel', 'Adventist Mission'].map((title, position) => ({ id: `partner-${position}`, kind: 'partner', position, published: true, data: { title, image: '', href: '' } })),
+  { id: 'live', kind: 'live', position: 0, published: true, data: { title: 'Ibada ya Sabato mubashara', title_en: 'Sabbath worship live', buttonLabel: 'Tazama Mubashara', buttonLabel_en: 'Watch Live', scheduleTitle: 'Matangazo yajayo', scheduleTitle_en: 'Upcoming broadcasts', streamLink: '', isLive: 'no', text: 'Join us for worship. When we are not live, the most recent service is shown here.' } },
+  ...[['Vijana na Watafuta Njia', 'Youth & Pathfinders'], ['Watoto', 'Children'], ['Wanawake', 'Women'], ['Afya', 'Health'], ['Elimu', 'Education'], ['Shule ya Sabato', 'Sabbath School'], ['Muziki', 'Music'], ['Uinjilisti', 'Evangelism']].map(([title, title_en], position) => ({ id: `ministry-${position}`, kind: 'ministry', position, published: true, data: { title, title_en, text: 'Maelezo ya huduma hii yatatolewa hivi karibuni.', text_en: 'Details for this ministry will be shared soon.', body: '', image: photos.meeting, leader: '', contact: '' } })),
   { id: 'brand', kind: 'brand', position: 0, published: true, data: { title: 'East-Coastal Tanzania Field', subtitle: 'Seventh-day Adventist Church', logoImage: '' } },
-  { id: 'prayer', kind: 'prayer', position: 0, published: true, data: { title: 'A place to pray together', subtitle: 'Every voice, every need', text: 'Our Prayer Ministry unites members in interceding for one another, giving thanks for answered prayers, and inviting anyone to share a request or a testimony of God’s goodness.', promiseTitle: 'God is near to every heart that calls on Him.', verses: '"Fear not, for I am with you." | Isaiah 41:10\n"The Lord is near to all who call on him." | Psalm 145:18\n"Cast all your anxiety on him because he cares for you." | 1 Peter 5:7\n"God is our refuge and strength, an ever-present help in trouble." | Psalm 46:1', prayerHours: '04:30 | 13:00 | 19:00', image: photos.preacher, joinLink: '' } },
+  { id: 'prayer', kind: 'prayer', position: 0, published: true, data: { title: 'Mahali pa kuomba pamoja', title_en: 'A place to pray together', subtitle: 'Kila sauti, kila hitaji', subtitle_en: 'Every voice, every need', text: 'Huduma yetu ya Maombi inawaunganisha washiriki kuombeana, kushukuru kwa maombi yaliyojibiwa, na kumkaribisha yeyote kushiriki ombi au ushuhuda wa wema wa Mungu.', text_en: 'Our Prayer Ministry unites members in interceding for one another, giving thanks for answered prayers, and inviting anyone to share a request or a testimony of God’s goodness.', promiseTitle: 'Mungu yu karibu na kila moyo unaomwita.', promiseTitle_en: 'God is near to every heart that calls on Him.', verses: '"Fear not, for I am with you." | Isaiah 41:10\n"The Lord is near to all who call on him." | Psalm 145:18\n"Cast all your anxiety on him because he cares for you." | 1 Peter 5:7\n"God is our refuge and strength, an ever-present help in trouble." | Psalm 46:1', prayerHours: '04:30 | 13:00 | 19:00', image: photos.preacher, joinLink: '' } },
 ];
 
+export const textKey = (key: string) => !/(image|href|link|slug|email|phone|facebook|instagram|youtube|whatsapp|^x$|isLive|icon|album|day|date|time|position)/i.test(key) && !key.endsWith('_en');
+type Lang = 'sw' | 'en';
+const listeners = new Set<() => void>();
+let lang: Lang = (typeof localStorage !== 'undefined' && localStorage.getItem('ecf-lang') === 'en') ? 'en' : 'sw';
+export function setLang(next: Lang) { lang = next; localStorage.setItem('ecf-lang', next); document.documentElement.lang = next; listeners.forEach((l) => l()); }
+export function useLang() {
+  const current = useSyncExternalStore((l) => { listeners.add(l); return () => listeners.delete(l); }, () => lang);
+  return { lang: current, setLang, t: (sw: string, en: string) => (current === 'en' ? en : sw) };
+}
+function localize(data: ContentData, current: Lang): ContentData {
+  if (current !== 'en') return data;
+  const out = { ...data };
+  for (const key of Object.keys(data)) if (key.endsWith('_en') && data[key]) out[key.slice(0, -3)] = data[key];
+  return out;
+}
 export const singletonKinds = ['home', 'about', 'brand', 'prayer', 'footer', 'live'];
 export function safeLink(value: string) {
   return /^(\/(?!\/)|#|https:\/\/)/.test(value) ? value : '/';
 }
 export async function resolveContent(items: ContentItem[]) {
-  return Promise.all(items.map(async (item) => {
-    const data = { ...item.data };
-    for (const [key, value] of Object.entries(data)) {
-      if (value.startsWith('storage:')) {
-        const { data: signed } = await supabase.storage.from('church-media').createSignedUrl(value.slice(8), 3600);
-        data[key] = signed?.signedUrl ?? photos.group;
-      }
-    }
-    return { ...item, data };
-  }));
+  const paths = [...new Set(items.flatMap((item) => Object.values(item.data).filter((v) => typeof v === 'string' && v.startsWith('storage:')).map((v) => v.slice(8))))];
+  const urls: Record<string, string> = {};
+  for (let i = 0; i < paths.length; i += 100) {
+    const { data } = await supabase.storage.from('church-media').createSignedUrls(paths.slice(i, i + 100), 3600);
+    data?.forEach((row) => { if (row.path && row.signedUrl) urls[row.path] = row.signedUrl; });
+  }
+  return items.map((item) => ({ ...item, data: Object.fromEntries(Object.entries(item.data).map(([k, v]) => [k, typeof v === 'string' && v.startsWith('storage:') ? urls[v.slice(8)] ?? photos.group : v])) }));
 }
 export function useChurchContent() {
   const query = useQuery({ queryKey: ['church-content'], queryFn: async () => {
@@ -61,11 +77,13 @@ export function useChurchContent() {
     return resolveContent(data as ContentItem[]);
   }, refetchInterval: 60000 });
   const items = query.data ?? defaults;
+  const { lang: current } = useLang();
+  const optional = ['album', 'photo', 'stream', 'leader', 'church', 'page'];
   const byKind = (kind: string) => {
-    const found = items.filter((item) => item.kind === kind);
-    if (!found.length) return defaults.filter((item) => item.kind === kind);
+    let found = items.filter((item) => item.kind === kind);
+    if (!found.length && !(query.data && optional.includes(kind))) found = defaults.filter((item) => item.kind === kind);
     const base = singletonKinds.includes(kind) ? defaults.find((item) => item.kind === kind) : undefined;
-    return base ? found.map((item) => ({ ...item, data: { ...base.data, ...item.data } })) : found;
+    return found.map((item) => ({ ...item, data: localize(base ? { ...base.data, ...item.data } : item.data, current) }));
   };
   return { items, byKind, loading: query.isLoading };
 }
