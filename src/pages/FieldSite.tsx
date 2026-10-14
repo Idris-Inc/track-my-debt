@@ -42,6 +42,9 @@ export default function FieldSite() {
   const home = byKind('home')[0]?.data;
   const ministryItems = byKind('ministry');
   const prayer = byKind('prayer')[0]?.data;
+  const iconMap: Record<string, typeof MapPin> = { map: MapPin, play: PlayCircle, calendar: CalendarDays, heart: HeartHandshake, book: BookOpen, users: Users, music: Music };
+  const shortcutItems = byKind('shortcut').map((item) => ({ icon: iconMap[item.data.icon] || ArrowRight, label: item.data.title, href: safeLink(item.data.href || '/') }));
+  const faithItems = byKind('faithlink').map((item) => ({ label: item.data.title, href: safeLink(item.data.href || '/') }));
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
@@ -96,7 +99,7 @@ export default function FieldSite() {
       <main>
         <section className="bg-secondary border-b border-border" aria-label="Quick links">
           <div className="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-4 px-5 md:px-8">
-            {shortcuts.map(({ icon: Icon, label, href }) => <Button key={label} asChild variant="ghost" className="h-auto min-h-24 justify-start whitespace-normal rounded-none border-b lg:border-b-0 border-border py-5 px-3 md:px-6 text-primary hover:bg-background"><Link to={href}><Icon className="text-primary" /><span className="flex-1 text-left font-semibold">{label}</span><ArrowRight className="opacity-50" /></Link></Button>)}
+            {shortcutItems.map(({ icon: Icon, label, href }) => <Button key={label} asChild variant="ghost" className="h-auto min-h-24 justify-start whitespace-normal rounded-none border-b lg:border-b-0 border-border py-5 px-3 md:px-6 text-primary hover:bg-background"><a href={href}><Icon className="text-primary" /><span className="flex-1 text-left font-semibold">{label}</span><ArrowRight className="opacity-50" /></a></Button>)}
           </div>
         </section>
         <section className="px-6 py-14 md:py-16 max-w-3xl mx-auto text-center" aria-label="Search ECF">
@@ -151,7 +154,7 @@ export default function FieldSite() {
           <img src={home?.faithImage || hero} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover" /><div className="absolute inset-0 hero-shade" />
           <div className="relative max-w-7xl mx-auto px-6 md:px-8 grid md:grid-cols-2 gap-10 md:gap-16 items-center text-primary-foreground">
             <div><h2 id="faith-heading" className="text-3xl md:text-4xl font-semibold leading-tight">{home?.faithTitle}</h2><p className="story-copy text-lg mt-5 leading-relaxed max-w-lg">{home?.faithText}</p></div>
-            <div className="border-t border-primary-foreground/30">{faithLinks.map((item) => <Button key={item.label} asChild variant="ghost" className="w-full h-auto min-h-14 py-4 px-0 justify-between whitespace-normal text-left rounded-none border-b border-primary-foreground/30 hover:bg-primary-foreground/10 hover:text-primary-foreground"><a href={item.href} target="_blank" rel="noopener noreferrer"><span>{item.label}</span><ArrowRight /></a></Button>)}</div>
+            <div className="border-t border-primary-foreground/30">{faithItems.map((item) => <Button key={item.label} asChild variant="ghost" className="w-full h-auto min-h-14 py-4 px-0 justify-between whitespace-normal text-left rounded-none border-b border-primary-foreground/30 hover:bg-primary-foreground/10 hover:text-primary-foreground"><a href={item.href} {...(item.href.startsWith("https://") ? { target: "_blank", rel: "noopener noreferrer" } : {})}><span>{item.label}</span><ArrowRight /></a></Button>)}</div>
           </div>
         </section>
       </main>

@@ -97,6 +97,27 @@ export type Database = {
         }
         Relationships: []
       }
+      church_staff: {
+        Row: {
+          allowed_kinds: string[]
+          created_at: string
+          email: string
+          user_id: string
+        }
+        Insert: {
+          allowed_kinds?: string[]
+          created_at?: string
+          email: string
+          user_id: string
+        }
+        Update: {
+          allowed_kinds?: string[]
+          created_at?: string
+          email?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       debtors: {
         Row: {
           address: string | null
@@ -398,6 +419,7 @@ export type Database = {
     }
     Functions: {
       can_access_debtor: { Args: { _debtor: string }; Returns: boolean }
+      can_edit_church_kind: { Args: { _kind: string }; Returns: boolean }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -406,6 +428,7 @@ export type Database = {
         Returns: boolean
       }
       is_church_admin: { Args: never; Returns: boolean }
+      is_church_editor: { Args: never; Returns: boolean }
       is_staff: { Args: { _user_id: string }; Returns: boolean }
       pray_for: { Args: { _id: string }; Returns: number }
       prayer_wall: {
@@ -418,6 +441,10 @@ export type Database = {
           message: string
           prayed_count: number
         }[]
+      }
+      set_church_staff: {
+        Args: { _email: string; _kinds: string[] }
+        Returns: string
       }
     }
     Enums: {
