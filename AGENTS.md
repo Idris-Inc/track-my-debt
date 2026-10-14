@@ -1,4 +1,7 @@
 # Architecture Rules
 
 - Church public pages share `ChurchHeader` and live outside the `/app` staff layout so public identity stays consistent while the paused debt app remains isolated.
-- Homepage search filters public page and section destinations locally; hero slides are manually controlled so navigation works without backend dependencies or unexpected motion.
+- Homepage search filters public destinations locally; hero slides advance every 6.5 seconds with manual/pause controls and stop for hover, focus, hidden tabs and reduced motion for accessibility.
+- Church content is stored in `church_content` with public published-only reads; `/admin` manages shared slides, stories, events and page copy using independent `church_admins` permissions so debt staff roles grant no church editing rights.
+- Uploaded website photos use asset pointers; admin-uploaded photos use protected Cloud storage and renewable signed URLs so public bucket settings need not change.
+- Verified church administrator onboarding uses the approved email in an auth lifecycle trigger; other signups never acquire administrative privileges automatically.
