@@ -1,3 +1,4 @@
+import SiteFooter from '@/components/church/SiteFooter';
 import { BookOpen, Globe2, HeartHandshake, Users } from "lucide-react";
 import ChurchHeader from "@/components/church/ChurchHeader";
 import { useChurchContent, photos } from "@/data/church-content";
@@ -47,7 +48,7 @@ export default function AboutPage() {
             </div>
           </div>
         </section>
-      </main>
+      </main><SiteFooter />
     </div>
   );
 }

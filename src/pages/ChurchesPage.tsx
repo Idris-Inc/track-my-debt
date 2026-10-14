@@ -1,3 +1,4 @@
+import SiteFooter from '@/components/church/SiteFooter';
 import { useState } from 'react';
 import { Clock, MapPin, Search, User, ExternalLink } from 'lucide-react';
 import ChurchHeader from '@/components/church/ChurchHeader';
@@ -18,6 +19,6 @@ export default function ChurchesPage() {
           <div className="flex items-center gap-3 mt-5 pt-4 border-t border-border">{data.pastorImage ? <img src={data.pastorImage} alt={data.pastor} className="w-12 h-12 rounded-full object-cover" /> : <span className="w-12 h-12 rounded-full bg-secondary grid place-items-center"><User className="w-5 h-5 text-primary" /></span>}<div><p className="text-sm font-semibold">{data.pastor || 'Pastor to be announced'}</p><p className="text-xs text-muted-foreground">District pastor</p></div></div>
           {/^https:\/\//.test(data.mapLink || '') && <a href={data.mapLink} target="_blank" rel="noopener noreferrer" className="text-sm text-primary mt-4 inline-flex items-center gap-1 hover:underline">Open in maps<ExternalLink className="w-3 h-3" /></a>}
         </div></article>)}</div> : <p className="mt-10 p-8 border border-dashed border-border rounded-md text-muted-foreground">{churches.length ? 'No churches match your search.' : 'Churches will appear here once added by the website administrator.'}</p>}
-    </main>
+    </main><SiteFooter />
   </div>;
 }

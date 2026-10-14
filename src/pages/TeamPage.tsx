@@ -1,3 +1,4 @@
+import SiteFooter from '@/components/church/SiteFooter';
 import { useState } from 'react';
 import { Facebook, Instagram, Mail, Phone, Twitter, Youtube, RotateCcw } from 'lucide-react';
 import ChurchHeader from '@/components/church/ChurchHeader';
@@ -35,6 +36,6 @@ export default function TeamPage() {
   return <div className="ectf min-h-screen bg-background"><ChurchHeader />
     <main className="max-w-7xl mx-auto px-6 py-14"><p className="text-primary text-xs font-semibold mb-3">SERVANT LEADERSHIP</p><h1 className="text-4xl font-semibold">Our ECF leaders</h1><p className="story-copy text-muted-foreground mt-4 max-w-2xl">Meet the team serving the churches of East-Coastal Tanzania Field. Select a photo to read more.</p>
       {leaders.length ? <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-10">{leaders.map((item) => <LeaderCard key={item.id} data={item.data} />)}</div> : <p className="mt-10 p-8 border border-dashed border-border rounded-md text-muted-foreground">Leader profiles will appear here once added by the website administrator.</p>}
-    </main>
+    </main><SiteFooter />
   </div>;
 }

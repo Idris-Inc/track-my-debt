@@ -1,3 +1,4 @@
+import SiteFooter from '@/components/church/SiteFooter';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Mail, User } from 'lucide-react';
 import ChurchHeader from '@/components/church/ChurchHeader';
@@ -14,6 +15,6 @@ export default function MinistriesPage() {
       <article className="max-w-3xl mx-auto px-6 py-14"><div className="story-copy text-lg leading-relaxed whitespace-pre-line">{current.data.body || 'More about this ministry will be shared soon.'}</div>{(current.data.leader || current.data.contact) && <div className="mt-10 border-t border-border pt-6 space-y-2 text-sm">{current.data.leader && <p className="flex items-center gap-2"><User className="w-4 h-4 text-primary" />{current.data.leader}</p>}{current.data.contact && <p className="flex items-center gap-2"><Mail className="w-4 h-4 text-primary" />{current.data.contact}</p>}</div>}</article>
     </main> : <main className="max-w-7xl mx-auto px-6 py-14"><p className="text-primary text-xs font-semibold mb-3">GROW · CONNECT · SERVE</p><h1 className="text-4xl font-semibold">Our ministries</h1>{id && <p className="mt-4 text-muted-foreground">That ministry could not be found.</p>}
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-10">{ministries.map((item) => <Link key={item.id} to={`/ministries/${item.id}`} className="group border border-border rounded-md overflow-hidden hover:shadow-lg transition-shadow"><img src={item.data.image} alt="" loading="lazy" className="w-full aspect-[4/3] object-cover" /><div className="p-5"><h2 className="font-semibold group-hover:underline">{item.data.title}</h2><p className="text-sm text-muted-foreground mt-2 line-clamp-2">{item.data.text}</p><span className="text-sm text-primary mt-3 flex items-center gap-1">Learn more<ArrowRight className="w-4 h-4" /></span></div></Link>)}</div>
-    </main>}
+    </main>}<SiteFooter />
   </div>;
 }
