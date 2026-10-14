@@ -68,7 +68,7 @@ function localize(data: ContentData, current: Lang): ContentData {
   for (const key of Object.keys(data)) if (key.endsWith('_en') && data[key]) out[key.slice(0, -3)] = data[key];
   return out;
 }
-export const singletonKinds = ['home', 'about', 'brand', 'prayer', 'footer', 'live'];
+export const singletonKinds = ['pagetext', 'home', 'about', 'brand', 'prayer', 'footer', 'live'];
 export function safeLink(value: string) {
   return /^(\/(?!\/)|#|https:\/\/)/.test(value) ? value : '/';
 }
