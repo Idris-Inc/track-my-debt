@@ -281,12 +281,84 @@ export const pageText: [string, string][] = [
 "Page not found"
 ],
 [
+"Habari kutoka Field",
+"News from the Field"
+],
+[
+"Karibu ECF",
+"Welcome to ECF"
+],
+[
+"Slaidi kuu",
+"Featured slides"
+],
+[
+"Slaidi iliyopita",
+"Previous slide"
+],
+[
+"Slaidi inayofuata",
+"Next slide"
+],
+[
+"Endesha slaidi",
+"Play slideshow"
+],
+[
+"Simamisha slaidi",
+"Pause slideshow"
+],
+[
+"Viungo vya haraka",
+"Quick links"
+],
+[
+"Tafuta ECF",
+"Search ECF"
+],
+[
+"Tafuta kurasa na rasilimali za ECF",
+"Search ECF pages and resources"
+],
+[
 "Hakuna kilichopatikana.",
 "No matches found."
 ],
 [
 "Habari zote",
 "All news"
+],
+[
+"HABARI MPYA",
+"LATEST NEWS"
+],
+[
+"Habari zote",
+"All News"
+],
+[
+"Matukio yote",
+"All Events"
+],
+[
+"Habari za karibuni",
+"Recent News"
+],
+[
+"IMANI KWA VITENDO",
+"FAITH IN ACTION"
+],
+[
+"Mapya katika huduma na jamii",
+"Latest in Service & Community"
+],
+[
+"Habari za jamii",
+"Community News"
+],
+[
+"Matukio yajayo",
+"Upcoming Events"
 ],
 [
 "Tazama mtandaoni",
