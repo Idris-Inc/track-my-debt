@@ -9,3 +9,4 @@
 - Bilingual content: base fields hold Swahili (default), English lives in `<field>_en`; `useChurchContent` localizes via the shared `useLang` store. Admin auto-translation runs in the `translate-content` edge function, restricted to church editors.
 - Church staff permissions live in `church_staff.allowed_kinds`; RLS uses `can_edit_church_kind(kind)` so staff only touch sections an admin granted.
 - Gallery uploads are queued until Save and inserted as a single photo batch; leader prominence is an explicit content field, and expanded profiles stay in the page grid for readable biographies.
+- Fixed public page wording uses `t(sw, en)`; `src/data/page-text.ts` lists those phrases (regenerate when adding new ones) so admins can override any of them via the singleton `pagetext` kind ("Page wording").
