@@ -42,7 +42,7 @@ export const defaults: ContentItem[] = [
   { id: 'prayer', kind: 'prayer', position: 0, published: true, data: { title: 'Mahali pa kuomba pamoja', title_en: 'A place to pray together', subtitle: 'Kila sauti, kila hitaji', subtitle_en: 'Every voice, every need', text: 'Huduma yetu ya Maombi inawaunganisha washiriki kuombeana, kushukuru kwa maombi yaliyojibiwa, na kumkaribisha yeyote kushiriki ombi au ushuhuda wa wema wa Mungu.', text_en: 'Our Prayer Ministry unites members in interceding for one another, giving thanks for answered prayers, and inviting anyone to share a request or a testimony of God’s goodness.', promiseTitle: 'Mungu yu karibu na kila moyo unaomwita.', promiseTitle_en: 'God is near to every heart that calls on Him.', verses: '"Fear not, for I am with you." | Isaiah 41:10\n"The Lord is near to all who call on him." | Psalm 145:18\n"Cast all your anxiety on him because he cares for you." | 1 Peter 5:7\n"God is our refuge and strength, an ever-present help in trouble." | Psalm 46:1', prayerHours: '04:30 | 13:00 | 19:00', image: photos.preacher, joinLink: '' } },
 ];
 
-export const textKey = (key: string) => !/(image|href|link|slug|email|phone|facebook|instagram|youtube|whatsapp|^x$|isLive|icon|album|day|date|time|position)/i.test(key) && !key.endsWith('_en');
+export const textKey = (key: string) => !/(image|href|link|slug|email|phone|facebook|instagram|youtube|whatsapp|^x$|isLive|featured|icon|album|day|date|time|position)/i.test(key) && !key.endsWith('_en');
 type Lang = 'sw' | 'en';
 const listeners = new Set<() => void>();
 let lang: Lang = (typeof localStorage !== 'undefined' && localStorage.getItem('ecf-lang') === 'en') ? 'en' : 'sw';
