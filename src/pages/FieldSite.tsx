@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, BookOpen, CalendarDays, GraduationCap, HeartHandshake, MapPin, Music, PlayCircle, Search, Stethoscope, Users, Baby, Pause, Play } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import ChurchHeader from '@/components/church/ChurchHeader';
-import { useChurchContent, photos, safeLink } from '@/data/church-content';
+import { useChurchContent, photos, safeLink, type ContentData } from '@/data/church-content';
 const hero = photos.group;
 const church = photos.preacher;
 const ministries = [
@@ -35,7 +35,7 @@ const faithLinks = [
 export default function FieldSite() {
   const { byKind } = useChurchContent();
   const slides = byKind('slide').map(item => item.data);
-  const stories = byKind('story').map(item => ({ ...item.data, id: item.id }));
+  const stories = byKind('story').map<ContentData>(item => ({ ...item.data, id: item.id }));
   const events = byKind('event').map(item => item.data);
   const home = byKind('home')[0]?.data;
   const [active, setActive] = useState(0);

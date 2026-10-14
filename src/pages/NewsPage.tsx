@@ -1,12 +1,12 @@
 import { ArrowRight } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import ChurchHeader from "@/components/church/ChurchHeader";
-import { useChurchContent } from "@/data/church-content";
+import { useChurchContent, type ContentData } from "@/data/church-content";
 
 export default function NewsPage() {
   const { id } = useParams();
   const { byKind, loading } = useChurchContent();
-  const stories = byKind('story').map(item => ({ ...item.data, id: item.id, img: item.data.image, section: item.data.category }));
+  const stories = byKind('story').map<ContentData>(item => ({ ...item.data, id: item.id, img: item.data.image, section: item.data.category }));
   const lead = stories[0];
   if (id) {
     const story = stories.find(item => item.id === id);
