@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Active
+- [x] Rotate all published ads automatically with manual controls and remove partner-logo boxes
 - [x] Rearrange Other useful links in the footer as a dedicated aligned list
 - [x] Remove secondary navigation, fit card photos, add repeating admin-timed promotion animation sequences, and align inner-page resource layouts
 - [x] Match News to uploaded three-column resource layout and add admin-managed floating promotions with one-minute dismissal
