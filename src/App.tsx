@@ -24,6 +24,7 @@ import ResetPassword from "./pages/ResetPassword";
 import LivePage from "./pages/LivePage";
 import CustomPage from "./pages/CustomPage";
 import GalleryPage from "./pages/GalleryPage";
+import DepartmentsPage from "./pages/DepartmentsPage";
 
 const queryClient = new QueryClient();
 
@@ -44,6 +45,9 @@ const App = () => (
           <Route path="/ministries/:id" element={<MinistriesPage />} />
           <Route path="/gallery" element={<GalleryPage />} />
           <Route path="/gallery/:id" element={<GalleryPage />} />
+          <Route path="/departments" element={<DepartmentsPage />} />
+          <Route path="/departments/:id" element={<DepartmentsPage />} />
+          <Route path="/events" element={<NewsPage />} />
           <Route path="/live" element={<LivePage />} />
           <Route path="/p/:slug" element={<CustomPage />} />
           <Route path="/team" element={<TeamPage />} />

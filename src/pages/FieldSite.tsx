@@ -20,13 +20,6 @@ const shortcuts = [
   { icon: CalendarDays, label: 'Upcoming events', href: '#events' },
   { icon: HeartHandshake, label: 'Tithes & offerings', href: '#give' },
 ];
-const resources = [
-  { name: 'About ECF', href: '/about', terms: 'mission beliefs jesus faith church' },
-  { name: 'News from the Field', href: '/news', terms: 'stories youth health community' },
-  { name: 'Ministries', href: '#ministries', terms: 'children women education music sabbath school pathfinders' },
-  { name: 'Upcoming events', href: '#events', terms: 'calendar congress retreat evangelism' },
-  { name: 'Find a church', href: '/churches', terms: 'directory worship congregation' },
-];
 const faithLinks = [
   { label: 'Find answers', href: 'https://www.adventist.org/jesus/' },
   { label: 'Understand the Bible', href: 'https://www.adventist.org/bible/' },
@@ -66,7 +59,8 @@ export default function FieldSite() {
   const [query, setQuery] = useState('');
   const slide = slides[active % slides.length];
   if (!slide) return <div className="ectf min-h-screen bg-background"><ChurchHeader /><main className="max-w-7xl mx-auto px-6 py-20"><h1 className="text-4xl font-semibold">East-Coastal Tanzania Field (ECF)</h1><Link to="/news" className="inline-block mt-6 text-primary">{t('Habari kutoka Field', 'News from the Field')}</Link></main></div>;
-  const results = resources.filter((item) => `${item.name} ${item.terms}`.toLowerCase().includes(query.trim().toLowerCase()));
+  const searchItems = byKind('searchlink').map((item) => ({ name: item.data.title, href: safeLink(item.data.href || '/'), terms: item.data.terms || '' }));
+  const results = searchItems.filter((item) => `${item.name} ${item.terms}`.toLowerCase().includes(query.trim().toLowerCase()));
   return (
     <div className="ectf min-h-screen bg-background">
       <div className="relative">
@@ -106,7 +100,7 @@ export default function FieldSite() {
         <section className="px-6 py-14 md:py-16 max-w-3xl mx-auto text-center" aria-label={t('Tafuta ECF', 'Search ECF')}>
           <h2 className="text-2xl md:text-3xl font-semibold">{home?.searchTitle}</h2>
           <div className="relative mt-6"><Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" /><input type="search" aria-label={t('Tafuta kurasa na rasilimali za ECF', 'Search ECF pages and resources')} value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Find a ministry, story, event or church…" className="w-full h-14 rounded-sm border border-border bg-background pl-12 pr-4 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring" /></div>
-          {query.trim() ? <div className="mt-3 border border-border text-left" aria-live="polite">{results.length ? results.map((item) => <Button key={item.name} asChild variant="ghost" className="w-full justify-between rounded-none"><Link to={item.href}>{t(({'About ECF':'Kuhusu ECF','News from the Field':'Habari kutoka Field','Ministries':'Huduma','Upcoming events':'Matukio yajayo','Find a church':'Tafuta kanisa'} as Record<string,string>)[item.name] ?? item.name, item.name)}<ArrowRight /></Link></Button>) : <p className="p-4 text-sm text-muted-foreground">{t('Hakuna kilichopatikana.', 'No matches found.')}</p>}</div> : <div className="flex flex-wrap justify-center gap-x-5 gap-y-2 mt-4">{[{ name: t('Imani yetu', 'Our beliefs'), href: '/about' }, { name: t('Tafuta kanisa', 'Find a church'), href: '/churches' }, { name: t('Vijana na Watafuta Njia', 'Youth & Pathfinders'), href: '#ministries' }].map((item) => <Link key={item.name} to={item.href} className="text-xs text-muted-foreground underline underline-offset-4 hover:text-primary">{item.name}</Link>)}</div>}
+          {query.trim() ? <div className="mt-3 border border-border text-left" aria-live="polite">{results.length ? results.map((item) => <Button key={item.name} asChild variant="ghost" className="w-full justify-between rounded-none">{/^https:/.test(item.href) ? <a href={item.href}>{item.name}<ArrowRight /></a> : <Link to={item.href}>{item.name}<ArrowRight /></Link>}</Button>) : <p className="p-4 text-sm text-muted-foreground">{t('Hakuna kilichopatikana.', 'No matches found.')}</p>}</div> : <div className="flex flex-wrap justify-center gap-x-5 gap-y-2 mt-4">{searchItems.slice(0, 3).map((item) => <Link key={item.name} to={item.href} className="text-xs text-muted-foreground underline underline-offset-4 hover:text-primary">{item.name}</Link>)}</div>}
         </section>
         <section id="news" className="section-anchor bg-ocean text-primary-foreground py-14 md:py-20">
           <div className="max-w-7xl mx-auto px-6 md:px-8">
@@ -128,7 +122,7 @@ export default function FieldSite() {
         <section id="latest" className="section-anchor bg-secondary py-16 md:py-20" aria-labelledby="latest-heading">
           <div className="max-w-7xl mx-auto px-6 md:px-8">
             <h2 id="latest-heading" className="text-3xl md:text-4xl font-semibold text-center leading-tight">{home?.latestTitle}</h2>
-            <div className="flex justify-center gap-3 mt-4 mb-10"><Button asChild variant="link"><Link to="/news">{t('Habari zote', 'All News')}</Link></Button><Button asChild variant="link"><a href="#events">{t('Matukio yote', 'All Events')}</a></Button></div>
+            <div className="flex justify-center gap-3 mt-4 mb-10"><Button asChild variant="link"><Link to="/news">{t('Habari zote', 'All News')}</Link></Button><Button asChild variant="link"><Link to="/news#events">{t('Matukio yote', 'All Events')}</Link></Button></div>
             <div className="grid lg:grid-cols-[1fr_1.3fr_1fr] gap-5 items-stretch">
               <article className="bg-background border border-border rounded-md p-6 md:p-7 flex flex-col">
                 <h3 className="text-xl font-semibold mb-6">{t('Habari za karibuni', 'Recent News')}</h3>
@@ -143,7 +137,7 @@ export default function FieldSite() {
               <article id="events" className="section-anchor bg-background border border-border rounded-md p-6 md:p-7 flex flex-col">
                 <h3 className="text-xl font-semibold mb-6">{t('Matukio yajayo', 'Upcoming Events')}</h3>
                 <ul className="space-y-6 flex-1">{events.map((event) => <li key={event.title} className="flex gap-4"><div className="w-16 h-20 shrink-0 bg-secondary rounded-sm flex flex-col items-center justify-center"><span className="text-2xl font-semibold text-primary">{event.day}</span><span className="text-xs text-muted-foreground mt-1">{event.month}</span></div><div><h4 className="text-sm font-semibold leading-relaxed">{event.title}</h4><p className="text-xs text-muted-foreground mt-2">{event.month === 'OCT' ? 'October' : 'November'} {event.day}, 2026</p><p className="text-xs text-muted-foreground mt-2 flex gap-1.5 items-center"><MapPin className="w-3 h-3 shrink-0" />{event.place}</p></div></li>)}</ul>
-                <Button asChild variant="link" className="self-start px-0 mt-6"><a href="#events">{t('Matukio yote', 'All Events')}<ArrowRight /></a></Button>
+                <Button asChild variant="link" className="self-start px-0 mt-6"><Link to="/news#events">{t('Matukio yote', 'All Events')}<ArrowRight /></Link></Button>
               </article>
             </div>
           </div>

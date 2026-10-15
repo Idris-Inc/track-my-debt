@@ -281,6 +281,30 @@ export const pageText: [string, string][] = [
 "Page not found"
 ],
 [
+"Nyingine",
+"Other"
+],
+[
+"Idara zote",
+"All departments"
+],
+[
+"Maelezo zaidi kuhusu idara hii yatatolewa hivi karibuni.",
+"More about this department will be shared soon."
+],
+[
+"Idara za ECF",
+"ECF departments"
+],
+[
+"Idara",
+"Departments"
+],
+[
+"Idara hiyo haikupatikana.",
+"That department could not be found."
+],
+[
 "Habari kutoka Field",
 "News from the Field"
 ],
@@ -323,18 +347,6 @@ export const pageText: [string, string][] = [
 [
 "Hakuna kilichopatikana.",
 "No matches found."
-],
-[
-"Imani yetu",
-"Our beliefs"
-],
-[
-"Tafuta kanisa",
-"Find a church"
-],
-[
-"Vijana na Watafuta Njia",
-"Youth & Pathfinders"
 ],
 [
 "Habari zote",
@@ -485,8 +497,8 @@ export const pageText: [string, string][] = [
 "This story is not available."
 ],
 [
-"Habari na simulizi",
-"News & stories"
+"Habari na Matukio",
+"News & Events"
 ],
 [
 "Imani kwa vitendo katika pwani yetu.",
@@ -507,6 +519,14 @@ export const pageText: [string, string][] = [
 [
 "Soma habari",
 "Read story"
+],
+[
+"Matukio yajayo",
+"Upcoming events"
+],
+[
+"Hakuna matukio kwa sasa.",
+"No upcoming events right now."
 ],
 [
 "Maelezo ya",

@@ -1,14 +1,18 @@
 import SiteFooter from '@/components/church/SiteFooter';
-import { ArrowRight } from "lucide-react";
-import { Link, useParams } from "react-router-dom";
+import { ArrowRight, MapPin } from "lucide-react";
+import { Link, useLocation, useParams } from "react-router-dom";
+import { useEffect } from "react";
 import ChurchHeader from "@/components/church/ChurchHeader";
 import { useChurchContent, useLang, type ContentData } from "@/data/church-content";
 
 export default function NewsPage() {
   const { id } = useParams();
+  const { hash, pathname } = useLocation();
+  useEffect(() => { const el = document.getElementById(pathname === '/events' ? 'events' : hash.slice(1)); if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth' }), 100); }, [hash, pathname]);
   const { byKind, loading } = useChurchContent();
   const { t } = useLang();
   const stories = byKind('story').map<ContentData>(item => ({ ...item.data, id: item.id, img: item.data.image, section: item.data.category }));
+  const events = byKind('event').map<ContentData>(item => ({ ...item.data, id: item.id }));
   const lead = stories[0];
   if (id) {
     const story = stories.find(item => item.id === id);
@@ -20,7 +24,7 @@ export default function NewsPage() {
       <main>
         <section className="max-w-7xl mx-auto px-5 md:px-8 py-14 md:py-20 grid lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-5">
-            <p className="text-accent font-bold uppercase tracking-[0.18em] text-xs">{t("Habari na simulizi", "News & stories")}</p>
+            <p className="text-accent font-bold uppercase tracking-[0.18em] text-xs">{t("Habari na Matukio", "News & Events")}</p>
             <h1 className="text-4xl md:text-6xl font-bold leading-tight mt-4">{t("Imani kwa vitendo katika pwani yetu.", "Faith in action across our coast.")}</h1>
             <p className="story-copy mt-6 text-lg text-muted-foreground leading-relaxed">{t("Simulizi za ibada, huduma na ukuaji kutoka makanisa na jamii kote East-Coastal Tanzania Field.", "Stories of worship, service and growth from churches and communities throughout East-Coastal Tanzania Field.")}</p>
           </div>
@@ -49,6 +53,12 @@ export default function NewsPage() {
                 </article>
               ))}
             </div>
+          </div>
+        </section>
+        <section id="events" className="section-anchor py-16 md:py-20">
+          <div className="max-w-7xl mx-auto px-5 md:px-8">
+            <h2 className="text-3xl md:text-4xl font-bold mb-9">{t("Matukio yajayo", "Upcoming events")}</h2>
+            {events.length ? <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">{events.map((event) => <article key={event.id} className="flex gap-5 border border-border rounded-md p-5 bg-card"><div className="w-20 h-24 shrink-0 bg-primary text-primary-foreground rounded-sm flex flex-col items-center justify-center"><span className="text-3xl font-bold">{event.day}</span><span className="text-xs tracking-widest mt-1">{event.month}</span></div><div><h3 className="text-lg font-bold">{event.title}</h3>{event.place && <p className="text-sm text-muted-foreground mt-2 flex items-center gap-1.5"><MapPin className="w-4 h-4" />{event.place}</p>}</div></article>)}</div> : <p className="text-muted-foreground">{t("Hakuna matukio kwa sasa.", "No upcoming events right now.")}</p>}
           </div>
         </section>
       </main><SiteFooter />
