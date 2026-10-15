@@ -99,7 +99,7 @@ export function useChurchContent() {
   const pageItem = query.data?.find((item) => item.kind === 'pagetext');
   useEffect(() => { setOverrides(pageItem?.data ?? {}); }, [pageItem]);
   const { lang: current } = useLang();
-  const optional = ['album', 'photo', 'stream', 'leader', 'church', 'page', 'footerlink'];
+  const optional = ['album', 'photo', 'stream', 'leader', 'church', 'page', 'footerlink', 'departmentcategory'];
   const byKind = (kind: string) => {
     let found = items.filter((item) => item.kind === kind);
     if (!found.length && !(query.data && optional.includes(kind))) found = defaults.filter((item) => item.kind === kind);
