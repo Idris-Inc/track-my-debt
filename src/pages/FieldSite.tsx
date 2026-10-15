@@ -122,7 +122,7 @@ export default function FieldSite() {
         <section id="latest" className="section-anchor bg-secondary py-16 md:py-20" aria-labelledby="latest-heading">
           <div className="max-w-7xl mx-auto px-6 md:px-8">
             <h2 id="latest-heading" className="text-3xl md:text-4xl font-semibold text-center leading-tight">{home?.latestTitle}</h2>
-            <div className="flex justify-center gap-3 mt-4 mb-10"><Button asChild variant="link"><Link to="/news">{t('Habari zote', 'All News')}</Link></Button><Button asChild variant="link"><a href="#events">{t('Matukio yote', 'All Events')}</a></Button></div>
+            <div className="flex justify-center gap-3 mt-4 mb-10"><Button asChild variant="link"><Link to="/news">{t('Habari zote', 'All News')}</Link></Button><Button asChild variant="link"><Link to="/news#events">{t('Matukio yote', 'All Events')}</Link></Button></div>
             <div className="grid lg:grid-cols-[1fr_1.3fr_1fr] gap-5 items-stretch">
               <article className="bg-background border border-border rounded-md p-6 md:p-7 flex flex-col">
                 <h3 className="text-xl font-semibold mb-6">{t('Habari za karibuni', 'Recent News')}</h3>
@@ -137,7 +137,7 @@ export default function FieldSite() {
               <article id="events" className="section-anchor bg-background border border-border rounded-md p-6 md:p-7 flex flex-col">
                 <h3 className="text-xl font-semibold mb-6">{t('Matukio yajayo', 'Upcoming Events')}</h3>
                 <ul className="space-y-6 flex-1">{events.map((event) => <li key={event.title} className="flex gap-4"><div className="w-16 h-20 shrink-0 bg-secondary rounded-sm flex flex-col items-center justify-center"><span className="text-2xl font-semibold text-primary">{event.day}</span><span className="text-xs text-muted-foreground mt-1">{event.month}</span></div><div><h4 className="text-sm font-semibold leading-relaxed">{event.title}</h4><p className="text-xs text-muted-foreground mt-2">{event.month === 'OCT' ? 'October' : 'November'} {event.day}, 2026</p><p className="text-xs text-muted-foreground mt-2 flex gap-1.5 items-center"><MapPin className="w-3 h-3 shrink-0" />{event.place}</p></div></li>)}</ul>
-                <Button asChild variant="link" className="self-start px-0 mt-6"><a href="#events">{t('Matukio yote', 'All Events')}<ArrowRight /></a></Button>
+                <Button asChild variant="link" className="self-start px-0 mt-6"><Link to="/news#events">{t('Matukio yote', 'All Events')}<ArrowRight /></Link></Button>
               </article>
             </div>
           </div>
