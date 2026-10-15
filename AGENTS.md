@@ -16,3 +16,5 @@
 - Church navigation groups ministries beneath Departments while retaining each ministry’s existing page; public staff-entry links target `/admin`, keeping the paused debt app isolated at `/app`.
 - Staff accounts are created/enabled/disabled through the `manage-staff` edge function (admin-only, service role); `church_staff.active` gates every staff permission check so disabled staff lose access even with a live session.
 - Departments form a tree via an optional `parent` content id within each group; admin "View" opens an in-admin preview overlay instead of a new tab.
+- Public inner pages share a resource-navigation band and resource-page typography; News owns the story feed while `/events/:id` renders event photos and details from the same editor-managed content.
+- The homepage All Things New flip panel uses the `newsection` singleton for its static content and the existing story feed for its independently scrollable face.

@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, BookOpen, CalendarDays, Globe, GraduationCap, He
 import { Button } from '@/components/ui/button';
 import ChurchHeader from '@/components/church/ChurchHeader';
 import SiteFooter from '@/components/church/SiteFooter';
+import AllThingsNew from '@/components/church/AllThingsNew';
 import PrayerSection from '@/components/church/PrayerSection';
 import { useChurchContent, useLang, photos, safeLink, type ContentData } from '@/data/church-content';
 const hero = photos.group;
@@ -32,12 +33,12 @@ export default function FieldSite() {
   const { t } = useLang();
   const slides = byKind('slide').map(item => item.data);
   const stories = byKind('story').map<ContentData>(item => ({ ...item.data, id: item.id }));
-  const events = byKind('event').map(item => item.data);
+  const events = byKind('event').map<ContentData>(item => ({ ...item.data, id: item.id }));
   const home = byKind('home')[0]?.data;
   const ministryItems = byKind('ministry');
   const prayer = byKind('prayer')[0]?.data;
   const iconMap: Record<string, typeof MapPin> = { map: MapPin, play: PlayCircle, calendar: CalendarDays, heart: HeartHandshake, book: BookOpen, users: Users, music: Music, globe: Globe };
-  const shortcutItems = byKind('shortcut').map((item) => ({ icon: iconMap[item.data.icon] || ArrowRight, label: item.data.title, href: safeLink(item.data.href || '/') }));
+  const shortcutItems = byKind('shortcut').map((item) => ({ icon: iconMap[item.data.icon] || ArrowRight, label: item.data.title, href: safeLink(item.data.href || '/'), image: item.data.image }));
   const faithItems = byKind('faithlink').map((item) => ({ label: item.data.title, href: safeLink(item.data.href || '/') }));
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -94,7 +95,7 @@ export default function FieldSite() {
       <main>
         <section className="bg-secondary border-b border-border" aria-label={t('Viungo vya haraka', 'Quick links')}>
           <div className="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-4 px-5 md:px-8">
-            {shortcutItems.map(({ icon: Icon, label, href }) => <Button key={label} asChild variant="ghost" className="h-auto min-h-24 justify-start whitespace-normal rounded-none border-b lg:border-b-0 border-border py-5 px-3 md:px-6 text-primary hover:bg-background"><a href={href} {...(/^https:/.test(href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}><Icon className="text-primary" /><span className="flex-1 text-left font-semibold">{label}</span><ArrowRight className="opacity-50" /></a></Button>)}
+            {shortcutItems.map(({ icon: Icon, label, href, image }) => <Button key={label} asChild variant="ghost" className="h-auto min-h-24 justify-start whitespace-normal rounded-none border-b lg:border-b-0 border-border py-5 px-3 md:px-6 text-primary hover:bg-background"><a href={href} {...(/^https:/.test(href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}><>{image ? <img src={image} alt="" className="h-12 w-16 object-contain" /> : <Icon className="text-primary" />}</><span className="flex-1 text-left font-semibold">{label}</span><ArrowRight className="opacity-50" /></a></Button>)}
           </div>
         </section>
         <section className="px-6 py-14 md:py-16 max-w-3xl mx-auto text-center" aria-label={t('Tafuta ECF', 'Search ECF')}>
@@ -136,12 +137,13 @@ export default function FieldSite() {
               </article>
               <article id="events" className="section-anchor bg-background border border-border rounded-md p-6 md:p-7 flex flex-col">
                 <h3 className="text-xl font-semibold mb-6">{t('Matukio yajayo', 'Upcoming Events')}</h3>
-                <ul className="space-y-6 flex-1">{events.map((event) => <li key={event.title} className="flex gap-4"><div className="w-16 h-20 shrink-0 bg-secondary rounded-sm flex flex-col items-center justify-center"><span className="text-2xl font-semibold text-primary">{event.day}</span><span className="text-xs text-muted-foreground mt-1">{event.month}</span></div><div><h4 className="text-sm font-semibold leading-relaxed">{event.title}</h4><p className="text-xs text-muted-foreground mt-2">{event.month === 'OCT' ? 'October' : 'November'} {event.day}, 2026</p><p className="text-xs text-muted-foreground mt-2 flex gap-1.5 items-center"><MapPin className="w-3 h-3 shrink-0" />{event.place}</p></div></li>)}</ul>
+                <ul className="space-y-6 flex-1">{events.map((event) => <li key={event.title} className="flex gap-4"><div className="w-16 h-20 shrink-0 bg-secondary rounded-sm flex flex-col items-center justify-center"><span className="text-2xl font-semibold text-primary">{event.day}</span><span className="text-xs text-muted-foreground mt-1">{event.month}</span></div><div><h4 className="text-sm font-semibold leading-relaxed"><Link to={`/events/${event.id}`} className="hover:underline">{event.title}</Link></h4><p className="text-xs text-muted-foreground mt-2">{event.date || `${event.day} ${event.month}`} </p><p className="text-xs text-muted-foreground mt-2 flex gap-1.5 items-center"><MapPin className="w-3 h-3 shrink-0" />{event.place}</p></div></li>)}</ul>
                 <Button asChild variant="link" className="self-start px-0 mt-6"><Link to="/news#events">{t('Matukio yote', 'All Events')}<ArrowRight /></Link></Button>
               </article>
             </div>
           </div>
         </section>
+        <AllThingsNew />
         <section id="watch" className="section-anchor max-w-7xl mx-auto px-6 md:px-8 py-16 grid md:grid-cols-2 items-center gap-8 md:gap-14"><div className="relative aspect-[16/9] overflow-hidden"><img src={home?.worshipImage || church} alt="A speaker sharing a message at church" loading="lazy" className="w-full h-full object-cover" /><div className="absolute inset-0 hero-shade" /><PlayCircle className="absolute left-6 bottom-6 w-12 h-12 text-primary-foreground" /></div><div><h2 className="text-3xl font-semibold">{home?.worshipTitle}</h2><p className="story-copy text-muted-foreground mt-4 leading-relaxed">{home?.worshipText}</p><Button asChild variant="link" className="px-0 mt-4"><Link to="/live">{t('Tazama mtandaoni', 'Watch online')}<ArrowRight /></Link></Button></div></section>
         <PrayerSection content={prayer} />
         <section id="give" className="section-anchor bg-accent text-accent-foreground"><div className="max-w-7xl mx-auto px-6 md:px-8 py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6"><div><h2 className="text-2xl md:text-3xl font-semibold">{home?.givingTitle}</h2><p className="mt-3 max-w-xl">{home?.givingText}</p></div><Button asChild className="rounded-sm shrink-0"><a href={safeLink(home?.givingLink || "/")} target="_blank" rel="noopener noreferrer">{home?.givingButton}<ArrowRight /></a></Button></div></section>

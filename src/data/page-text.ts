@@ -1,5 +1,11 @@
 // Generated from t(sw, en) calls in public pages; admins override these under "Page wording".
 export const pageText: [string, string][] = [
+["Gundua ECF", "Explore ECF"],
+["Rudi", "Back"],
+["Matukio", "Events"],
+["Tafuta habari", "Search news"],
+["Maelezo zaidi", "More details"],
+["Maelezo ya tukio", "Event details"],
 ["Viungo vingine muhimu", "Other useful links"],
 ["Huduma", "Ministries"],
 [
