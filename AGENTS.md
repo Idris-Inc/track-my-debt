@@ -11,3 +11,4 @@
 - Gallery uploads are queued until Save and inserted as a single photo batch; leader prominence is an explicit content field, and expanded profiles stay in the page grid for readable biographies.
 - Fixed public page wording uses `t(sw, en)`; `src/data/page-text.ts` lists those phrases (regenerate when adding new ones) so admins can override any of them via the singleton `pagetext` kind ("Page wording").
 - Departments (kind `department`, grouped by `group`) and home search results (kind `searchlink`) are church_content kinds; events render inside the News page (/news#events) so News & Events stay one destination.
+- Church navigation groups ministries beneath Departments while retaining each ministry’s existing page; public staff-entry links target `/admin`, keeping the paused debt app isolated at `/app`.
