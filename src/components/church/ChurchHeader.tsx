@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ChevronDown, Facebook, Instagram, Menu, MessageCircle, Twitter, X, Youtube } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useChurchContent, useLang } from "@/data/church-content";
+import { churchNavigation, useChurchContent, useLang } from "@/data/church-content";
 
 
 type ChurchHeaderProps = { overlay?: boolean; floating?: boolean };
@@ -11,13 +11,19 @@ export default function ChurchHeader({ overlay = false, floating = false }: Chur
   const [open, setOpen] = useState(false);
   const { byKind } = useChurchContent();
   const ministries = byKind("ministry");
+  const departments = byKind("department");
   const brand = byKind("brand")[0]?.data;
   const live = byKind("live")[0]?.data;
-  const links = byKind("nav").map((item) => ({ label: item.data.title, href: item.data.href || "/" }));
+  const links = churchNavigation(byKind("nav")).map((item) => ({ label: item.data.title, href: item.data.href || "/" }));
   const footer = byKind("footer")[0]?.data ?? {};
   const { lang, setLang, t } = useLang();
   const socials = [{ k: "facebook", I: Facebook }, { k: "youtube", I: Youtube }, { k: "instagram", I: Instagram }, { k: "x", I: Twitter }, { k: "whatsapp", I: MessageCircle }].filter(({ k }) => /^https:\/\//.test(footer[k] || ""));
   const ink = overlay ? "text-primary-foreground" : "text-foreground";
+  const menuItems = [
+    ...departments.map((item) => ({ id: item.id, title: item.data.title, group: item.data.group || t('Nyingine', 'Other'), href: `/departments/${item.id}` })),
+    ...ministries.map((item) => ({ id: item.id, title: item.data.title, group: t('Huduma', 'Ministries'), href: `/ministries/${item.id}` })),
+  ];
+  const menuGroups = [...new Set(menuItems.map((item) => item.group))].map((title) => ({ title, items: menuItems.filter((item) => item.group === title) }));
 
   return (
     <header className={`${floating ? "absolute inset-x-3 top-3 md:inset-x-6 md:top-6 bg-card text-card-foreground rounded-md" : overlay ? "absolute inset-x-0 top-0" : "relative bg-card border-b border-border"} z-30`}>
@@ -36,12 +42,12 @@ export default function ChurchHeader({ overlay = false, floating = false }: Chur
           </span>
         </Link>
         <nav className="hidden lg:flex items-center gap-5 xl:gap-7 text-sm font-semibold" aria-label="Primary navigation">
-          {links.map((item) => item.href === "/ministries" ? <div key={item.label} className="relative group">
-            <Link to="/ministries" className="flex items-center gap-1 opacity-85 hover:opacity-100 hover:text-accent transition-colors py-6" aria-haspopup="true">{item.label}<ChevronDown className="w-4 h-4" /></Link>
-            <div className="absolute left-1/2 -translate-x-1/2 top-full invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-opacity">
-              <div className="w-[520px] bg-card text-card-foreground border border-border shadow-xl rounded-md p-3 grid grid-cols-2 gap-1">
-                {ministries.map((m) => <Link key={m.id} to={`/ministries/${m.id}`} className="flex items-center gap-3 p-2 rounded-sm hover:bg-secondary"><img src={m.data.image} alt="" className="w-12 h-10 object-cover rounded-sm shrink-0" /><span><span className="block text-sm font-semibold">{m.data.title}</span><span className="block text-xs text-muted-foreground font-normal line-clamp-1">{m.data.text}</span></span></Link>)}
-                <Link to="/ministries" className="col-span-2 text-center text-sm text-primary p-2 hover:underline">All {item.label.toLowerCase()}</Link>
+          {links.map((item) => item.href === "/departments" ? <div key={item.label} className="relative group">
+            <Link to="/departments" className="flex items-center gap-1 opacity-85 hover:opacity-100 hover:text-accent transition-colors py-6" aria-haspopup="true">{item.label}<ChevronDown className="w-4 h-4" /></Link>
+            <div className="absolute right-0 top-full invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-opacity">
+              <div className="w-[620px] max-w-[80vw] max-h-[65vh] overflow-y-auto bg-card text-card-foreground border border-border shadow-xl rounded-md p-5 grid grid-cols-2 gap-5">
+                {menuGroups.map((group) => <div key={group.title}><p className="text-xs text-muted-foreground font-semibold mb-2">{group.title}</p>{group.items.map((entry) => <Link key={entry.id} to={entry.href} className="block text-sm p-2 rounded-sm hover:bg-secondary hover:text-primary">{entry.title}</Link>)}</div>)}
+                <Link to="/departments" className="col-span-2 text-center text-sm text-primary p-2 border-t border-border hover:underline">{t('Idara zote', 'All departments')}</Link>
               </div>
             </div>
           </div> : <Link key={item.label} to={item.href} className="opacity-85 hover:opacity-100 hover:text-accent transition-colors">{item.label}</Link>)}
@@ -53,8 +59,7 @@ export default function ChurchHeader({ overlay = false, floating = false }: Chur
       </div>
       {open && (
         <nav className="lg:hidden mx-4 mb-4 bg-card text-card-foreground border border-border shadow-xl p-3 max-h-[70vh] overflow-y-auto" aria-label="Mobile navigation">
-          {links.map((item) => <Link key={item.label} to={item.href} onClick={() => setOpen(false)} className="block px-3 py-3 hover:bg-muted font-semibold">{item.label}</Link>)}
-          {ministries.map((item) => <Link key={item.id} to={`/ministries/${item.id}`} onClick={() => setOpen(false)} className="block pl-7 pr-3 py-2 text-sm hover:bg-muted">{item.data.title}</Link>)}
+          {links.map((item) => <div key={item.label}><Link to={item.href} onClick={() => setOpen(false)} className="block px-3 py-3 hover:bg-muted font-semibold">{item.label}</Link>{item.href === '/departments' && <div className="pl-4 border-l border-border ml-3">{menuGroups.map((group) => <details key={group.title}><summary className="py-2 px-3 text-sm font-semibold cursor-pointer">{group.title}</summary>{group.items.map((entry) => <Link key={entry.id} to={entry.href} onClick={() => setOpen(false)} className="block px-5 py-2 text-sm hover:bg-muted">{entry.title}</Link>)}</details>)}</div>}</div>)}
           <Button asChild className="w-full bg-accent text-accent-foreground mt-2"><Link to="/live" onClick={() => setOpen(false)}>{live?.buttonLabel || t("Tazama Mubashara", "Watch Live")}</Link></Button>
         </nav>
       )}
