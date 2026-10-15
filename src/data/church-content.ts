@@ -9,12 +9,13 @@ import preacher from '@/assets/DSC04276.jpg.asset.json';
 import discussion from '@/assets/DSC04228.jpg.asset.json';
 import participant from '@/assets/DSC04277.jpg.asset.json';
 import report from '@/assets/DSC04312.jpg.asset.json';
+import lightMode from '@/assets/light_mode_official.jpg.asset.json';
 
 export const photos = { group: group.url, speaker: speaker.url, meeting: meeting.url, preacher: preacher.url, discussion: discussion.url, participant: participant.url, report: report.url };
 export type ContentData = Record<string, string>;
 export type ContentItem = { id: string; kind: string; data: ContentData; position: number; published: boolean };
 export const defaults: ContentItem[] = [
-  { id: 'light-mode-promotion', kind: 'promotion', position: 0, published: true, data: { title: 'Light Mode', title_en: 'Light Mode', eyebrow: 'Gundua', eyebrow_en: 'Discover', text: '', image: '', href: 'https://lightmode.ecd.adventist.org/', label: 'Gundua Light Mode', label_en: 'Explore Light Mode', animation: 'slide' } },
+  { id: 'light-mode-promotion', kind: 'promotion', position: 0, published: true, data: { title: 'Light Mode', title_en: 'Light Mode', eyebrow: 'Gundua', eyebrow_en: 'Discover', text: 'Shiriki imani yako mtandaoni pamoja na Generation LightMode.', text_en: 'Share your faith online with Generation LightMode.', image: lightMode.url, href: 'https://lightmode.ecd.adventist.org/', label: 'Gundua Light Mode', label_en: 'Explore Light Mode', animation: 'slide' } },
   { id: 'newsection', kind: 'newsection', position: 0, published: true, data: { title: 'Yote Yamekuwa Mapya', title_en: 'All Things New', eyebrow: 'IMANI · TUMAINI · UTUME', eyebrow_en: 'FAITH · HOPE · MISSION', heading: 'Maisha mapya katika Kristo', heading_en: 'New life in Christ', text: 'Tukiwa pamoja katika imani, tunashiriki tumaini la Yesu.', text_en: 'Together in faith, we share the hope of Jesus.', body: '', image: photos.discussion, label: 'Gundua mapya', label_en: 'Discover what’s new', button: 'Gundua imani yetu', button_en: 'Explore our faith', href: '/about', feedTitle: 'Habari kutoka Field', feedTitle_en: 'Updates from the Field' } },
   ...[['administration', 'Utawala', 'Administration'], ['ministries', 'Huduma', 'Ministries'], ['services', 'Huduma za Usaidizi', 'Services'], ['affiliates', 'Taasisi Shirikishi', 'Affiliates']].map(([slug, title, title_en], position) => ({ id: `category-${slug}`, kind: 'departmentcategory', position, published: true, data: { slug, title, title_en, legacyGroup: title } })),
   ...[
