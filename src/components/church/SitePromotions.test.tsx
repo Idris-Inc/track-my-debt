@@ -3,15 +3,26 @@ import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import SitePromotions from './SitePromotions';
 
-const content = vi.hoisted(() => ({ published: true }));
+const content = vi.hoisted(() => ({ published: true, animationSteps: '' }));
 vi.mock('@/data/church-content', () => ({
   safeLink: (value: string) => value,
   useLang: () => ({ t: (_sw: string, en: string) => en }),
-  useChurchContent: () => ({ loading: false, byKind: () => content.published ? [{ id: 'light-mode', data: { title: 'Light Mode', href: 'https://lightmode.ecd.adventist.org/', label: 'Explore Light Mode', animation: 'slide' } }] : [] }),
+  useChurchContent: () => ({ loading: false, byKind: () => content.published ? [{ id: 'light-mode', data: { title: 'Light Mode', href: 'https://lightmode.ecd.adventist.org/', label: 'Explore Light Mode', animation: 'slide', animationSteps: content.animationSteps } }] : [] }),
 }));
 
-afterEach(() => { cleanup(); vi.useRealTimers(); content.published = true; });
+afterEach(() => { cleanup(); vi.useRealTimers(); content.published = true; content.animationSteps = ''; });
 describe('Site promotions', () => {
+  it('cycles through admin-timed effects and repeats on the same card', () => {
+    vi.useFakeTimers();
+    content.animationSteps = JSON.stringify([{ effect: 'zoom', seconds: 2 }, { effect: 'tilt', seconds: 3 }]);
+    const { container } = render(<MemoryRouter><SitePromotions /></MemoryRouter>);
+    expect(container.querySelector('[data-promotion-effect]')).toHaveAttribute('data-promotion-effect', 'zoom');
+    act(() => { vi.advanceTimersByTime(2000); });
+    expect(container.querySelector('[data-promotion-effect]')).toHaveAttribute('data-promotion-effect', 'tilt');
+    act(() => { vi.advanceTimersByTime(3000); });
+    expect(container.querySelector('[data-promotion-effect]')).toHaveAttribute('data-promotion-effect', 'zoom');
+    expect(screen.getAllByRole('complementary')).toHaveLength(1);
+  });
   it('links to the promotion and returns exactly one minute after dismissal', () => {
     vi.useFakeTimers();
     render(<MemoryRouter initialEntries={['/news']}><SitePromotions /></MemoryRouter>);
