@@ -33,7 +33,7 @@ export default function FieldSite() {
   const { t } = useLang();
   const slides = byKind('slide').map(item => item.data);
   const stories = byKind('story').map<ContentData>(item => ({ ...item.data, id: item.id }));
-  const events = byKind('event').map(item => ({ ...item.data, id: item.id }));
+  const events = byKind('event').map<ContentData>(item => ({ ...item.data, id: item.id }));
   const home = byKind('home')[0]?.data;
   const ministryItems = byKind('ministry');
   const prayer = byKind('prayer')[0]?.data;
