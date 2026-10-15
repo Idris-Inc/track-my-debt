@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Active
+- [ ] Restore original homepage quick links and include external useful links in footer; redesign News with event details/photos; add All Things New flip section; apply resource-directory styling to inner pages; use authentic transparent external-site logos
 - [x] Organize departments under editable categories, sync browser-tab logo with site settings, and add editable Other useful links in footer
 - [ ] Verify category and useful-link saves while signed in — blocked until administrator signs in to the preview
 - [x] Move Huduma into the Idara hover menu and point the church Staff Portal to website administration
