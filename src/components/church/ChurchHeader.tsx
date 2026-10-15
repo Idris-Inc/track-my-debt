@@ -1,14 +1,16 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { ChevronDown, Facebook, Instagram, Menu, MessageCircle, Twitter, X, Youtube } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { churchNavigation, useChurchContent, useLang } from "@/data/church-content";
 import { departmentDirectory } from '@/data/department-directory';
+import ResourceNavigation from './ResourceNavigation';
 
 
 type ChurchHeaderProps = { overlay?: boolean; floating?: boolean };
 
 export default function ChurchHeader({ overlay = false, floating = false }: ChurchHeaderProps) {
+  const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   const { byKind } = useChurchContent();
   const ministries = byKind("ministry");
@@ -22,7 +24,7 @@ export default function ChurchHeader({ overlay = false, floating = false }: Chur
   const ink = overlay ? "text-primary-foreground" : "text-foreground";
   const menuGroups = departmentDirectory(byKind('departmentcategory'), departments, ministries, t('Nyingine', 'Other')).map(group => ({ title: group.title, items: group.entries.map(item => ({ id: item.id, title: item.data.title, href: item.href })) }));
 
-  return (
+  return (<>
     <header className={`${floating ? "absolute inset-x-3 top-3 md:inset-x-6 md:top-6 bg-card text-card-foreground rounded-md" : overlay ? "absolute inset-x-0 top-0" : "relative bg-card border-b border-border"} z-30`}>
       <div className={`max-w-7xl mx-auto px-4 md:px-6 pt-2 flex items-center justify-end gap-1 text-xs ${floating ? "text-foreground" : ink}`}>
         {socials.map(({ k, I }) => <a key={k} href={footer[k]} target="_blank" rel="noopener noreferrer" aria-label={k} className="w-7 h-7 grid place-items-center rounded-full opacity-75 hover:opacity-100 hover:text-accent"><I className="w-3.5 h-3.5" /></a>)}
@@ -61,5 +63,7 @@ export default function ChurchHeader({ overlay = false, floating = false }: Chur
         </nav>
       )}
     </header>
+    {pathname !== '/' && pathname !== '/admin' && <ResourceNavigation />}
+    </>
   );
 }
