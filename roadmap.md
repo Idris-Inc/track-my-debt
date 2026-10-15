@@ -2,6 +2,7 @@
 
 ## Active
 - [x] Queue multiple gallery photos for one save; add admin top-leadership grouping and wide, full-height flipped profiles
+- [x] Search results editable, admin view links + grouped admin menu, SDA browser-tab icon, Departments page, merged News & Events
 - [ ] Verify signed-in multi-photo saving and top-leader editing — blocked until administrator signs in to the preview
 - [x] Editable quick/faith links, Swahili-default language switch, header socials, ECF footer address, staff permissions, broadcast schedule, partner logo slider, dark footer, gallery albums
 - [x] Editable home text, custom pages, renameable menu, footer on all pages, visitor analytics, admin-fed Watch Live
