@@ -26,6 +26,7 @@ import CustomPage from "./pages/CustomPage";
 import GalleryPage from "./pages/GalleryPage";
 import DepartmentsPage from "./pages/DepartmentsPage";
 import SiteFavicon from "./components/church/SiteFavicon";
+import SitePromotions from "./components/church/SitePromotions";
 
 const queryClient = new QueryClient();
 
@@ -37,6 +38,7 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <SiteFavicon />
+        <SitePromotions />
         <Routes>
           <Route path="/" element={<FieldSite />} />
           <Route path="/news" element={<NewsPage />} />

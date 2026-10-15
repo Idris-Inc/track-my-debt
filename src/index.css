@@ -159,3 +159,9 @@
 .resource-page .ectf main article img { border-radius: 0; }
 .resource-page .ectf main .story-copy { line-height: 1.8; }
 .resource-page .ectf main > section { scroll-margin-top: 2rem; }
+.resource-page .ectf main .news-resources h1 { border: 0; padding-bottom: 0; }
+.ectf.site-promotion { --shadow-promotion: 0 12px 44px hsl(var(--ocean-deep) / 0.2); box-shadow: var(--shadow-promotion); }
+.promotion-enter { animation: promotion-enter 550ms ease-out both; }
+.promotion-sun { animation: promotion-sun 6s ease-in-out infinite; }
+@keyframes promotion-enter { from { opacity: 0; transform: translateX(36px) translateY(12px); } to { opacity: 1; transform: translate(0); } }
+@keyframes promotion-sun { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(25deg); } }
