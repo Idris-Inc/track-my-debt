@@ -12,3 +12,5 @@
 - Fixed public page wording uses `t(sw, en)`; `src/data/page-text.ts` lists those phrases (regenerate when adding new ones) so admins can override any of them via the singleton `pagetext` kind ("Page wording").
 - Departments (kind `department`, grouped by `group`) and home search results (kind `searchlink`) are church_content kinds; events render inside the News page (/news#events) so News & Events stay one destination.
 - Church navigation groups ministries beneath Departments while retaining each ministry’s existing page; public staff-entry links target `/admin`, keeping the paused debt app isolated at `/app`.
+- Staff accounts are created/enabled/disabled through the `manage-staff` edge function (admin-only, service role); `church_staff.active` gates every staff permission check so disabled staff lose access even with a live session.
+- Departments form a tree via an optional `parent` content id within each group; admin "View" opens an in-admin preview overlay instead of a new tab.

@@ -24,12 +24,12 @@ function LeaderCard({ data, prominent }: { data: ContentData; prominent: boolean
           <span className="flex items-center justify-between gap-4 p-5"><span className="min-w-0"><span className="block text-lg font-semibold break-words">{data.title}</span><span className="block text-sm text-primary mt-1 break-words">{data.position}</span></span><ArrowUpRight className="w-5 h-5 shrink-0 text-primary" /></span>
         </Button>
       </div>
-      <div aria-hidden={!flipped} className="flip-face flip-back col-start-1 row-start-1 rounded-md bg-ocean text-primary-foreground p-6 sm:p-8 flex flex-col min-w-0">
+      <div aria-hidden={!flipped} className="flip-face flip-back col-start-1 row-start-1 rounded-md overflow-hidden bg-ocean text-primary-foreground grid md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] min-w-0"><img src={data.image2 || data.image} alt={data.title} loading="lazy" className="w-full h-72 md:h-full md:min-h-[420px] object-cover object-top" /><div className="p-6 sm:p-8 flex flex-col min-w-0">
         <div className="flex justify-between items-start gap-4"><div className="min-w-0"><p className="text-accent text-sm font-semibold break-words">{data.position}</p><h2 className="text-2xl font-semibold mt-2 break-words">{data.title}</h2></div><Button type="button" variant="ghost" size="icon" className="shrink-0 text-primary-foreground hover:bg-primary-foreground/10" aria-label={`${t('Funga maelezo ya', 'Close details for')} ${data.title}`} onClick={() => setFlipped(false)}><RotateCcw /></Button></div>
         <p className="story-copy text-base leading-relaxed mt-6 whitespace-pre-line break-words [overflow-wrap:anywhere] max-w-prose">{data.bio || t('Maelezo yatapatikana hivi karibuni.', 'Profile details coming soon.')}</p>
         <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm mt-6 break-all">{data.email && <a href={`mailto:${data.email}`} className="flex items-center gap-2"><Mail className="w-4 h-4 shrink-0 text-accent" />{data.email}</a>}{data.phone && <a href={`tel:${data.phone}`} className="flex items-center gap-2"><Phone className="w-4 h-4 shrink-0 text-accent" />{data.phone}</a>}</div>
         <div className="mt-5"><Socials data={data} /></div>
-      </div>
+      </div></div>
     </div>
   </article>;
 }

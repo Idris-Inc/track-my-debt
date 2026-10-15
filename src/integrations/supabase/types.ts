@@ -99,21 +99,27 @@ export type Database = {
       }
       church_staff: {
         Row: {
+          active: boolean
           allowed_kinds: string[]
           created_at: string
           email: string
+          full_name: string
           user_id: string
         }
         Insert: {
+          active?: boolean
           allowed_kinds?: string[]
           created_at?: string
           email: string
+          full_name?: string
           user_id: string
         }
         Update: {
+          active?: boolean
           allowed_kinds?: string[]
           created_at?: string
           email?: string
+          full_name?: string
           user_id?: string
         }
         Relationships: []
