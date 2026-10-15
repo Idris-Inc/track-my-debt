@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Active
+- [ ] Rearrange Other useful links in the footer
 - [ ] Remove secondary navigation, fit card photos, add repeating admin-timed promotion animation sequences, and align inner-page resource layouts
 - [x] Match News to uploaded three-column resource layout and add admin-managed floating promotions with one-minute dismissal
 - [ ] Verify promotion editing while signed in — administrator session unavailable; public display and timed dismissal verified
