@@ -1,5 +1,6 @@
 // Generated from t(sw, en) calls in public pages; admins override these under "Page wording".
 export const pageText: [string, string][] = [
+["Viungo vingine muhimu", "Other useful links"],
 ["Huduma", "Ministries"],
 [
 "Lugha",

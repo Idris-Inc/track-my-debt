@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ChevronDown, Facebook, Instagram, Menu, MessageCircle, Twitter, X, Youtube } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { churchNavigation, useChurchContent, useLang } from "@/data/church-content";
+import { departmentDirectory } from '@/data/department-directory';
 
 
 type ChurchHeaderProps = { overlay?: boolean; floating?: boolean };
@@ -19,11 +20,7 @@ export default function ChurchHeader({ overlay = false, floating = false }: Chur
   const { lang, setLang, t } = useLang();
   const socials = [{ k: "facebook", I: Facebook }, { k: "youtube", I: Youtube }, { k: "instagram", I: Instagram }, { k: "x", I: Twitter }, { k: "whatsapp", I: MessageCircle }].filter(({ k }) => /^https:\/\//.test(footer[k] || ""));
   const ink = overlay ? "text-primary-foreground" : "text-foreground";
-  const menuItems = [
-    ...departments.map((item) => ({ id: item.id, title: item.data.title, group: item.data.group || t('Nyingine', 'Other'), href: `/departments/${item.id}` })),
-    ...ministries.map((item) => ({ id: item.id, title: item.data.title, group: t('Huduma', 'Ministries'), href: `/ministries/${item.id}` })),
-  ];
-  const menuGroups = [...new Set(menuItems.map((item) => item.group))].map((title) => ({ title, items: menuItems.filter((item) => item.group === title) }));
+  const menuGroups = departmentDirectory(byKind('departmentcategory'), departments, ministries, t('Nyingine', 'Other')).map(group => ({ title: group.title, items: group.entries.map(item => ({ id: item.id, title: item.data.title, href: item.href })) }));
 
   return (
     <header className={`${floating ? "absolute inset-x-3 top-3 md:inset-x-6 md:top-6 bg-card text-card-foreground rounded-md" : overlay ? "absolute inset-x-0 top-0" : "relative bg-card border-b border-border"} z-30`}>
