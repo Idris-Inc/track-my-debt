@@ -1,0 +1,23 @@
+import SiteFooter from '@/components/church/SiteFooter';
+import { Link, useParams } from 'react-router-dom';
+import { ArrowLeft, ArrowRight, Mail, User } from 'lucide-react';
+import ChurchHeader from '@/components/church/ChurchHeader';
+import { useChurchContent, useLang } from '@/data/church-content';
+
+export default function DepartmentsPage() {
+  const { id } = useParams();
+  const { byKind } = useChurchContent();
+  const { t } = useLang();
+  const items = byKind('department');
+  const current = id ? items.find((item) => item.id === id) : undefined;
+  const groups = [...new Set(items.map((item) => item.data.group || t('Nyingine', 'Other')))];
+  return <div className="ectf min-h-screen bg-background"><ChurchHeader />
+    {current ? <main>
+      <section className="relative min-h-[340px] flex items-end">{current.data.image && <img src={current.data.image} alt="" className="absolute inset-0 w-full h-full object-cover" />}<div className="absolute inset-0 hero-shade" /><div className="relative max-w-5xl mx-auto w-full px-6 py-12 text-primary-foreground"><Link to="/departments" className="text-sm flex items-center gap-2 mb-5"><ArrowLeft className="w-4 h-4" />{t('Idara zote', 'All departments')}</Link><p className="text-xs uppercase tracking-widest opacity-80">{current.data.group}</p><h1 className="text-4xl md:text-5xl font-semibold mt-2">{current.data.title}</h1><p className="story-copy text-lg mt-4 max-w-2xl">{current.data.text}</p></div></section>
+      <article className="max-w-3xl mx-auto px-6 py-14"><div className="story-copy text-lg leading-relaxed whitespace-pre-line">{current.data.body || t('Maelezo zaidi kuhusu idara hii yatatolewa hivi karibuni.', 'More about this department will be shared soon.')}</div>{(current.data.leader || current.data.contact) && <div className="mt-10 border-t border-border pt-6 space-y-2 text-sm">{current.data.leader && <p className="flex items-center gap-2"><User className="w-4 h-4 text-primary" />{current.data.leader}</p>}{current.data.contact && <p className="flex items-center gap-2"><Mail className="w-4 h-4 text-primary" />{current.data.contact}</p>}</div>}</article>
+    </main> : <main>
+      <section className="max-w-7xl mx-auto px-6 pt-14 pb-8"><p className="text-accent text-xs font-bold uppercase tracking-[0.18em]">{t('Idara za ECF', 'ECF departments')}</p><h1 className="text-4xl md:text-5xl font-semibold mt-3">{t('Idara', 'Departments')}</h1>{id && <p className="mt-4 text-muted-foreground">{t('Idara hiyo haikupatikana.', 'That department could not be found.')}</p>}</section>
+      <section className="bg-secondary py-12"><div className="max-w-7xl mx-auto px-6 space-y-10">{groups.map((group) => <div key={group}><h2 className="text-sm text-muted-foreground mb-3">{group}</h2><ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-1">{items.filter((item) => (item.data.group || t('Nyingine', 'Other')) === group).map((item) => <li key={item.id}><Link to={`/departments/${item.id}`} className="group flex items-start gap-3 py-1.5 text-[15px] hover:text-primary"><ArrowRight className="w-4 h-4 mt-1 shrink-0 transition-transform group-hover:translate-x-1" /><span className="group-hover:underline underline-offset-4">{item.data.title}</span></Link></li>)}</ul></div>)}</div></section>
+    </main>}<SiteFooter />
+  </div>;
+}

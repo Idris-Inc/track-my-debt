@@ -1,11 +1,14 @@
 import SiteFooter from '@/components/church/SiteFooter';
 import { ArrowRight, MapPin } from "lucide-react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useLocation, useParams } from "react-router-dom";
+import { useEffect } from "react";
 import ChurchHeader from "@/components/church/ChurchHeader";
 import { useChurchContent, useLang, type ContentData } from "@/data/church-content";
 
 export default function NewsPage() {
   const { id } = useParams();
+  const { hash, pathname } = useLocation();
+  useEffect(() => { const el = document.getElementById(pathname === '/events' ? 'events' : hash.slice(1)); if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth' }), 100); }, [hash, pathname]);
   const { byKind, loading } = useChurchContent();
   const { t } = useLang();
   const stories = byKind('story').map<ContentData>(item => ({ ...item.data, id: item.id, img: item.data.image, section: item.data.category }));
