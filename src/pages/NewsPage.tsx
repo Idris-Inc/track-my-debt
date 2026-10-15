@@ -12,7 +12,7 @@ export default function NewsPage() {
   const { byKind, loading } = useChurchContent();
   const { t } = useLang();
   const stories = byKind('story').map<ContentData>(item => ({ ...item.data, id: item.id, img: item.data.image, section: item.data.category }));
-  const events = byKind('event').map(item => ({ ...item.data, id: item.id }));
+  const events = byKind('event').map<ContentData>(item => ({ ...item.data, id: item.id }));
   const lead = stories[0];
   if (id) {
     const story = stories.find(item => item.id === id);
