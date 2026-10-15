@@ -166,20 +166,9 @@ export default function ChurchAdmin() {
     if (error) setMessage(error.message); else { setItems(data as ContentItem[]); setMessage('Website content is ready to edit.'); client.invalidateQueries({ queryKey: ['church-content'] }); }
     setBusy(false);
   }
-  async function ensureCategories() {
-    const existing = items.filter(item => item.kind === 'departmentcategory');
-    if (existing.length) return existing;
-    const { data, error } = await supabase.from('church_content').insert(defaults.filter(item => item.kind === 'departmentcategory').map(({ id: _id, ...item }) => item)).select();
-    if (error) throw error;
-    const saved = data as ContentItem[];
-    setItems(all => [...all, ...saved]);
-    client.invalidateQueries({ queryKey: ['church-content'] });
-    return saved;
-  }
   async function editItem(item: ContentItem) {
     try {
-      let categories = items.filter(i => i.kind === 'departmentcategory');
-      if (isAdmin && ['departmentcategory', 'department', 'ministry'].includes(item.kind)) categories = await ensureCategories();
+      const categories = items.filter(i => i.kind === 'departmentcategory');
       let editable = withDefaults(item);
       if (['department', 'ministry'].includes(item.kind)) {
         const directory = departmentDirectory(categories, item.kind === 'department' ? [item] : [], item.kind === 'ministry' ? [item] : [], 'Other');
