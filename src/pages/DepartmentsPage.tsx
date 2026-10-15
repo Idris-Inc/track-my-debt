@@ -2,7 +2,7 @@ import SiteFooter from '@/components/church/SiteFooter';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Mail, User } from 'lucide-react';
 import ChurchHeader from '@/components/church/ChurchHeader';
-import { useChurchContent, useLang } from '@/data/church-content';
+import { ContentItem, useChurchContent, useLang } from '@/data/church-content';
 
 export default function DepartmentsPage() {
   const { id } = useParams();
@@ -10,7 +10,7 @@ export default function DepartmentsPage() {
   const { t } = useLang();
   const items = byKind('department');
   const current = id ? items.find((item) => item.id === id) : undefined;
-  const listings = [...items.map((item) => ({ ...item, href: `/departments/${item.id}` })), ...byKind('ministry').map((item) => ({ ...item, href: `/ministries/${item.id}`, data: { ...item.data, group: t('Huduma', 'Ministries') } }))];
+  const listings: (ContentItem & { href: string })[] = [...items.map((item) => ({ ...item, href: `/departments/${item.id}` })), ...byKind('ministry').map((item) => ({ ...item, href: `/ministries/${item.id}`, data: { ...item.data, group: t('Huduma', 'Ministries') } }))];
   const groups = [...new Set(listings.map((item) => item.data.group || t('Nyingine', 'Other')))];
   return <div className="ectf min-h-screen bg-background"><ChurchHeader />
     {current ? <main>

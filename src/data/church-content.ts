@@ -71,7 +71,7 @@ function localize(data: ContentData, current: Lang): ContentData {
   return out;
 }
 export const singletonKinds = ['pagetext', 'home', 'about', 'brand', 'prayer', 'footer', 'live'];
-export function churchNavigation(items: ContentItem[]) {
+export function churchNavigation(items: ContentItem[]): ContentItem[] {
   return items.filter((item) => item.data.href !== '/ministries').map((item) => ({
     ...item, data: { ...item.data, href: item.data.href === '/app' ? '/admin' : item.data.href },
   }));
