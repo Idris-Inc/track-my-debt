@@ -151,3 +151,11 @@
 .ectf .marquee { animation: ecf-marquee 35s linear infinite; }
 .ectf .marquee:hover { animation-play-state: paused; }
 @keyframes ecf-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* Resource-directory rhythm shared by public inner pages. */
+.resource-page .ectf main { padding-bottom: 4rem; }
+.resource-page .ectf main h1 { border-bottom: 3px solid hsl(var(--accent)); padding-bottom: 1.5rem; }
+.resource-page .ectf main article { border-radius: 0; }
+.resource-page .ectf main article img { border-radius: 0; }
+.resource-page .ectf main .story-copy { line-height: 1.8; }
+.resource-page .ectf main > section { scroll-margin-top: 2rem; }

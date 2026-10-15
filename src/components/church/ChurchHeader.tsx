@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ChevronDown, Facebook, Instagram, Menu, MessageCircle, Twitter, X, Youtube } from "lucide-react";
+import { useEffect } from 'react';
 import { Button } from "@/components/ui/button";
 import { churchNavigation, useChurchContent, useLang } from "@/data/church-content";
 import { departmentDirectory } from '@/data/department-directory';
@@ -11,6 +12,12 @@ type ChurchHeaderProps = { overlay?: boolean; floating?: boolean };
 
 export default function ChurchHeader({ overlay = false, floating = false }: ChurchHeaderProps) {
   const { pathname } = useLocation();
+  useEffect(() => {
+    const root = document.getElementById('root');
+    const inner = pathname !== '/' && pathname !== '/admin' && !['/app', '/debtors', '/letters', '/payments', '/reports', '/settings'].some(path => pathname.startsWith(path));
+    root?.classList.toggle('resource-page', inner);
+    return () => root?.classList.remove('resource-page');
+  }, [pathname]);
   const [open, setOpen] = useState(false);
   const { byKind } = useChurchContent();
   const ministries = byKind("ministry");
