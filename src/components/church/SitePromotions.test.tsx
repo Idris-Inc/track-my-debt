@@ -3,15 +3,27 @@ import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import SitePromotions from './SitePromotions';
 
-const content = vi.hoisted(() => ({ published: true, animationSteps: '' }));
+const content = vi.hoisted(() => ({ published: true, animationSteps: '', multiple: false }));
 vi.mock('@/data/church-content', () => ({
   safeLink: (value: string) => value,
   useLang: () => ({ t: (_sw: string, en: string) => en }),
-  useChurchContent: () => ({ loading: false, byKind: () => content.published ? [{ id: 'light-mode', data: { title: 'Light Mode', href: 'https://lightmode.ecd.adventist.org/', label: 'Explore Light Mode', animation: 'slide', animationSteps: content.animationSteps } }] : [] }),
+  useChurchContent: () => ({ loading: false, byKind: () => content.published ? [{ id: 'light-mode', data: { title: 'Light Mode', href: 'https://lightmode.ecd.adventist.org/', label: 'Explore Light Mode', animation: 'slide', animationSteps: content.animationSteps } }, ...(content.multiple ? [{ id: 'second', data: { title: 'Second promotion', href: 'https://example.org/', label: 'Open second' } }] : [])] : [] }),
 }));
 
-afterEach(() => { cleanup(); vi.useRealTimers(); content.published = true; content.animationSteps = ''; });
+afterEach(() => { cleanup(); vi.useRealTimers(); content.published = true; content.animationSteps = ''; content.multiple = false; });
 describe('Site promotions', () => {
+  it('rotates published ads automatically and allows manual navigation', () => {
+    vi.useFakeTimers();
+    content.multiple = true;
+    render(<MemoryRouter><SitePromotions /></MemoryRouter>);
+    expect(screen.getByRole('heading', { name: 'Light Mode' })).toBeVisible();
+    act(() => { vi.advanceTimersByTime(15_000); });
+    expect(screen.getByRole('heading', { name: 'Second promotion' })).toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: 'Previous promotion' }));
+    expect(screen.getByRole('heading', { name: 'Light Mode' })).toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: 'Next promotion' }));
+    expect(screen.getByRole('heading', { name: 'Second promotion' })).toBeVisible();
+  });
   it('cycles through admin-timed effects and repeats on the same card', () => {
     vi.useFakeTimers();
     content.animationSteps = JSON.stringify([{ effect: 'zoom', seconds: 2 }, { effect: 'tilt', seconds: 3 }]);

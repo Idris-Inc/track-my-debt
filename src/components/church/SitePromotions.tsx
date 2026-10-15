@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { ArrowUpRight, Sun, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Sun, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { safeLink, useChurchContent, useLang } from '@/data/church-content';
 import { promotionSteps } from '@/lib/promotion-animation';
@@ -21,6 +21,11 @@ export default function SitePromotions() {
   const sequence = JSON.stringify(steps);
 
   useEffect(() => { setCycle(0); }, [promotion?.id, sequence]);
+  useEffect(() => {
+    if (privatePage || loading || dismissed || paused || promotions.length < 2) return;
+    const timer = window.setTimeout(() => setIndex(value => value + 1), 15_000);
+    return () => window.clearTimeout(timer);
+  }, [privatePage, loading, dismissed, paused, index, promotions.length]);
   useEffect(() => {
     if (privatePage || loading || dismissed || !promotion || paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const timer = window.setTimeout(() => setCycle(value => value + 1), step.seconds * 1000);
@@ -44,5 +49,10 @@ export default function SitePromotions() {
     {promotion.data.image ? <a href={safeLink(promotion.data.href)} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true" className="block aspect-[16/10] overflow-hidden"><img src={promotion.data.image} alt="" className="w-full h-full object-cover bg-secondary" /></a> : <div className="px-5 pt-5"><span className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-accent/20 text-primary"><Sun className="w-7 h-7" /></span></div>}
     <div className="p-5 pt-4"><p className="text-xs text-muted-foreground uppercase">{promotion.data.eyebrow || t('Tangazo', 'Promotion')}</p><h2 className="text-xl font-semibold mt-2 pr-7 break-words">{promotion.data.title}</h2>{promotion.data.text && <p className="story-copy text-sm text-muted-foreground mt-2 break-words">{promotion.data.text}</p>}<Button asChild className="mt-4 w-full whitespace-normal h-auto min-h-10"><a href={safeLink(promotion.data.href)} target="_blank" rel="noopener noreferrer">{promotion.data.label || t('Maelezo zaidi', 'More details')}<ArrowUpRight /></a></Button></div>
     </div>
+    {promotions.length > 1 && <div className="flex items-center justify-between px-5 pb-4 gap-3 border-t border-border pt-2">
+      <Button variant="ghost" size="icon" title="Previous promotion" aria-label="Previous promotion" onClick={() => setIndex(value => (value - 1 + promotions.length) % promotions.length)}><ArrowLeft /></Button>
+      <span className="text-xs text-muted-foreground tabular-nums">{index % promotions.length + 1} / {promotions.length}</span>
+      <Button variant="ghost" size="icon" title="Next promotion" aria-label="Next promotion" onClick={() => setIndex(value => value + 1)}><ArrowRight /></Button>
+    </div>}
   </aside>;
 }

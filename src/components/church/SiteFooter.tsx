@@ -25,8 +25,8 @@ export default function SiteFooter() {
   const socials = [{ k: 'facebook', I: Facebook }, { k: 'youtube', I: Youtube }, { k: 'instagram', I: Instagram }].filter(({ k }) => /^https:\/\//.test(footer[k] || ''));
   const strip = [...partners, ...partners];
   return <>
-  {partners.length > 0 && <section aria-label={t('Washirika na kampeni', 'Partners and initiatives')} className="bg-secondary border-t border-primary-foreground/20 py-8 overflow-hidden">
-    <div className="marquee flex w-max gap-6">{strip.map((p, i) => { const inner = p.data.image ? <img src={p.data.image} alt={p.data.title} className="h-14 w-auto max-w-[180px] object-contain" /> : <span className="font-semibold text-primary whitespace-nowrap">{p.data.title}</span>; return <div key={`${p.id}-${i}`} aria-hidden={i >= partners.length} className="h-20 min-w-[180px] px-6 bg-background rounded-md border border-primary-foreground/20 grid place-items-center">{p.data.href ? <a href={safeLink(p.data.href)} target="_blank" rel="noopener noreferrer" tabIndex={i >= partners.length ? -1 : 0}>{inner}</a> : inner}</div>; })}</div>
+  {partners.length > 0 && <section aria-label={t('Washirika na kampeni', 'Partners and initiatives')} className="py-8 overflow-hidden">
+    <div className="marquee flex w-max gap-12">{strip.map((p, i) => { const inner = p.data.image ? <img src={p.data.image} alt={p.data.title} className="h-16 w-auto max-w-[180px] object-contain" /> : <span className="font-semibold text-primary whitespace-nowrap">{p.data.title}</span>; return <div key={`${p.id}-${i}`} aria-hidden={i >= partners.length} className="h-20 min-w-[180px] px-4 grid place-items-center">{p.data.href ? <a href={safeLink(p.data.href)} target="_blank" rel="noopener noreferrer" tabIndex={i >= partners.length ? -1 : 0}>{inner}</a> : inner}</div>; })}</div>
   </section>}
   <footer className="section-anchor bg-ocean text-primary-foreground">
     <div className="max-w-7xl mx-auto px-6 md:px-8 py-14 grid md:grid-cols-2 lg:grid-cols-4 gap-10">
