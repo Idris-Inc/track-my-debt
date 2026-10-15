@@ -38,12 +38,12 @@ export default function GalleryPage() {
     </main> : <main className="max-w-7xl mx-auto px-6 py-12">
       <p className="text-primary text-xs font-semibold">{t('MATUKIO KWA PICHA', 'MOMENTS IN PICTURES')}</p>
       <h1 className="text-4xl font-semibold mt-2">{t('Picha', 'Gallery')}</h1>
-      {albums.length ? <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mt-10">{albums.map((a) => {
+      {albums.length ? <div className="resource-card-grid mt-10">{albums.map((a) => {
         const inAlbum = allPhotos.filter((p) => p.data.album === a.id);
         const cover = a.data.image || inAlbum[0]?.data.image;
         const previews = inAlbum.slice(0, 4);
-        return <Link key={a.id} to={`/gallery/${a.id}`} className="group block">
-          <div className="aspect-square rounded-md overflow-hidden grid grid-cols-2 grid-rows-2 gap-1 bg-secondary">
+        return <Link key={a.id} to={`/gallery/${a.id}`} className="group block resource-card">
+          <div className="aspect-[10/7] overflow-hidden grid grid-cols-2 grid-rows-2 gap-1 bg-secondary">
             {previews.length >= 4 ? previews.map((p) => <img key={p.id} src={p.data.image} alt="" loading="lazy" className="w-full h-full object-cover group-hover:opacity-90" />) : cover ? <img src={cover} alt="" loading="lazy" className="col-span-2 row-span-2 w-full h-full object-cover" /> : <span className="col-span-2 row-span-2 grid place-items-center"><Images className="w-10 h-10 text-muted-foreground" /></span>}
           </div>
           <h2 className="font-semibold mt-3 group-hover:underline">{a.data.title}</h2>

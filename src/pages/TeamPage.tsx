@@ -42,7 +42,7 @@ export default function TeamPage() {
   return <div className="ectf min-h-screen bg-background"><ChurchHeader />
     <main className="max-w-7xl mx-auto px-6 py-14"><p className="text-primary text-xs font-semibold mb-3">{t('UONGOZI WA HUDUMA', 'SERVANT LEADERSHIP')}</p><h1 className="text-4xl font-semibold">{t('Viongozi wa ECF', 'Our ECF leaders')}</h1>
       {top.length > 0 && <section className="mt-10"><h2 className="text-2xl font-semibold mb-6">{t('Uongozi mkuu', 'Top leadership')}</h2><div className="grid md:grid-cols-2 lg:grid-cols-3 items-start gap-6">{top.map(item => <LeaderCard key={item.id} data={item.data} prominent />)}</div></section>}
-      {other.length > 0 && <section className="mt-12">{top.length > 0 && <h2 className="text-2xl font-semibold mb-6">{t('Viongozi wa huduma', 'Ministry leadership')}</h2>}<div className="grid md:grid-cols-2 lg:grid-cols-4 items-start gap-6">{other.map(item => <LeaderCard key={item.id} data={item.data} prominent={false} />)}</div></section>}
+      {other.length > 0 && <section className="mt-12">{top.length > 0 && <h2 className="text-2xl font-semibold mb-6">{t('Viongozi wa huduma', 'Ministry leadership')}</h2>}<div className="grid md:grid-cols-2 lg:grid-cols-3 items-start gap-x-4 gap-y-10">{other.map(item => <LeaderCard key={item.id} data={item.data} prominent={false} />)}</div></section>}
       {!leaders.length && <p className="mt-10 p-8 border border-dashed border-border rounded-md text-muted-foreground">{t('Taarifa za viongozi zitaonekana zikiongezwa na msimamizi.', 'Leader profiles will appear here once added by the website administrator.')}</p>}
     </main><SiteFooter />
   </div>;
