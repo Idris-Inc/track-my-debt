@@ -20,13 +20,6 @@ const shortcuts = [
   { icon: CalendarDays, label: 'Upcoming events', href: '#events' },
   { icon: HeartHandshake, label: 'Tithes & offerings', href: '#give' },
 ];
-const resources = [
-  { name: 'About ECF', href: '/about', terms: 'mission beliefs jesus faith church' },
-  { name: 'News from the Field', href: '/news', terms: 'stories youth health community' },
-  { name: 'Ministries', href: '#ministries', terms: 'children women education music sabbath school pathfinders' },
-  { name: 'Upcoming events', href: '#events', terms: 'calendar congress retreat evangelism' },
-  { name: 'Find a church', href: '/churches', terms: 'directory worship congregation' },
-];
 const faithLinks = [
   { label: 'Find answers', href: 'https://www.adventist.org/jesus/' },
   { label: 'Understand the Bible', href: 'https://www.adventist.org/bible/' },
