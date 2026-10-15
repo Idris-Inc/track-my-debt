@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Active
+- [ ] Remove secondary navigation, fit card photos, add repeating admin-timed promotion animation sequences, and align inner-page resource layouts
 - [x] Match News to uploaded three-column resource layout and add admin-managed floating promotions with one-minute dismissal
 - [ ] Verify promotion editing while signed in — administrator session unavailable; public display and timed dismissal verified
 - [x] Restore original homepage quick links and include external useful links in footer; redesign News with event details/photos; add All Things New flip section; apply resource-directory styling to inner pages; use official transparent Hope Channel and SDA logos

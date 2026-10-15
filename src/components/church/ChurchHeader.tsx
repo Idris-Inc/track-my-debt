@@ -5,7 +5,6 @@ import { useEffect } from 'react';
 import { Button } from "@/components/ui/button";
 import { churchNavigation, useChurchContent, useLang } from "@/data/church-content";
 import { departmentDirectory } from '@/data/department-directory';
-import ResourceNavigation from './ResourceNavigation';
 
 
 type ChurchHeaderProps = { overlay?: boolean; floating?: boolean };
@@ -70,7 +69,6 @@ export default function ChurchHeader({ overlay = false, floating = false }: Chur
         </nav>
       )}
     </header>
-    {pathname !== '/' && pathname !== '/admin' && <ResourceNavigation />}
     </>
   );
 }
