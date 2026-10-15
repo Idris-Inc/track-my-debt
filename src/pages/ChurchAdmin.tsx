@@ -131,9 +131,9 @@ export default function ChurchAdmin() {
       setSession(current); setChecking(true); setAllowed(false);
       if (current) {
         const { data, error } = await supabase.rpc('is_church_admin');
-        const { data: own } = await supabase.from('church_staff').select('allowed_kinds').eq('user_id', current.user.id).maybeSingle();
+        const { data: own } = await supabase.from('church_staff').select('allowed_kinds,active').eq('user_id', current.user.id).maybeSingle();
         if (!live) return;
-        const kindsAllowed = own?.allowed_kinds ?? [];
+        const kindsAllowed = own?.active === false ? [] : own?.allowed_kinds ?? [];
         setIsAdmin(data === true); setPermitted(kindsAllowed);
         setAllowed(data === true || kindsAllowed.length > 0);
         if (!data && kindsAllowed[0]) setKind(kindsAllowed[0]);
