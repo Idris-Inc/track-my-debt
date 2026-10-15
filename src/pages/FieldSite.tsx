@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, BookOpen, CalendarDays, GraduationCap, HeartHandshake, MapPin, Music, PlayCircle, Search, Stethoscope, Users, Baby, Pause, Play } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, CalendarDays, Globe, GraduationCap, HeartHandshake, MapPin, Music, PlayCircle, Search, Stethoscope, Users, Baby, Pause, Play } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import ChurchHeader from '@/components/church/ChurchHeader';
 import SiteFooter from '@/components/church/SiteFooter';
@@ -36,7 +36,7 @@ export default function FieldSite() {
   const home = byKind('home')[0]?.data;
   const ministryItems = byKind('ministry');
   const prayer = byKind('prayer')[0]?.data;
-  const iconMap: Record<string, typeof MapPin> = { map: MapPin, play: PlayCircle, calendar: CalendarDays, heart: HeartHandshake, book: BookOpen, users: Users, music: Music };
+  const iconMap: Record<string, typeof MapPin> = { map: MapPin, play: PlayCircle, calendar: CalendarDays, heart: HeartHandshake, book: BookOpen, users: Users, music: Music, globe: Globe };
   const shortcutItems = byKind('shortcut').map((item) => ({ icon: iconMap[item.data.icon] || ArrowRight, label: item.data.title, href: safeLink(item.data.href || '/') }));
   const faithItems = byKind('faithlink').map((item) => ({ label: item.data.title, href: safeLink(item.data.href || '/') }));
   const [active, setActive] = useState(0);
@@ -94,7 +94,7 @@ export default function FieldSite() {
       <main>
         <section className="bg-secondary border-b border-border" aria-label={t('Viungo vya haraka', 'Quick links')}>
           <div className="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-4 px-5 md:px-8">
-            {shortcutItems.map(({ icon: Icon, label, href }) => <Button key={label} asChild variant="ghost" className="h-auto min-h-24 justify-start whitespace-normal rounded-none border-b lg:border-b-0 border-border py-5 px-3 md:px-6 text-primary hover:bg-background"><a href={href}><Icon className="text-primary" /><span className="flex-1 text-left font-semibold">{label}</span><ArrowRight className="opacity-50" /></a></Button>)}
+            {shortcutItems.map(({ icon: Icon, label, href }) => <Button key={label} asChild variant="ghost" className="h-auto min-h-24 justify-start whitespace-normal rounded-none border-b lg:border-b-0 border-border py-5 px-3 md:px-6 text-primary hover:bg-background"><a href={href} {...(/^https:/.test(href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}><Icon className="text-primary" /><span className="flex-1 text-left font-semibold">{label}</span><ArrowRight className="opacity-50" /></a></Button>)}
           </div>
         </section>
         <section className="px-6 py-14 md:py-16 max-w-3xl mx-auto text-center" aria-label={t('Tafuta ECF', 'Search ECF')}>

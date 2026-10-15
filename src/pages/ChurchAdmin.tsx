@@ -25,7 +25,7 @@ const templates: Record<string, ContentData> = {
   footerlink: { title: '', href: 'https://' },
   department: { category: 'ministries', parent: '', title: '', text: '', body: '', image: photos.meeting, leader: '', contact: '' },
   searchlink: { title: '', href: '/', terms: '' },
-  shortcut: { title: '', href: '/', icon: 'map' },
+  shortcut: { title: '', href: 'https://', icon: 'globe' },
   faithlink: { title: '', href: 'https://' },
   stream: { image: '', title: '', date: '', time: '', platform: '', place: '', link: '' },
   album: { title: '', text: '', date: '', image: '' },
