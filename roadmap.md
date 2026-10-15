@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Active
+- [ ] Organize departments under editable categories, sync browser-tab logo with site settings, and add editable Other useful links in footer
 - [x] Move Huduma into the Idara hover menu and point the church Staff Portal to website administration
 - [x] Queue multiple gallery photos for one save; add admin top-leadership grouping and wide, full-height flipped profiles
 - [x] Search results editable, admin view links + grouped admin menu, SDA browser-tab icon, Departments page, merged News & Events
