@@ -10,7 +10,9 @@
 - Church staff permissions live in `church_staff.allowed_kinds`; RLS uses `can_edit_church_kind(kind)` so staff only touch sections an admin granted.
 - Gallery uploads are queued until Save and inserted as a single photo batch; leader prominence is an explicit content field, and expanded profiles stay in the page grid for readable biographies.
 - Fixed public page wording uses `t(sw, en)`; `src/data/page-text.ts` lists those phrases (regenerate when adding new ones) so admins can override any of them via the singleton `pagetext` kind ("Page wording").
-- Departments (kind `department`, grouped by `group`) and home search results (kind `searchlink`) are church_content kinds; events render inside the News page (/news#events) so News & Events stay one destination.
+- Department categories (`departmentcategory`) own directory headings; departments and ministries reference them through `category`, with legacy `group` matching for existing content. One shared directory resolver powers the navigation and category-banded department listing so both stay consistent.
+- Home search results (`searchlink`) and footer-only useful links (`footerlink`) are independent church_content kinds; events render inside News (/news#events) so News & Events stay one destination.
+- The app-level SiteFavicon derives a padded 64px browser icon from the published site-settings logo and refreshes when its signed URL changes; no separate static emblem overrides it.
 - Church navigation groups ministries beneath Departments while retaining each ministry’s existing page; public staff-entry links target `/admin`, keeping the paused debt app isolated at `/app`.
 - Staff accounts are created/enabled/disabled through the `manage-staff` edge function (admin-only, service role); `church_staff.active` gates every staff permission check so disabled staff lose access even with a live session.
 - Departments form a tree via an optional `parent` content id within each group; admin "View" opens an in-admin preview overlay instead of a new tab.

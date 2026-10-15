@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Mail, User } from 'lucide-react';
 import ChurchHeader from '@/components/church/ChurchHeader';
 import { ContentItem, useChurchContent, useLang } from '@/data/church-content';
+import { departmentDirectory, directoryRoots } from '@/data/department-directory';
 
 type Node = ContentItem & { href: string };
 function Tree({ nodes, all, depth = 0 }: { nodes: Node[]; all: Node[]; depth?: number }) {
@@ -15,15 +16,15 @@ export default function DepartmentsPage() {
   const { t } = useLang();
   const items = byKind('department');
   const current = id ? items.find((item) => item.id === id) : undefined;
-  const listings: (ContentItem & { href: string })[] = [...items.map((item) => ({ ...item, href: `/departments/${item.id}` })), ...byKind('ministry').map((item) => ({ ...item, href: `/ministries/${item.id}`, data: { ...item.data, group: t('Huduma', 'Ministries') } }))];
-  const groups = [...new Set(listings.map((item) => item.data.group || t('Nyingine', 'Other')))];
+  const groups = departmentDirectory(byKind('departmentcategory'), items, byKind('ministry'), t('Nyingine', 'Other'));
+  const categoryTitle = groups.find(group => group.entries.some(item => item.id === current?.id))?.title;
   return <div className="ectf min-h-screen bg-background"><ChurchHeader />
     {current ? <main>
-      <section className="relative min-h-[340px] flex items-end">{current.data.image && <img src={current.data.image} alt="" className="absolute inset-0 w-full h-full object-cover" />}<div className="absolute inset-0 hero-shade" /><div className="relative max-w-5xl mx-auto w-full px-6 py-12 text-primary-foreground"><Link to="/departments" className="text-sm flex items-center gap-2 mb-5"><ArrowLeft className="w-4 h-4" />{t('Idara zote', 'All departments')}</Link><p className="text-xs uppercase tracking-widest opacity-80">{current.data.group}</p><h1 className="text-4xl md:text-5xl font-semibold mt-2">{current.data.title}</h1><p className="story-copy text-lg mt-4 max-w-2xl">{current.data.text}</p></div></section>
+      <section className="relative min-h-[340px] flex items-end">{current.data.image && <img src={current.data.image} alt="" className="absolute inset-0 w-full h-full object-cover" />}<div className="absolute inset-0 hero-shade" /><div className="relative max-w-5xl mx-auto w-full px-6 py-12 text-primary-foreground"><Link to="/departments" className="text-sm flex items-center gap-2 mb-5"><ArrowLeft className="w-4 h-4" />{t('Idara zote', 'All departments')}</Link><p className="text-xs uppercase tracking-widest opacity-80">{categoryTitle || current.data.group}</p><h1 className="text-4xl md:text-5xl font-semibold mt-2">{current.data.title}</h1><p className="story-copy text-lg mt-4 max-w-2xl">{current.data.text}</p></div></section>
       <article className="max-w-3xl mx-auto px-6 py-14"><div className="story-copy text-lg leading-relaxed whitespace-pre-line">{current.data.body || t('Maelezo zaidi kuhusu idara hii yatatolewa hivi karibuni.', 'More about this department will be shared soon.')}</div>{(current.data.leader || current.data.contact) && <div className="mt-10 border-t border-border pt-6 space-y-2 text-sm">{current.data.leader && <p className="flex items-center gap-2"><User className="w-4 h-4 text-primary" />{current.data.leader}</p>}{current.data.contact && <p className="flex items-center gap-2"><Mail className="w-4 h-4 text-primary" />{current.data.contact}</p>}</div>}</article>
     </main> : <main>
       <section className="max-w-7xl mx-auto px-6 pt-14 pb-8"><p className="text-accent text-xs font-bold uppercase tracking-[0.18em]">{t('Idara za ECF', 'ECF departments')}</p><h1 className="text-4xl md:text-5xl font-semibold mt-3">{t('Idara', 'Departments')}</h1>{id && <p className="mt-4 text-muted-foreground">{t('Idara hiyo haikupatikana.', 'That department could not be found.')}</p>}</section>
-      <section className="bg-secondary py-12"><div className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 xl:grid-cols-4 gap-6">{groups.map((group) => { const inGroup = listings.filter((item) => (item.data.group || t('Nyingine', 'Other')) === group); const ids = new Set(inGroup.map((i) => i.id)); return <div key={group} className="bg-background border border-border rounded-md p-5 h-fit"><h2 className="text-lg font-semibold text-primary pb-3 mb-3 border-b-2 border-accent">{group}</h2><Tree nodes={inGroup.filter((i) => !i.data.parent || !ids.has(i.data.parent))} all={inGroup} /></div>; })}</div></section>
+      <section className="bg-secondary py-12"><div className="max-w-7xl mx-auto px-6 space-y-10">{groups.map(group => <section key={group.id} aria-label={group.title}><h2 className="text-sm font-semibold text-muted-foreground mb-3">{group.title}</h2><div className="grid md:grid-cols-2 xl:grid-cols-4 gap-x-8 gap-y-1">{directoryRoots(group.entries).map(item => <Tree key={item.id} nodes={[item]} all={group.entries} />)}</div></section>)}</div></section>
     </main>}<SiteFooter />
   </div>;
 }
