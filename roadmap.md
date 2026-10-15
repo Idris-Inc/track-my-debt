@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Active
+- [ ] Match News to uploaded three-column resource layout and add admin-managed floating promotions with one-minute dismissal
 - [x] Restore original homepage quick links and include external useful links in footer; redesign News with event details/photos; add All Things New flip section; apply resource-directory styling to inner pages; use official transparent Hope Channel and SDA logos
 - [ ] Add authentic transparent AdventistGiving and Sabbath School logos — official downloads unavailable; awaiting usable official files
 - [ ] Verify new event and All Things New saves while signed in — administrator session unavailable
