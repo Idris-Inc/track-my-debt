@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ChevronLeft, ChevronRight, Images, X } from 'lucide-react';
+import { ArrowLeft, ChevronLeft, ChevronRight, Images, X , ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import ChurchHeader from '@/components/church/ChurchHeader';
 import SiteFooter from '@/components/church/SiteFooter';
