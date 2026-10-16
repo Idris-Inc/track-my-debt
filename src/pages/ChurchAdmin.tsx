@@ -35,7 +35,7 @@ const templates: Record<string, ContentData> = {
   photo: { title: '', album: '', image: photos.group },
   partner: { title: '', image: '', href: '' },
   page: { title: '', slug: '', eyebrow: '', text: '', body: '', image: photos.group },
-  live: { ...defaults.find(d => d.kind === 'live')?.data },
+  live: { ...defaults.find(d => d.kind === 'live')?.data, image: '' },
   footer: { ...defaults.find(d => d.kind === 'footer')?.data },
   brand: { ...defaults.find(d => d.kind === 'brand')?.data },
   prayer: { ...defaults.find(d => d.kind === 'prayer')?.data },

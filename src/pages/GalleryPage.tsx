@@ -47,7 +47,7 @@ export default function GalleryPage() {
             {previews.length >= 4 ? previews.map((p) => <img key={p.id} src={p.data.image} alt="" loading="lazy" className="w-full h-full object-cover group-hover:opacity-90" />) : cover ? <img src={cover} alt="" loading="lazy" className="col-span-2 row-span-2 w-full h-full object-cover" /> : <span className="col-span-2 row-span-2 grid place-items-center"><Images className="w-10 h-10 text-muted-foreground" /></span>}
           </div>
           <div className="resource-card-body"><h2 className="font-semibold mt-3 group-hover:underline">{a.data.title}</h2>
-          <p className="text-xs text-muted-foreground mt-1">{inAlbum.length} {t('picha', 'photos')}{a.data.date && ` · ${a.data.date}`}</p>{a.data.text && <p className="story-copy text-sm text-muted-foreground mt-3">{a.data.text}</p>}</div>
+          <p className="text-xs text-muted-foreground mt-1">{inAlbum.length} {t('picha', 'photos')}{a.data.date && ` · ${a.data.date}`}</p>{a.data.text && <p className="story-copy text-sm text-muted-foreground mt-3">{a.data.text}</p>}<span className="resource-more">{t('Tazama picha', 'View photos')}<ArrowRight className="w-4 h-4" /></span></div>
         </Link>;
       })}</div> : <p className="mt-10 p-8 border border-dashed border-border rounded-md text-muted-foreground">{loading ? '…' : id ? t('Albamu haikupatikana.', 'Album not found.') : t('Albamu zitaonekana hapa zikiongezwa na msimamizi.', 'Albums will appear here once added by the administrator.')}</p>}
     </main>}
