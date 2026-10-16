@@ -35,6 +35,7 @@ export default function FieldSite() {
   const stories = byKind('story').map<ContentData>(item => ({ ...item.data, id: item.id }));
   const events = byKind('event').map<ContentData>(item => ({ ...item.data, id: item.id }));
   const home = byKind('home')[0]?.data;
+  const live = byKind('live')[0]?.data;
   const ministryItems = byKind('ministry');
   const prayer = byKind('prayer')[0]?.data;
   const iconMap: Record<string, typeof MapPin> = { map: MapPin, play: PlayCircle, calendar: CalendarDays, heart: HeartHandshake, book: BookOpen, users: Users, music: Music, globe: Globe };
