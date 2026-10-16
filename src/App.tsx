@@ -26,6 +26,7 @@ import CustomPage from "./pages/CustomPage";
 import GalleryPage from "./pages/GalleryPage";
 import DepartmentsPage from "./pages/DepartmentsPage";
 import SiteFavicon from "./components/church/SiteFavicon";
+import InformationPage from "./pages/InformationPage";
 import SitePromotions from "./components/church/SitePromotions";
 
 const queryClient = new QueryClient();
@@ -44,6 +45,10 @@ const App = () => (
           <Route path="/news" element={<NewsPage />} />
           <Route path="/news/:id" element={<NewsPage />} />
           <Route path="/admin" element={<ChurchAdmin />} />
+          <Route path="/contacts" element={<InformationPage kind="contacts" />} />
+          <Route path="/privacy-policy" element={<InformationPage kind="privacy" />} />
+          <Route path="/cookies" element={<InformationPage kind="cookies" />} />
+          <Route path="/history" element={<InformationPage kind="history" />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/ministries" element={<MinistriesPage />} />
           <Route path="/ministries/:id" element={<MinistriesPage />} />
