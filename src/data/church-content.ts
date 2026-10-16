@@ -49,6 +49,29 @@ export const defaults: ContentItem[] = [
   ...([['Administration', 'Utawala', ['Presidential|Ofisi ya Mwenyekiti', 'Secretariat|Ukatibu', 'Treasury|Hazina']], ['Ministries', 'Huduma', ['Adventist Community Services|Huduma za Jamii', 'Children’s Ministries|Huduma za Watoto', 'Communication|Mawasiliano', 'Education|Elimu', 'Family Ministries|Huduma za Familia', 'Health Ministries|Huduma za Afya', 'Ministerial Association|Chama cha Wachungaji', 'Publishing Ministries|Huduma za Uchapishaji', 'Sabbath School / Personal Ministries|Shule ya Sabato / Huduma Binafsi', 'Stewardship Ministries|Uwakili', 'Women’s Ministries|Huduma za Wanawake', 'Youth Ministries|Huduma za Vijana']]] as [string, string, string[]][]).flatMap(([group_en, group, names]) => names.map((n) => { const [title_en, title] = n.split('|'); return { group, group_en, title, title_en }; })).map((d, position) => ({ id: `department-${position}`, kind: 'department', position, published: true, data: { ...d, text: 'Maelezo ya idara hii yatatolewa hivi karibuni.', text_en: 'Details for this department will be shared soon.', body: '', image: photos.meeting, leader: '', contact: '' } })),
 ];
 
+// Built-in pages use the same protected, bilingual content editor as the rest of the site.
+for (const [kind, title, title_en] of [['history', 'Historia ya ECF', 'ECF history'], ['contacts', 'Wasiliana nasi', 'Contacts'], ['privacy', 'Sera ya faragha', 'Privacy policy'], ['cookies', 'Vidakuzi', 'Cookies']]) {
+  defaults.push({ id: kind, kind, position: 0, published: true, data: { title, title_en, eyebrow: 'East-Coastal Tanzania Field', text: '', body: '', image: kind === 'history' || kind === 'contacts' ? photos.group : '' } });
+}
+Object.assign(defaults.find(i => i.kind === 'privacy')?.data ?? {}, {
+  text: 'Maelezo kuhusu taarifa zinazotumwa kupitia tovuti hii.', text_en: 'Information about data submitted through this website.',
+  body: 'Maombi na ushuhuda\nMaombi yanatumwa kwa timu ya tovuti kwa ukaguzi. Ukuta wa maombi unaonyesha ujumbe ulioidhinishwa pekee; barua pepe hazionyeshwi hadharani. Chaguo la faragha huficha jina kwenye ukuta wa maombi.\n\nTakwimu za tovuti\nTovuti hurekodi ukurasa uliotembelewa, aina ya kifaa, muda wa ziara, kitambulisho cha kivinjari na tovuti iliyokuelekeza hapa.\n\nHuduma za nje\nViungo na video za huduma nyingine zina sera zao za faragha.',
+  body_en: 'Prayer requests and testimonies\nSubmissions are reviewed by the website team. The prayer wall displays approved messages only; email addresses are not displayed publicly. The privacy option hides your name on the prayer wall.\n\nWebsite statistics\nThe site records the page visited, device type, visit time, a browser identifier and referring website.\n\nExternal services\nLinked websites and embedded video providers have their own privacy policies.'
+});
+Object.assign(defaults.find(i => i.kind === 'cookies')?.data ?? {}, {
+  text: 'Hifadhi ya kivinjari na huduma za nje.', text_en: 'Browser storage and external services.',
+  body: 'Tovuti huhifadhi lugha uliyochagua, kitambulisho cha mgeni kwa takwimu na muda wa kufunga tangazo katika kivinjari chako. Kuingia kwa watumishi hutumia hifadhi salama ya kipindi cha kuingia. Video za huduma nyingine zinaweza kutumia vidakuzi vyake. Unaweza kufuta hifadhi ya tovuti kupitia mipangilio ya kivinjari; lugha na mapendeleo yatawekwa upya.',
+  body_en: 'The website stores your language choice, a visitor identifier for statistics and promotion dismissal time in your browser. Staff sign-in uses session storage. Embedded videos from external providers may use their own cookies. You can clear site data through your browser settings; this resets language and other preferences.'
+});
+const aboutDefaults = defaults.find(i => i.kind === 'about')?.data;
+if (aboutDefaults) Object.assign(aboutDefaults, { body: '', missionText: '', valuesTitle: 'Kinachotuongoza', valuesTitle_en: 'What guides us', valuesText: 'Kristo kwanza. Jamii moyoni. Tumaini tele.', valuesText_en: 'Christ-centred. Community-minded. Hope-filled.', stat1: '', stat1Label: 'Makanisa', stat1Label_en: 'Churches', stat2: '', stat2Label: 'Washiriki', stat2Label_en: 'Members', stat3: '', stat3Label: 'Mikoa', stat3Label_en: 'Regions', ...Object.fromEntries(['Ukweli wa Biblia|Biblical truth', 'Huduma ya huruma|Compassionate service', 'Jumuiya iliyoungana|Connected community', 'Utume wa Injili|Gospel mission'].flatMap((v, i) => { const [sw, en] = v.split('|'); return [[`value${i+1}Title`, sw], [`value${i+1}Title_en`, en], [`value${i+1}Text`, ''], [`value${i+1}Image`, photos.discussion]]; })) });
+Object.assign(defaults.find(i => i.kind === 'home')?.data ?? {}, { searchPlaceholder: 'Tafuta huduma, habari, tukio au kanisa…', searchPlaceholder_en: 'Find a ministry, story, event or church…', aboutLink: '/about', worshipLink: '/live' });
+defaults.push({ id: 'nav-history', kind: 'nav', position: 0, published: true, data: { title: 'Historia ya ECF', title_en: 'ECF history', href: '/history', parent: '/about' } });
+for (const item of defaults.filter(i => i.kind === 'nav')) {
+  if (['/departments', '/team'].includes(item.data.href)) item.data.parent = '/about';
+  if (item.data.href === '/team') Object.assign(item.data, { title: 'Uongozi', title_en: 'Governance' });
+}
+
 export const textKey = (key: string) => !/(image|href|link|slug|email|phone|facebook|instagram|youtube|whatsapp|^x$|isLive|featured|icon|album|day|date|time|position|animation|^category$|^parent$|^legacyGroup$)/i.test(key) && !key.endsWith('_en');
 // Every fixed page phrase written as t(sw, en) can be overridden by admins via the "pagetext" content item.
 export const tKey = (en: string) => `tx_${en.toLowerCase().replace(/[aeiou]/g, '').replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 48)}`;
@@ -74,11 +97,15 @@ function localize(data: ContentData, current: Lang): ContentData {
   for (const key of Object.keys(data)) if (key.endsWith('_en') && data[key]) out[key.slice(0, -3)] = data[key];
   return out;
 }
-export const singletonKinds = ['newsection', 'pagetext', 'home', 'about', 'brand', 'prayer', 'footer', 'live'];
+export const singletonKinds = ['history', 'contacts', 'privacy', 'cookies', 'newsection', 'pagetext', 'home', 'about', 'brand', 'prayer', 'footer', 'live'];
 export function churchNavigation(items: ContentItem[]): ContentItem[] {
-  return items.filter((item) => item.data.href !== '/ministries').map((item) => ({
+  return items.filter((item) => !['/ministries', '/departments', '/team', '/history'].includes(item.data.href) && !item.data.parent).map((item) => ({
     ...item, data: { ...item.data, href: item.data.href === '/app' ? '/admin' : item.data.href },
   }));
+}
+export function aboutNavigation(items: ContentItem[]): ContentItem[] {
+  const children = items.filter(item => item.data.parent === '/about' || ['/history', '/departments', '/team'].includes(item.data.href));
+  return children.length ? children : defaults.filter(item => item.kind === 'nav' && item.data.parent === '/about');
 }
 export function safeLink(value: string) {
   return /^(\/(?!\/)|#|https:\/\/)/.test(value) ? value : '/';

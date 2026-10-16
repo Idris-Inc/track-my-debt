@@ -1,6 +1,8 @@
 # Roadmap
 
 ## Active
+- [ ] Add Contacts, Privacy and Cookies, nest history/departments/governance under About, complete CMS fields and unify inner-page layouts
+- [ ] Review legal-page draft wording and provide verified ECF history/contact details — requires administrator content
 - [x] Rotate all published ads automatically with manual controls and remove partner-logo boxes
 - [x] Rearrange Other useful links in the footer as a dedicated aligned list
 - [x] Remove secondary navigation, fit card photos, add repeating admin-timed promotion animation sequences, and align inner-page resource layouts
