@@ -183,3 +183,6 @@
 @keyframes promotion-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 @keyframes promotion-pulse { 0%, 100% { transform: scale(1); } 35%, 65% { transform: scale(.97); } 50% { transform: scale(1); } }
 @keyframes promotion-tilt { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-1.5deg); } 70% { transform: rotate(1.5deg); } }
+
+:is(.resource-page .ectf, .ectf.resource-page) .resource-more { display: inline-flex; align-items: center; gap: .4rem; margin-top: 1.25rem; padding: .45rem 1rem; border: 1px solid hsl(var(--primary)); border-radius: 9999px; color: hsl(var(--primary)); font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .03em; transition: background-color .2s, color .2s; }
+:is(.resource-page .ectf, .ectf.resource-page) .resource-more:hover, :is(.resource-page .ectf, .ectf.resource-page) .group:hover .resource-more { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
