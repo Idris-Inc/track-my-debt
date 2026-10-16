@@ -18,10 +18,10 @@ function LeaderCard({ data, prominent }: { data: ContentData; prominent: boolean
   const { t } = useLang();
   return <article className={`flip-card min-w-0 ${flipped ? 'md:col-span-2 lg:col-span-full' : ''}`}>
     <div className={`flip-inner grid text-left ${flipped ? 'is-flipped' : ''}`}>
-      <div aria-hidden={flipped} className="flip-face col-start-1 row-start-1 rounded-md overflow-hidden border border-border bg-card">
+      <div aria-hidden={flipped} className="flip-face resource-card col-start-1 row-start-1 overflow-hidden">
         <Button type="button" variant="ghost" aria-expanded={flipped} aria-label={`${t('Maelezo ya', 'Details for')} ${data.title}`} onClick={() => setFlipped(true)} className="group block h-auto w-full whitespace-normal p-0 text-left hover:bg-card rounded-none">
           <img src={data.image} alt={data.title} loading="lazy" className={`w-full object-cover object-top ${prominent ? 'h-[380px]' : 'h-[300px]'}`} />
-          <span className="flex items-center justify-between gap-4 p-5"><span className="min-w-0"><span className="block text-lg font-semibold break-words">{data.title}</span><span className="block text-sm text-primary mt-1 break-words">{data.position}</span></span><ArrowUpRight className="w-5 h-5 shrink-0 text-primary" /></span>
+          <span className="resource-card-body flex items-center justify-between gap-4"><span className="min-w-0"><span className="block text-lg font-semibold break-words">{data.title}</span><span className="block text-sm text-primary mt-1 break-words">{data.position}</span></span><ArrowUpRight className="w-5 h-5 shrink-0 text-primary" /></span>
         </Button>
       </div>
       <div aria-hidden={!flipped} className="flip-face flip-back col-start-1 row-start-1 rounded-md overflow-hidden bg-ocean text-primary-foreground grid md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] min-w-0"><img src={data.image2 || data.image} alt={data.title} loading="lazy" className="w-full h-72 md:h-full md:min-h-[420px] object-cover object-top" /><div className="p-6 sm:p-8 flex flex-col min-w-0">
@@ -39,8 +39,8 @@ export default function TeamPage() {
   const { t } = useLang();
   const top = leaders.filter(item => item.data.featured === 'yes');
   const other = leaders.filter(item => item.data.featured !== 'yes');
-  return <div className="ectf min-h-screen bg-background"><ChurchHeader />
-    <main className="max-w-7xl mx-auto px-6 py-14"><p className="text-primary text-xs font-semibold mb-3">{t('UONGOZI WA HUDUMA', 'SERVANT LEADERSHIP')}</p><h1 className="text-4xl font-semibold">{t('Viongozi wa ECF', 'Our ECF leaders')}</h1>
+  return <div className="ectf resource-page min-h-screen bg-background"><ChurchHeader />
+    <main className="max-w-7xl mx-auto px-6 py-14"><p className="text-primary text-xs font-semibold mb-3">{t('UONGOZI WA HUDUMA', 'SERVANT LEADERSHIP')}</p><h1 className="text-4xl font-semibold">{t('Uongozi', 'Governance')}</h1>
       {top.length > 0 && <section className="mt-10"><h2 className="text-2xl font-semibold mb-6">{t('Uongozi mkuu', 'Top leadership')}</h2><div className="grid md:grid-cols-2 lg:grid-cols-3 items-start gap-6">{top.map(item => <LeaderCard key={item.id} data={item.data} prominent />)}</div></section>}
       {other.length > 0 && <section className="mt-12">{top.length > 0 && <h2 className="text-2xl font-semibold mb-6">{t('Viongozi wa huduma', 'Ministry leadership')}</h2>}<div className="grid md:grid-cols-2 lg:grid-cols-3 items-start gap-x-4 gap-y-10">{other.map(item => <LeaderCard key={item.id} data={item.data} prominent={false} />)}</div></section>}
       {!leaders.length && <p className="mt-10 p-8 border border-dashed border-border rounded-md text-muted-foreground">{t('Taarifa za viongozi zitaonekana zikiongezwa na msimamizi.', 'Leader profiles will appear here once added by the website administrator.')}</p>}

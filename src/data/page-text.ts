@@ -1,5 +1,9 @@
 // Generated from t(sw, en) calls in public pages; admins override these under "Page wording".
 export const pageText: [string, string][] = [
+["Mawasiliano", "Contacts"],
+["Sera ya faragha", "Privacy policy"],
+["Vidakuzi", "Cookies"],
+["Uongozi", "Governance"],
 ["Tangazo", "Promotion"],
 ["Funga tangazo", "Close promotion"],
 ["Gundua ECF", "Explore ECF"],
