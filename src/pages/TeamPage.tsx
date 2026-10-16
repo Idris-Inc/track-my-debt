@@ -35,14 +35,18 @@ function LeaderCard({ data, prominent }: { data: ContentData; prominent: boolean
 }
 
 export default function TeamPage() {
-  const leaders = useChurchContent().byKind('leader');
+  const { byKind } = useChurchContent();
+  const leaders = byKind('leader');
+  const groups = byKind('leadergroup');
+  const keyOf = (g: { id: string; data: Record<string, string> }) => g.data.slug || g.id;
+  const known = new Set(groups.map(keyOf));
+  const fallback = groups.length ? keyOf(groups[groups.length - 1]) : 'no';
+  const sections = groups.map(g => ({ g, list: leaders.filter(l => (known.has(l.data.featured) ? l.data.featured : fallback) === keyOf(g)) })).filter(s => s.list.length);
   const { t } = useLang();
-  const top = leaders.filter(item => item.data.featured === 'yes');
-  const other = leaders.filter(item => item.data.featured !== 'yes');
   return <div className="ectf resource-page min-h-screen bg-background"><ChurchHeader />
     <main className="max-w-7xl mx-auto px-6 py-14"><p className="text-primary text-xs font-semibold mb-3">{t('UONGOZI WA HUDUMA', 'SERVANT LEADERSHIP')}</p><h1 className="text-4xl font-semibold">{t('Uongozi', 'Governance')}</h1>
-      {top.length > 0 && <section className="mt-10"><h2 className="text-2xl font-semibold mb-6">{t('Uongozi mkuu', 'Top leadership')}</h2><div className="grid md:grid-cols-2 lg:grid-cols-3 items-start gap-6">{top.map(item => <LeaderCard key={item.id} data={item.data} prominent />)}</div></section>}
-      {other.length > 0 && <section className="mt-12">{top.length > 0 && <h2 className="text-2xl font-semibold mb-6">{t('Viongozi wa huduma', 'Ministry leadership')}</h2>}<div className="grid md:grid-cols-2 lg:grid-cols-3 items-start gap-x-4 gap-y-10">{other.map(item => <LeaderCard key={item.id} data={item.data} prominent={false} />)}</div></section>}
+      {sections.map(({ g, list }, n) => <section key={g.id} className={n ? 'mt-12' : 'mt-10'}>{(sections.length > 1 || n === 0 && g.data.title) && <h2 className="text-2xl font-semibold mb-6">{g.data.title}</h2>}<div className="grid md:grid-cols-2 lg:grid-cols-3 items-start gap-6">{list.map(item => <LeaderCard key={item.id} data={item.data} prominent={n === 0 && keyOf(g) === 'yes'} />)}</div></section>)}
+      {!groups.length && leaders.length > 0 && <div className="grid md:grid-cols-2 lg:grid-cols-3 items-start gap-6 mt-10">{leaders.map(item => <LeaderCard key={item.id} data={item.data} prominent={false} />)}</div>}
       {!leaders.length && <p className="mt-10 p-8 border border-dashed border-border rounded-md text-muted-foreground">{t('Taarifa za viongozi zitaonekana zikiongezwa na msimamizi.', 'Leader profiles will appear here once added by the website administrator.')}</p>}
     </main><SiteFooter />
   </div>;

@@ -17,6 +17,7 @@ export type ContentItem = { id: string; kind: string; data: ContentData; positio
 export const defaults: ContentItem[] = [
   { id: 'light-mode-promotion', kind: 'promotion', position: 0, published: true, data: { title: 'Light Mode', title_en: 'Light Mode', eyebrow: 'Gundua', eyebrow_en: 'Discover', text: 'Shiriki imani yako mtandaoni pamoja na Generation LightMode.', text_en: 'Share your faith online with Generation LightMode.', image: lightMode.url, href: 'https://lightmode.ecd.adventist.org/', label: 'Gundua Light Mode', label_en: 'Explore Light Mode', animation: 'slide' } },
   { id: 'newsection', kind: 'newsection', position: 0, published: true, data: { title: 'Yote Yamekuwa Mapya', title_en: 'All Things New', eyebrow: 'IMANI · TUMAINI · UTUME', eyebrow_en: 'FAITH · HOPE · MISSION', heading: 'Maisha mapya katika Kristo', heading_en: 'New life in Christ', text: 'Tukiwa pamoja katika imani, tunashiriki tumaini la Yesu.', text_en: 'Together in faith, we share the hope of Jesus.', body: '', image: photos.discussion, label: 'Gundua mapya', label_en: 'Discover what’s new', button: 'Gundua imani yetu', button_en: 'Explore our faith', href: '/about', feedTitle: 'Habari kutoka Field', feedTitle_en: 'Updates from the Field' } },
+  ...[['yes', 'Uongozi mkuu', 'Top leadership'], ['no', 'Viongozi wa huduma', 'Ministry leadership']].map(([slug, title, title_en], position) => ({ id: `leadergroup-${slug}`, kind: 'leadergroup', position, published: true, data: { slug, title, title_en } })),
   ...[['administration', 'Utawala', 'Administration'], ['ministries', 'Huduma', 'Ministries'], ['services', 'Huduma za Usaidizi', 'Services'], ['affiliates', 'Taasisi Shirikishi', 'Affiliates']].map(([slug, title, title_en], position) => ({ id: `category-${slug}`, kind: 'departmentcategory', position, published: true, data: { slug, title, title_en, legacyGroup: title } })),
   ...[
     { image: photos.group, alt: 'A group gathered at a church meeting', eyebrow: 'Karibu · Welcome home', title: 'East-Coastal Tanzania Field (ECF)', text: 'Sharing hope along the Indian Ocean coast.', label: 'Discover our mission', href: '/about', caption: 'A community of faith. A life of service.', detail: 'Worship, belong and grow with us.' },
@@ -72,7 +73,7 @@ for (const item of defaults.filter(i => i.kind === 'nav')) {
   if (item.data.href === '/team') Object.assign(item.data, { title: 'Uongozi', title_en: 'Governance' });
 }
 
-export const textKey = (key: string) => !/(image|href|link|slug|email|phone|facebook|instagram|youtube|whatsapp|^x$|isLive|featured|icon|album|day|date|time|position|animation|^category$|^parent$|^legacyGroup$)/i.test(key) && !key.endsWith('_en');
+export const textKey = (key: string) => !/(image|href|link|slug|email|phone|facebook|instagram|youtube|whatsapp|^x$|isLive|featured|^slug$|icon|album|day|date|time|position|animation|^category$|^parent$|^legacyGroup$)/i.test(key) && !key.endsWith('_en');
 // Every fixed page phrase written as t(sw, en) can be overridden by admins via the "pagetext" content item.
 export const tKey = (en: string) => `tx_${en.toLowerCase().replace(/[aeiou]/g, '').replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 48)}`;
 export const pageTextLabels: Record<string, string> = Object.fromEntries(pageText.map(([, en]) => [tKey(en), en]));
@@ -129,7 +130,7 @@ export function useChurchContent() {
   const pageItem = query.data?.find((item) => item.kind === 'pagetext');
   useEffect(() => { setOverrides(pageItem?.data ?? {}); }, [pageItem]);
   const { lang: current } = useLang();
-  const optional = ['promotion', 'newsection', 'album', 'photo', 'stream', 'leader', 'church', 'page', 'footerlink', 'departmentcategory'];
+  const optional = ['promotion', 'newsection', 'album', 'photo', 'stream', 'leader', 'church', 'page', 'footerlink', 'departmentcategory', 'leadergroup'];
   const byKind = (kind: string) => {
     let found = items.filter((item) => item.kind === kind);
     if (!found.length && !(query.data && optional.includes(kind))) found = defaults.filter((item) => item.kind === kind);
