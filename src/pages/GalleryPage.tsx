@@ -24,7 +24,7 @@ export default function GalleryPage() {
     window.addEventListener('keydown', key); return () => window.removeEventListener('keydown', key);
   }, [open, photos.length]);
 
-  return <div className="ectf min-h-screen bg-background"><ChurchHeader />
+  return <div className="ectf resource-page min-h-screen bg-background"><ChurchHeader />
     {id && album ? <main className="max-w-7xl mx-auto px-6 py-12">
       <Link to="/gallery" className="text-sm flex items-center gap-2 text-primary"><ArrowLeft className="w-4 h-4" />{t('Albamu zote', 'All albums')}</Link>
       <h1 className="text-4xl font-semibold mt-4">{album.data.title}</h1>
@@ -46,8 +46,8 @@ export default function GalleryPage() {
           <div className="aspect-[10/7] overflow-hidden grid grid-cols-2 grid-rows-2 gap-1 bg-secondary">
             {previews.length >= 4 ? previews.map((p) => <img key={p.id} src={p.data.image} alt="" loading="lazy" className="w-full h-full object-cover group-hover:opacity-90" />) : cover ? <img src={cover} alt="" loading="lazy" className="col-span-2 row-span-2 w-full h-full object-cover" /> : <span className="col-span-2 row-span-2 grid place-items-center"><Images className="w-10 h-10 text-muted-foreground" /></span>}
           </div>
-          <h2 className="font-semibold mt-3 group-hover:underline">{a.data.title}</h2>
-          <p className="text-xs text-muted-foreground mt-1">{inAlbum.length} {t('picha', 'photos')}{a.data.date && ` · ${a.data.date}`}</p>
+          <div className="resource-card-body"><h2 className="font-semibold mt-3 group-hover:underline">{a.data.title}</h2>
+          <p className="text-xs text-muted-foreground mt-1">{inAlbum.length} {t('picha', 'photos')}{a.data.date && ` · ${a.data.date}`}</p>{a.data.text && <p className="story-copy text-sm text-muted-foreground mt-3">{a.data.text}</p>}</div>
         </Link>;
       })}</div> : <p className="mt-10 p-8 border border-dashed border-border rounded-md text-muted-foreground">{loading ? '…' : id ? t('Albamu haikupatikana.', 'Album not found.') : t('Albamu zitaonekana hapa zikiongezwa na msimamizi.', 'Albums will appear here once added by the administrator.')}</p>}
     </main>}

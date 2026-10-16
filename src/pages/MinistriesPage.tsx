@@ -10,7 +10,7 @@ export default function MinistriesPage() {
   const { t } = useLang();
   const ministries = byKind('ministry');
   const current = id ? ministries.find((item) => item.id === id) : undefined;
-  return <div className="ectf min-h-screen bg-background"><ChurchHeader />
+  return <div className="ectf resource-page min-h-screen bg-background"><ChurchHeader />
     {current ? <main>
       <section className="relative min-h-[360px] flex items-end"><img src={current.data.image} alt="" className="absolute inset-0 w-full h-full object-cover" /><div className="absolute inset-0 hero-shade" /><div className="relative max-w-5xl mx-auto w-full px-6 py-12 text-primary-foreground"><Link to="/ministries" className="text-sm flex items-center gap-2 mb-5"><ArrowLeft className="w-4 h-4" />{t('Huduma zote', 'All ministries')}</Link><h1 className="text-4xl md:text-5xl font-semibold">{current.data.title}</h1><p className="story-copy text-lg mt-4 max-w-2xl">{current.data.text}</p></div></section>
       <article className="max-w-3xl mx-auto px-6 py-14"><div className="story-copy text-lg leading-relaxed whitespace-pre-line">{current.data.body || t('Maelezo zaidi kuhusu huduma hii yatatolewa hivi karibuni.', 'More about this ministry will be shared soon.')}</div>{(current.data.leader || current.data.contact) && <div className="mt-10 border-t border-border pt-6 space-y-2 text-sm">{current.data.leader && <p className="flex items-center gap-2"><User className="w-4 h-4 text-primary" />{current.data.leader}</p>}{current.data.contact && <p className="flex items-center gap-2"><Mail className="w-4 h-4 text-primary" />{current.data.contact}</p>}</div>}</article>

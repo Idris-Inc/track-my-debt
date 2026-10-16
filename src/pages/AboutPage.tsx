@@ -16,7 +16,7 @@ export default function AboutPage() {
   const { t } = useLang();
   const values = valueList(t);
   return (
-    <div className="ectf min-h-screen bg-background">
+    <div className="ectf resource-page min-h-screen bg-background">
       <ChurchHeader />
       <main>
         <section className="max-w-7xl mx-auto px-6 md:px-8 py-14 grid lg:grid-cols-12 gap-10">
