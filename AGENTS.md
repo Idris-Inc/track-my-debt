@@ -1,5 +1,7 @@
 # Architecture Rules
 
+- A single app-level Adventist identity rail reserves right-side space on public pages only; scroll opacity is frame-throttled and respects reduced motion, leaving page content and staff layouts unchanged.
+
 - Church public pages share `ChurchHeader` and live outside the `/app` staff layout so public identity stays consistent while the paused debt app remains isolated.
 - Homepage search filters public destinations locally; hero slides advance every 6.5 seconds with manual/pause controls and stop for hover, focus, hidden tabs and reduced motion for accessibility.
 - Church content is stored in `church_content` with public published-only reads; `/admin` manages shared slides, stories, events and page copy using independent `church_admins` permissions so debt staff roles grant no church editing rights.

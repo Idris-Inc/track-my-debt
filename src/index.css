@@ -5,6 +5,9 @@
 
 @layer base {
   :root {
+    --adventist-identity: 211.5 46% 34.12%;
+    --adventist-identity-logo: 0 0% 100%;
+    --identity-rail-width: 28px;
     --background: 222 47% 6%;
     --foreground: 210 40% 96%;
 
@@ -126,6 +129,13 @@
   color: hsl(var(--foreground));
 }
 .ectf .font-display { font-family: 'Noto Sans', system-ui, sans-serif; letter-spacing: 0; }
+.church-identity-layout { padding-right: var(--identity-rail-width); }
+.adventist-identity-rail { position: fixed; inset: 0 0 0 auto; width: var(--identity-rail-width); z-index: 40; background: hsl(var(--adventist-identity)); opacity: var(--identity-opacity, 1); transition: opacity 1.2s ease-out; pointer-events: none; }
+.adventist-identity-logo { display: block; width: 76%; height: auto; margin: 20px auto 0; filter: brightness(0) invert(1); }
+.church-identity-layout .site-promotion { right: calc(var(--identity-rail-width) + 1rem); max-width: calc(100vw - var(--identity-rail-width) - 2rem); }
+@media (min-width: 768px) { :root { --identity-rail-width: 72px; } .adventist-identity-logo { width: 60%; margin-top: 24px; } }
+@media (min-width: 1280px) { :root { --identity-rail-width: 14.285714vw; } .adventist-identity-logo { width: 44%; margin-top: 20px; } }
+@media (prefers-reduced-motion: reduce) { .adventist-identity-rail { transition: none; } }
 .ectf .story-copy { font-family: 'Noto Serif', Georgia, serif; }
 .ectf .bg-ocean { background: hsl(var(--ocean-deep)); }
 .ectf .hero-shade { background: linear-gradient(180deg, hsl(var(--ocean-deep) / 0.2) 0%, hsl(var(--ocean-deep) / 0.88) 100%); }
@@ -169,6 +179,13 @@
 :is(.resource-page .ectf, .ectf.resource-page) main > section { scroll-margin-top: 2rem; }
 :is(.resource-page .ectf, .ectf.resource-page) main .news-resources h1 { border: 0; padding-bottom: 0; }
 .ectf.site-promotion { --shadow-promotion: 0 12px 44px hsl(var(--ocean-deep) / 0.2); box-shadow: var(--shadow-promotion); }
+.promotion-compact .promotion-effect > a { aspect-ratio: 16 / 7; }
+.promotion-compact .promotion-effect > div:last-child { padding: .75rem; }
+.promotion-compact h2 { font-size: 1rem; margin-top: .375rem; }
+.promotion-compact .story-copy { font-size: .75rem; line-height: 1.45; margin-top: .375rem; }
+.promotion-compact .promotion-effect > div:last-child > a { margin-top: .75rem; font-size: .75rem; min-height: 2rem; }
+.promotion-compact > div:last-child:not(.promotion-effect) { padding: .375rem .75rem; }
+.promotion-compact > div:last-child:not(.promotion-effect) button { width: 2rem; height: 2rem; }
 .promotion-effect { position: relative; transform-origin: center; animation-timing-function: ease-in-out; animation-fill-mode: both; }
 .promotion-effect-slide { animation-name: promotion-slide; }
 .promotion-effect-fade { animation-name: promotion-fade; }
