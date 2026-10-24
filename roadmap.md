@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Active
+- [x] Add the General Conference-inspired blue Adventist identity strip across public pages with gentle scroll fading, preserving page content
 - [x] Add Contacts, Privacy and Cookies, nest history/departments/governance under About, complete CMS fields and unify inner-page layouts
 - [ ] Verify new CMS saves signed in — no matching administrator session available
 - [ ] Review legal-page draft wording and provide verified ECF history/contact details — requires administrator content

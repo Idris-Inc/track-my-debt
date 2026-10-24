@@ -28,6 +28,7 @@ import DepartmentsPage from "./pages/DepartmentsPage";
 import SiteFavicon from "./components/church/SiteFavicon";
 import InformationPage from "./pages/InformationPage";
 import SitePromotions from "./components/church/SitePromotions";
+import AdventistIdentityRail from "./components/church/AdventistIdentityRail";
 
 const queryClient = new QueryClient();
 
@@ -38,6 +39,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <AdventistIdentityRail />
         <SiteFavicon />
         <SitePromotions />
         <Routes>
