@@ -1,7 +1,7 @@
 # Roadmap
 
 ## Active
-- [ ] Make floating advertisement sizing adjustable while keeping it within the available screen space
+- [x] Make floating advertisements smaller by default, with enlarge/shrink controls and screen-space limits
 - [x] Add the General Conference-inspired blue Adventist identity strip across public pages with gentle scroll fading, preserving page content
 - [x] Add Contacts, Privacy and Cookies, nest history/departments/governance under About, complete CMS fields and unify inner-page layouts
 - [ ] Verify new CMS saves signed in — no matching administrator session available

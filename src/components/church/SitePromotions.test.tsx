@@ -12,6 +12,13 @@ vi.mock('@/data/church-content', () => ({
 
 afterEach(() => { cleanup(); vi.useRealTimers(); content.published = true; content.animationSteps = ''; content.multiple = false; });
 describe('Site promotions', () => {
+  it('lets visitors enlarge and shrink the promotion', () => {
+    render(<MemoryRouter><SitePromotions /></MemoryRouter>);
+    fireEvent.click(screen.getByRole('button', { name: 'Enlarge promotion' }));
+    expect(screen.getByRole('button', { name: 'Shrink promotion' })).toHaveAttribute('aria-pressed', 'true');
+    fireEvent.click(screen.getByRole('button', { name: 'Shrink promotion' }));
+    expect(screen.getByRole('button', { name: 'Enlarge promotion' })).toHaveAttribute('aria-pressed', 'false');
+  });
   it('rotates published ads automatically and allows manual navigation', () => {
     vi.useFakeTimers();
     content.multiple = true;
