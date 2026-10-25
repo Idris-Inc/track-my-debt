@@ -187,6 +187,47 @@ export type Database = {
         }
         Relationships: []
       }
+      event_registrations: {
+        Row: {
+          church: string
+          created_at: string
+          email: string
+          event_id: string
+          full_name: string
+          id: string
+          notes: string
+          phone: string
+        }
+        Insert: {
+          church?: string
+          created_at?: string
+          email: string
+          event_id: string
+          full_name: string
+          id?: string
+          notes?: string
+          phone?: string
+        }
+        Update: {
+          church?: string
+          created_at?: string
+          email?: string
+          event_id?: string
+          full_name?: string
+          id?: string
+          notes?: string
+          phone?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "event_registrations_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "church_content"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       letters: {
         Row: {
           body: string
@@ -447,6 +488,17 @@ export type Database = {
           message: string
           prayed_count: number
         }[]
+      }
+      register_for_event: {
+        Args: {
+          _church?: string
+          _email: string
+          _event_id: string
+          _full_name: string
+          _notes?: string
+          _phone?: string
+        }
+        Returns: undefined
       }
       set_church_staff: {
         Args: { _email: string; _kinds: string[] }
