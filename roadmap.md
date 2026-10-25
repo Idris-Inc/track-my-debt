@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Active
+- [ ] Narrow identity strip; add editable governance offices and How we serve sections; merge department/ministry presentation; add secure event registration with admin viewing and printing
 - [x] Make floating advertisements smaller by default, with enlarge/shrink controls and screen-space limits
 - [x] Add the General Conference-inspired blue Adventist identity strip across public pages with gentle scroll fading, preserving page content
 - [x] Add Contacts, Privacy and Cookies, nest history/departments/governance under About, complete CMS fields and unify inner-page layouts
