@@ -36,7 +36,7 @@ export default function FieldSite() {
   const events = byKind('event').map<ContentData>(item => ({ ...item.data, id: item.id }));
   const home = byKind('home')[0]?.data;
   const live = byKind('live')[0]?.data;
-  const ministryItems = byKind('ministry');
+  const ministryItems = [...byKind('department'), ...byKind('ministry')];
   const prayer = byKind('prayer')[0]?.data;
   const iconMap: Record<string, typeof MapPin> = { map: MapPin, play: PlayCircle, calendar: CalendarDays, heart: HeartHandshake, book: BookOpen, users: Users, music: Music, globe: Globe };
   const shortcutItems = byKind('shortcut').map((item) => ({ icon: iconMap[item.data.icon] || ArrowRight, label: item.data.title, href: safeLink(item.data.href || '/'), image: item.data.image }));
@@ -115,7 +115,7 @@ export default function FieldSite() {
         </section>
         <section id="ministries" className="section-anchor max-w-7xl mx-auto px-6 md:px-8 py-16 md:py-20">
           <div className="grid md:grid-cols-3 gap-8 mb-10"><div><p className="text-primary text-xs font-semibold mb-3">{home?.ministriesEyebrow}</p><h2 className="text-3xl md:text-4xl font-semibold">{home?.ministriesTitle}</h2></div><p className="story-copy text-muted-foreground leading-relaxed md:col-span-2 md:max-w-lg md:justify-self-end">{home?.ministriesText}</p></div>
-          <div className="grid grid-cols-2 lg:grid-cols-4 border-t border-border">{ministryItems.map((item, index) => { const Icon = iconMap[item.data.icon] || ministries[index % ministries.length].icon; return <Link key={item.id} to={`/ministries/${item.id}`} className="py-7 px-2 md:px-5 border-b border-border flex items-center gap-4 hover:bg-secondary"><Icon className="w-6 h-6 shrink-0 text-primary" /><h3 className="font-semibold text-sm md:text-base">{item.data.title}</h3></Link>; })}</div>
+          <div className="grid grid-cols-2 lg:grid-cols-4 border-t border-border">{ministryItems.map((item, index) => { const Icon = iconMap[item.data.icon] || ministries[index % ministries.length].icon; return <Link key={item.id} to={`/${item.kind === 'ministry' ? 'ministries' : 'departments'}/${item.id}`} className="py-7 px-2 md:px-5 border-b border-border flex items-center gap-4 hover:bg-secondary"><Icon className="w-6 h-6 shrink-0 text-primary" /><h3 className="font-semibold text-sm md:text-base">{item.data.title}</h3></Link>; })}</div>
         </section>
         <section id="about" className="section-anchor relative min-h-[440px] flex items-center">
           <img src={home?.aboutImage || photos.participant} alt="A participant at a church gathering" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />

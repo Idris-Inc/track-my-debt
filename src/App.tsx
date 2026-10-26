@@ -17,7 +17,6 @@ import NewsPage from "./pages/NewsPage";
 import AboutPage from "./pages/AboutPage";
 import ChurchAdmin from "./pages/ChurchAdmin";
 import NotFound from "./pages/NotFound";
-import MinistriesPage from "./pages/MinistriesPage";
 import TeamPage from "./pages/TeamPage";
 import ChurchesPage from "./pages/ChurchesPage";
 import ResetPassword from "./pages/ResetPassword";
