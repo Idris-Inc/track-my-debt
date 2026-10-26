@@ -14,9 +14,9 @@ export default function DepartmentsPage() {
   const { id } = useParams();
   const { byKind } = useChurchContent();
   const { t } = useLang();
-  const items = byKind('department');
+  const items = [...byKind('department'), ...byKind('ministry')];
   const current = id ? items.find((item) => item.id === id) : undefined;
-  const groups = departmentDirectory(byKind('departmentcategory'), items, byKind('ministry'), t('Nyingine', 'Other'));
+  const groups = departmentDirectory(byKind('departmentcategory'), items.filter(i => i.kind === 'department'), items.filter(i => i.kind === 'ministry'), t('Nyingine', 'Other'));
   const categoryTitle = groups.find(group => group.entries.some(item => item.id === current?.id))?.title;
   return <div className="ectf resource-page min-h-screen bg-background"><ChurchHeader />
     {current ? <main>

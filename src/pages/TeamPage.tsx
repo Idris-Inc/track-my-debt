@@ -4,6 +4,8 @@ import { Facebook, Instagram, Mail, Phone, Twitter, Youtube, RotateCcw, ArrowUpR
 import ChurchHeader from '@/components/church/ChurchHeader';
 import { Button } from '@/components/ui/button';
 import { useChurchContent, useLang, type ContentData } from '@/data/church-content';
+import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 
 function Socials({ data }: { data: ContentData }) {
   const list = [
@@ -45,6 +47,7 @@ export default function TeamPage() {
   const { t } = useLang();
   return <div className="ectf resource-page min-h-screen bg-background"><ChurchHeader />
     <main className="max-w-7xl mx-auto px-6 py-14"><p className="text-primary text-xs font-semibold mb-3">{t('UONGOZI WA HUDUMA', 'SERVANT LEADERSHIP')}</p><h1 className="text-4xl font-semibold">{t('Uongozi', 'Governance')}</h1>
+      <section className="resource-card-grid mt-10">{byKind('governance').map(office => <article key={office.id} className="resource-card">{office.data.image && <img src={office.data.image} alt={office.data.title} className="w-full aspect-[10/7] object-cover" />}<div className="resource-card-body"><h2>{office.data.title}</h2><p className="story-copy text-sm mt-3 text-muted-foreground">{office.data.text}</p><Button asChild variant="outline" className="mt-5"><Link to={`/about/leadership/${office.data.slug}`}>{t('Maelezo zaidi', 'More details')}<ArrowRight /></Link></Button></div></article>)}</section>
       {sections.map(({ g, list }, n) => <section key={g.id} className={n ? 'mt-12' : 'mt-10'}>{(sections.length > 1 || n === 0 && g.data.title) && <h2 className="text-2xl font-semibold mb-6">{g.data.title}</h2>}<div className="grid md:grid-cols-2 lg:grid-cols-3 items-start gap-6">{list.map(item => <LeaderCard key={item.id} data={item.data} prominent={n === 0 && keyOf(g) === 'yes'} />)}</div></section>)}
       {!groups.length && leaders.length > 0 && <div className="grid md:grid-cols-2 lg:grid-cols-3 items-start gap-6 mt-10">{leaders.map(item => <LeaderCard key={item.id} data={item.data} prominent={false} />)}</div>}
       {!leaders.length && <p className="mt-10 p-8 border border-dashed border-border rounded-md text-muted-foreground">{t('Taarifa za viongozi zitaonekana zikiongezwa na msimamizi.', 'Leader profiles will appear here once added by the website administrator.')}</p>}

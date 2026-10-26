@@ -1,6 +1,9 @@
 # Architecture Rules
 
 - A single app-level Adventist identity rail reserves right-side space on public pages only; scroll opacity is frame-throttled and respects reduced motion, leaving page content and staff layouts unchanged.
+- Governance offices use bilingual `governance` content and `/about/leadership/:slug`; navigation derives from published offices unless explicit Governance child links exist, so admins control both pages and menus.
+- Departments and ministries share one public directory and admin list while preserving stored kinds, IDs and legacy detail URLs to avoid data loss and permission changes.
+- Event registration is enabled explicitly in event content; public submissions use a validated database function, and registration details remain church-admin-only with printing restricted to the loaded report.
 
 - Church public pages share `ChurchHeader` and live outside the `/app` staff layout so public identity stays consistent while the paused debt app remains isolated.
 - Homepage search filters public destinations locally; hero slides advance every 6.5 seconds with manual/pause controls and stop for hover, focus, hidden tabs and reduced motion for accessibility.
