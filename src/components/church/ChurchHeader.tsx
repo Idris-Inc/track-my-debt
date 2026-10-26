@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { ChevronDown, Facebook, Instagram, Menu, MessageCircle, Twitter, X, Youtube } from "lucide-react";
 import { useEffect } from 'react';
 import { Button } from "@/components/ui/button";
-import { aboutNavigation, churchNavigation, useChurchContent, useLang } from "@/data/church-content";
+import { aboutNavigation, governanceNavigation, churchNavigation, useChurchContent, useLang } from "@/data/church-content";
 import { departmentDirectory } from '@/data/department-directory';
 
 
@@ -29,6 +29,7 @@ export default function ChurchHeader({ overlay = false, floating = false }: Chur
   const socials = [{ k: "facebook", I: Facebook }, { k: "youtube", I: Youtube }, { k: "instagram", I: Instagram }, { k: "x", I: Twitter }, { k: "whatsapp", I: MessageCircle }].filter(({ k }) => /^https:\/\//.test(footer[k] || ""));
   const ink = overlay ? "text-primary-foreground" : "text-foreground";
   const aboutLinks = aboutNavigation(byKind("nav"));
+  const governanceLinks = governanceNavigation(byKind('nav'), byKind('governance'));
   const menuGroups = departmentDirectory(byKind('departmentcategory'), departments, ministries, t('Nyingine', 'Other')).map(group => ({ title: group.title, items: group.entries.map(item => ({ id: item.id, title: item.data.title, href: item.href })) }));
 
   return (<>
@@ -52,7 +53,7 @@ export default function ChurchHeader({ overlay = false, floating = false }: Chur
             <Link to="/about" className="flex items-center gap-1 opacity-85 hover:opacity-100 hover:text-accent transition-colors py-6" aria-haspopup="true">{item.label}<ChevronDown className="w-4 h-4" /></Link>
             <div className="absolute right-0 top-full invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-opacity">
               <div className="w-[620px] max-w-[80vw] max-h-[65vh] overflow-y-auto bg-card text-card-foreground border border-border shadow-xl rounded-md p-5 grid grid-cols-2 gap-5">
-                {aboutLinks.map(entry => <Link key={entry.id} to={entry.data.href} className="block text-sm p-2 rounded-sm hover:bg-secondary hover:text-primary">{entry.data.title}</Link>)}
+                 {aboutLinks.map(entry => entry.data.href === '/team' ? <div key={entry.id}><Link to="/team" className="flex items-center gap-2 text-sm p-2 font-semibold hover:text-primary">{entry.data.title}<ChevronDown className="w-4 h-4" /></Link><div className="border-l border-border ml-2 pl-2">{governanceLinks.map(child => <Link key={child.id} to={child.data.href} className="block text-sm p-2 hover:bg-secondary hover:text-primary">{child.data.title}</Link>)}</div></div> : <Link key={entry.id} to={entry.data.href} className="block text-sm p-2 rounded-sm hover:bg-secondary hover:text-primary">{entry.data.title}</Link>)}
                  {menuGroups.map((group) => <div key={group.title}><p className="text-xs text-muted-foreground font-semibold mb-2">{group.title}</p>{group.items.map((entry) => <Link key={entry.id} to={entry.href} className="block text-sm p-2 rounded-sm hover:bg-secondary hover:text-primary">{entry.title}</Link>)}</div>)}
                 <Link to="/departments" className="col-span-2 text-center text-sm text-primary p-2 border-t border-border hover:underline">{t('Idara zote', 'All departments')}</Link>
               </div>

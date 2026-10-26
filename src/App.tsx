@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -29,6 +29,8 @@ import SiteFavicon from "./components/church/SiteFavicon";
 import InformationPage from "./pages/InformationPage";
 import SitePromotions from "./components/church/SitePromotions";
 import AdventistIdentityRail from "./components/church/AdventistIdentityRail";
+import GovernancePage from './pages/GovernancePage';
+import EventRegistrationPage from './pages/EventRegistrationPage';
 
 const queryClient = new QueryClient();
 
@@ -52,14 +54,16 @@ const App = () => (
           <Route path="/cookies" element={<InformationPage kind="cookies" />} />
           <Route path="/history" element={<InformationPage kind="history" />} />
           <Route path="/about" element={<AboutPage />} />
-          <Route path="/ministries" element={<MinistriesPage />} />
-          <Route path="/ministries/:id" element={<MinistriesPage />} />
+          <Route path="/ministries" element={<Navigate to="/departments" replace />} />
+          <Route path="/ministries/:id" element={<DepartmentsPage />} />
+          <Route path="/about/leadership/:slug" element={<GovernancePage />} />
           <Route path="/gallery" element={<GalleryPage />} />
           <Route path="/gallery/:id" element={<GalleryPage />} />
           <Route path="/departments" element={<DepartmentsPage />} />
           <Route path="/departments/:id" element={<DepartmentsPage />} />
           <Route path="/events" element={<NewsPage />} />
           <Route path="/events/:id" element={<NewsPage />} />
+          <Route path="/events/:id/register" element={<EventRegistrationPage />} />
           <Route path="/live" element={<LivePage />} />
           <Route path="/p/:slug" element={<CustomPage />} />
           <Route path="/team" element={<TeamPage />} />

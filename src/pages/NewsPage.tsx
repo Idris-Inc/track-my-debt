@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import ChurchHeader from '@/components/church/ChurchHeader';
 import { Button } from '@/components/ui/button';
 import { useChurchContent, useLang, safeLink } from '@/data/church-content';
+import RegistrationLink from '@/components/church/RegistrationLink';
 
 export default function NewsPage() {
   const { id } = useParams();
