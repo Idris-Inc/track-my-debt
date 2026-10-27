@@ -8,14 +8,14 @@ export const governanceDefaults = [
     roleText_en: 'Provide spiritual and administrative guidance, develop leaders and support the church’s strategic planning.',
     aboutText: 'Ofisi ya mwenyekiti inahimiza umoja, ushirikiano na huduma inayomweka Kristo mbele. Inasaidia viongozi na makanisa kufanya kazi pamoja kwa ajili ya utume.',
     aboutText_en: 'The presidential office encourages unity, collaboration and Christ-centred service. It supports leaders and congregations in working together for mission.',
-    functionsText: 'Uongozi wa kiroho na ushauri
+    functionsText: `Uongozi wa kiroho na ushauri
 Mipango ya kimkakati na maendeleo ya viongozi
 Uratibu wa kamati na huduma
-Uinjilisti na ushirikiano wa makanisa',
-    functionsText_en: 'Spiritual leadership and counsel
+Uinjilisti na ushirikiano wa makanisa`,
+    functionsText_en: `Spiritual leadership and counsel
 Strategic planning and leadership development
 Committee and ministry coordination
-Evangelism and cooperation among churches',
+Evangelism and cooperation among churches`,
   },
   {
     slug: 'secretariat', title: 'Ukatibu', title_en: 'Secretariat',
@@ -25,14 +25,14 @@ Evangelism and cooperation among churches',
     roleText_en: 'Support church policies, mission, human relations, administrative operations, special initiatives and resources.',
     aboutText: 'Ukatibu unasaidia utunzaji sahihi wa kumbukumbu, takwimu na uratibu wa kiutawala. Huduma hii inahitaji faragha, uadilifu, heshima na mawasiliano ya wazi.',
     aboutText_en: 'The secretariat supports accurate records, statistics and administrative coordination. This service calls for privacy, integrity, respect and clear communication.',
-    functionsText: 'Utunzaji wa kumbukumbu na takwimu
+    functionsText: `Utunzaji wa kumbukumbu na takwimu
 Uratibu wa sera na shughuli za kiutawala
 Uadilifu, usiri na uwajibikaji
-Malezi na ufuatiliaji wa washiriki wapya',
-    functionsText_en: 'Records and statistics
+Malezi na ufuatiliaji wa washiriki wapya`,
+    functionsText_en: `Records and statistics
 Policy and administrative coordination
 Integrity, confidentiality and accountability
-Nurture and follow-up of new members',
+Nurture and follow-up of new members`,
   },
   {
     slug: 'treasury', title: 'Hazina', title_en: 'Treasury',
@@ -42,16 +42,16 @@ Nurture and follow-up of new members',
     roleText_en: 'Support responsible, transparent and ethical financial and resource management to advance the church’s mission.',
     aboutText: 'Hazina inazingatia fedha kama amana takatifu. Uwakili wa kibiblia unahimiza matumizi yenye hekima na utunzaji wa rasilimali zilizokabidhiwa kwa kanisa.',
     aboutText_en: 'Treasury regards funds as a sacred trust. Biblical stewardship encourages wise use and faithful care of the resources entrusted to the church.',
-    functionsText: 'Uongozi wa fedha na bajeti
+    functionsText: `Uongozi wa fedha na bajeti
 Udhibiti wa ndani na utunzaji wa fedha
 Mafunzo ya usimamizi wa fedha
 Taarifa za fedha na msaada wa ukaguzi
-Uwazi, uwajibikaji na ushiriki katika utume',
-    functionsText_en: 'Financial leadership and budgeting
+Uwazi, uwajibikaji na ushiriki katika utume`,
+    functionsText_en: `Financial leadership and budgeting
 Internal controls and safeguarding funds
 Financial management training
 Financial reporting and audit support
-Transparency, accountability and participation in mission',
+Transparency, accountability and participation in mission`,
   },
 ].map(data => ({
   serveTitle: 'Jinsi tunavyohudumu', serveTitle_en: 'How we serve', roleTitle: 'Wajibu wetu', roleTitle_en: 'Our role',
