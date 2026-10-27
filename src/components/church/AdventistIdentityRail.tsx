@@ -34,6 +34,6 @@ export default function AdventistIdentityRail() {
 
   if (!visible) return null;
   return <aside ref={rail} className="adventist-identity-rail" aria-label="Seventh-day Adventist Church">
-    <img src={adventistLogo.url} alt="Seventh-day Adventist Church" className="adventist-identity-logo" />
+    <img src={adventistLogo.url} alt="" onError={event => { event.currentTarget.hidden = true; }} className="adventist-identity-logo" />
   </aside>;
 }
