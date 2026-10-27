@@ -1,5 +1,18 @@
 // Generated from t(sw, en) calls in public pages; admins override these under "Page wording".
 export const pageText: [string, string][] = [
+["Jisajili", "Register"],
+["Usajili wa tukio", "Event registration"],
+["Usajili haujafunguliwa kwa tukio hili.", "Registration is not open for this event."],
+["Asante. Usajili wako umepokelewa.", "Thank you. Your registration has been received."],
+["Jina kamili", "Full name"], ["Simu", "Phone"], ["Kanisa", "Church"],
+["Maelezo ya ziada", "Additional details"],
+["Maelezo haya yataonekana kwa wasimamizi wa tovuti pekee.", "These details are visible only to website administrators."],
+["Inatuma…", "Submitting…"],
+["Jinsi tunavyohudumu", "How we serve"],
+["Viongozi wa ofisi", "Office leadership"],
+["Weka jina na barua pepe sahihi; hakikisha maelezo hayazidi kikomo.", "Enter a valid name and email; keep details within the limits."],
+["Barua pepe hii tayari imesajiliwa kwa tukio hili.", "This email is already registered for this event."],
+["Usajili haukutumwa. Jaribu tena au wasiliana nasi.", "Registration could not be submitted. Try again or contact us."],
 ["Mawasiliano", "Contacts"],
 ["Sera ya faragha", "Privacy policy"],
 ["Vidakuzi", "Cookies"],
