@@ -1,6 +1,8 @@
 # Roadmap
 
 ## Active
+- [x] Admin-designed event registration form fields (add/rename/reorder/require fields; extra answers saved with the registration); merged departments & ministries directory on About; confirmed menu links can be added, renamed, shown/hidden and deleted
+- [ ] Verify signed-in registration form design and menu editing — no matching administrator account; public dynamic form logic covered by tests
 - [x] Narrow identity strip; add editable governance offices and How we serve sections; merge department/ministry presentation; add secure event registration with admin viewing and printing
 - [ ] Verify signed-in registration report and printing — no matching administrator account; real public submission and saved record verified, temporary test data removed
 - [ ] Review ECD-adapted governance starter descriptions and upload ECF office photos — requires administrator content

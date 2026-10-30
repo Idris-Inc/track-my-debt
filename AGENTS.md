@@ -26,3 +26,4 @@
 - Public floating promotions rotate published entries every 15 seconds with manual navigation in one app-level overlay to avoid stacked ads; dismissal lasts 60 seconds across navigation, staff/auth pages are excluded, and validated JSON animation sequences repeat with per-step seconds while respecting reduced motion and interaction pauses.
 
 - Built-in information pages use singleton church_content kinds and the shared editor; all singleton kinds can be created from admin when absent, so fallback page content remains manageable without seeding or permission bypasses.
+- Event registration forms are admin-designed via the `registrationfield` content kind; core keys (full_name, email, phone, church, notes) map to the register_for_event parameters and extra answers are folded into notes so the admin report and printing need no schema change.

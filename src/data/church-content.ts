@@ -74,8 +74,16 @@ for (const item of defaults.filter(i => i.kind === 'nav')) {
   if (['/departments', '/team'].includes(item.data.href)) item.data.parent = '/about';
   if (item.data.href === '/team') Object.assign(item.data, { title: 'Uongozi', title_en: 'Governance' });
 }
+// Default event registration form fields; admins redesign the form via the "registrationfield" kind.
+defaults.push(...[
+  ['full_name', 'Jina kamili', 'Full name', 'text', 'yes', 0],
+  ['email', 'Barua pepe', 'Email', 'email', 'yes', 1],
+  ['phone', 'Simu', 'Phone', 'tel', 'no', 2],
+  ['church', 'Kanisa', 'Church', 'text', 'no', 3],
+  ['notes', 'Maelezo ya ziada', 'Additional details', 'textarea', 'no', 4],
+].map(([field, title, title_en, type, required, position]) => ({ id: `regfield-${field}`, kind: 'registrationfield', position: position as number, published: true, data: { field: field as string, title: title as string, title_en: title_en as string, type: type as string, required: required as string, options: '', placeholder: '' } })));
 
-export const textKey = (key: string) => !/(image|href|link|slug|email|phone|facebook|instagram|youtube|whatsapp|^x$|isLive|featured|^slug$|icon|album|day|date|time|position|animation|^category$|^parent$|^legacyGroup$|^office$|^registrationMode$)/i.test(key) && !key.endsWith('_en');
+export const textKey = (key: string) => !/(image|href|link|slug|email|phone|facebook|instagram|youtube|whatsapp|^x$|isLive|featured|^slug$|icon|album|day|date|time|position|animation|^category$|^parent$|^legacyGroup$|^office$|^registrationMode$|^field$|^type$|^required$)/i.test(key) && !key.endsWith('_en');
 // Every fixed page phrase written as t(sw, en) can be overridden by admins via the "pagetext" content item.
 export const tKey = (en: string) => `tx_${en.toLowerCase().replace(/[aeiou]/g, '').replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 48)}`;
 export const pageTextLabels: Record<string, string> = Object.fromEntries(pageText.map(([, en]) => [tKey(en), en]));
