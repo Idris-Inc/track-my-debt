@@ -10,7 +10,7 @@ import { supabase } from '@/integrations/supabase/client';
 export default function EventRegistrationPage() {
   const { id } = useParams();
   const { byKind, loading } = useChurchContent();
-  const { t, lang } = useLang();
+  const { t } = useLang();
   const event = byKind('event').find(e => e.id === id);
   const fieldDefs = parseRegistrationFields(byKind('registrationfield'));
   const [values, setValues] = useState<Record<string, string>>({});
@@ -32,10 +32,9 @@ export default function EventRegistrationPage() {
   }
   const inputClass = 'mt-2 w-full border border-border bg-background p-3 rounded-sm';
   const renderField = (field: RegistrationField) => {
-    const label = lang === 'en' ? field.label : field.label;
     const value = values[field.key] || '';
     const set = (v: string) => setValues({ ...values, [field.key]: v });
-    return <label key={field.key} className="block text-sm font-semibold">{label}{field.required ? ' *' : ` (${t('si lazima', 'optional')})`}
+    return <label key={field.key} className="block text-sm font-semibold">{field.label}{field.required ? ' *' : ` (${t('si lazima', 'optional')})`}
       {field.type === 'textarea' ? <textarea maxLength={field.maxLength} rows={4} placeholder={field.placeholder} value={value} onChange={e => set(e.target.value)} className={inputClass} />
         : field.type === 'list' ? <select required={field.required} value={value} onChange={e => set(e.target.value)} className={inputClass}><option value="">{field.placeholder || t('— Chagua —', '— Choose —')}</option>{field.options.map(o => <option key={o} value={o}>{o}</option>)}</select>
         : <input required={field.required} type={field.type === 'email' ? 'email' : field.type === 'tel' ? 'tel' : 'text'} maxLength={field.maxLength} placeholder={field.placeholder} autoComplete={field.key === 'full_name' ? 'name' : field.key === 'email' ? 'email' : field.key === 'phone' ? 'tel' : undefined} value={value} onChange={e => set(e.target.value)} className={inputClass} />}
