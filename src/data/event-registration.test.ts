@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { eventRegistrationSchema, registrationDestination, parseRegistrationFields, registrationSchemaFor, splitRegistrationValues, defaultRegistrationFields } from './event-registration';
-import type { ContentItem } from './church-content';
+import { mergeRegistrationDefaults, type ContentItem } from './church-content';
 
 const fieldItem = (data: Record<string, string>, position = 0): ContentItem => ({ id: `f-${data.field}`, kind: 'registrationfield', position, published: true, data });
 
@@ -53,5 +53,18 @@ describe('admin-designed registration fields', () => {
     const result = splitRegistrationValues(fields, { full_name: 'Asha Juma', email: 'asha@example.com', meal: 'Mboga' });
     expect(result.full_name).toBe('Asha Juma');
     expect(result.notes).toBe('Chakula: Mboga');
+  });
+});
+
+describe('registration form merge safety net', () => {
+  it('keeps the standard fields when only one custom field is saved', () => {
+    const saved = [fieldItem({ field: 'meal', title: 'Chakula', type: 'list', required: 'no', options: 'Mboga' }, 9)];
+    const merged = mergeRegistrationDefaults(saved);
+    expect(merged.map(f => f.data.field)).toEqual(['full_name', 'email', 'phone', 'church', 'notes', 'meal']);
+  });
+  it('does not duplicate fields the admin already saved', () => {
+    const saved = defaultRegistrationFields.map((f, i) => fieldItem({ field: f.key, title: f.label, type: f.type, required: f.required ? 'yes' : 'no' }, i));
+    const merged = mergeRegistrationDefaults(saved);
+    expect(merged.map(f => f.data.field).sort()).toEqual(['church', 'email', 'full_name', 'notes', 'phone']);
   });
 });

@@ -125,6 +125,13 @@ export function governanceNavigation(items: ContentItem[], offices: ContentItem[
 export function safeLink(value: string) {
   return /^(\/(?!\/)|#|https:\/\/)/.test(value) ? value : '/';
 }
+// Admin-added registration fields extend the standard form: any default field key missing
+// from saved content is filled in so a partial set never shrinks the public form.
+export function mergeRegistrationDefaults(items: ContentItem[]): ContentItem[] {
+  const keys = new Set(items.map((item) => (item.data.field || '').trim().toLowerCase()));
+  const missing = defaults.filter((item) => item.kind === 'registrationfield' && !keys.has(item.data.field));
+  return [...items, ...missing].sort((a, b) => a.position - b.position);
+}
 export async function resolveContent(items: ContentItem[]) {
   const paths = [...new Set(items.flatMap((item) => Object.values(item.data).filter((v) => typeof v === 'string' && v.startsWith('storage:')).map((v) => v.slice(8))))];
   const urls: Record<string, string> = {};
@@ -148,6 +155,7 @@ export function useChurchContent() {
   const byKind = (kind: string) => {
     let found = items.filter((item) => item.kind === kind);
     if (!found.length && !(query.data && optional.includes(kind))) found = defaults.filter((item) => item.kind === kind);
+    if (kind === 'registrationfield') found = mergeRegistrationDefaults(found);
     const base = singletonKinds.includes(kind) ? defaults.find((item) => item.kind === kind) : undefined;
     return found.map((item) => ({ ...item, data: localize(base ? { ...base.data, ...item.data } : item.data, current) }));
   };
