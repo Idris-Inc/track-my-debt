@@ -1,7 +1,7 @@
 # Roadmap
 
 ## Active
-- [ ] Move the shared department/ministry dropdown from About to Ministries and verify desktop/mobile navigation
+- [x] Move the shared department/ministry dropdown from About to Ministries; desktop/mobile verified and six navigation/directory tests passed
 - [x] Fix registration form losing standard fields when custom fields saved (safety-net merge + seeded core fields); verified public form shows all five fields
 - [x] Redesign admin area: card-based Dashboard overview, content cards with photo thumbnails, card-wrapped editor with Back button
 - [ ] Verify the new admin dashboard while signed in — administrator session unavailable; sign-in screen and build verified
