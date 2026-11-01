@@ -71,7 +71,8 @@ if (aboutDefaults) Object.assign(aboutDefaults, { body: '', missionText: '', val
 Object.assign(defaults.find(i => i.kind === 'home')?.data ?? {}, { searchPlaceholder: 'Tafuta huduma, habari, tukio au kanisa…', searchPlaceholder_en: 'Find a ministry, story, event or church…', aboutLink: '/about', worshipLink: '/live' });
 defaults.push({ id: 'nav-history', kind: 'nav', position: 0, published: true, data: { title: 'Historia ya ECF', title_en: 'ECF history', href: '/history', parent: '/about' } });
 for (const item of defaults.filter(i => i.kind === 'nav')) {
-  if (['/departments', '/team'].includes(item.data.href)) item.data.parent = '/about';
+  if (item.data.href === '/team') item.data.parent = '/about';
+  if (item.data.href === '/departments') Object.assign(item.data, { title: 'Huduma', title_en: 'Ministries' });
   if (item.data.href === '/team') Object.assign(item.data, { title: 'Uongozi', title_en: 'Governance' });
 }
 // Default event registration form fields; admins redesign the form via the "registrationfield" kind.
@@ -110,12 +111,17 @@ function localize(data: ContentData, current: Lang): ContentData {
 }
 export const singletonKinds = ['history', 'contacts', 'privacy', 'cookies', 'newsection', 'pagetext', 'home', 'about', 'brand', 'prayer', 'footer', 'live'];
 export function churchNavigation(items: ContentItem[]): ContentItem[] {
-  return items.filter((item) => !['/ministries', '/departments', '/team', '/history'].includes(item.data.href) && !item.data.parent).map((item) => ({
-    ...item, data: { ...item.data, href: item.data.href === '/app' ? '/admin' : item.data.href },
+  const directory = items.find(item => item.data.href === '/ministries') ?? items.find(item => item.data.href === '/departments');
+  return items.filter((item) => item === directory || (!['/ministries', '/departments', '/team', '/history'].includes(item.data.href) && !item.data.parent)).map((item) => ({
+    ...item, data: { ...item.data, ...(item === directory ? {
+      parent: '', href: '/departments',
+      title: ['Idara', 'Departments'].includes(item.data.title) ? (item.data.title === 'Idara' ? 'Huduma' : 'Ministries') : item.data.title,
+      title_en: item.data.title_en === 'Departments' ? 'Ministries' : item.data.title_en,
+    } : { href: item.data.href === '/app' ? '/admin' : item.data.href }) },
   }));
 }
 export function aboutNavigation(items: ContentItem[]): ContentItem[] {
-  const children = items.filter(item => item.data.parent === '/about' || ['/history', '/departments', '/team'].includes(item.data.href));
+  const children = items.filter(item => !['/departments', '/ministries'].includes(item.data.href) && (item.data.parent === '/about' || ['/history', '/team'].includes(item.data.href)));
   return children.length ? children : defaults.filter(item => item.kind === 'nav' && item.data.parent === '/about');
 }
 export function governanceNavigation(items: ContentItem[], offices: ContentItem[]) {
