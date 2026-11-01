@@ -122,11 +122,19 @@ export function churchNavigation(items: ContentItem[]): ContentItem[] {
 }
 export function aboutNavigation(items: ContentItem[]): ContentItem[] {
   const children = items.filter(item => !['/departments', '/ministries'].includes(item.data.href) && (item.data.parent === '/about' || ['/history', '/team'].includes(item.data.href)));
-  return children.length ? children : defaults.filter(item => item.kind === 'nav' && item.data.parent === '/about');
+  return children;
 }
 export function governanceNavigation(items: ContentItem[], offices: ContentItem[]) {
   const children = items.filter(item => item.data.parent === '/team');
   return children.length ? children : offices.map(item => ({ ...item, data: { ...item.data, href: `/about/leadership/${item.data.slug}` } }));
+}
+export function navigationChildren(item: ContentItem, items: ContentItem[], offices: ContentItem[]): ContentItem[] {
+  const direct = items.filter(child => child.id !== item.id && (child.data.parent === item.id || child.data.parent === item.data.href));
+  const special = item.data.href === '/about' ? aboutNavigation(items) : item.data.href === '/team' ? governanceNavigation(items, offices) : [];
+  return [...new Map([...special, ...direct].map(child => [child.id, child])).values()];
+}
+export function officeLeaders(office: ContentItem, leaders: ContentItem[]): ContentItem[] {
+  return leaders.filter(leader => leader.data.office === office.id || leader.data.office === office.data.slug);
 }
 export function safeLink(value: string) {
   return /^(\/(?!\/)|#|https:\/\/)/.test(value) ? value : '/';

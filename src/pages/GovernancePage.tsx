@@ -2,19 +2,20 @@ import { Link, useParams } from 'react-router-dom';
 import ChurchHeader from '@/components/church/ChurchHeader';
 import SiteFooter from '@/components/church/SiteFooter';
 import { Button } from '@/components/ui/button';
-import { useChurchContent, useLang } from '@/data/church-content';
-import { ArrowRight } from 'lucide-react';
+import { officeLeaders, useChurchContent, useLang } from '@/data/church-content';
+import { ArrowRight, ChevronRight, UserRound } from 'lucide-react';
 
 export default function GovernancePage() {
   const { slug } = useParams();
   const { byKind, loading } = useChurchContent();
   const { t } = useLang();
   const office = byKind('governance').find(i => i.data.slug === slug);
-  const leaders = byKind('leader').filter(i => i.data.office === office?.id || i.data.office === slug);
-  return <div className="ectf resource-page min-h-screen bg-background"><ChurchHeader /><main className="max-w-6xl mx-auto px-6 py-14">
-    <Link to="/team" className="text-primary text-sm">← {t('Uongozi', 'Governance')}</Link>
-    {office ? <><p className="text-accent text-sm font-semibold mt-8">{office.data.eyebrow}</p><h1 className="text-4xl font-semibold mt-3">{office.data.title}</h1><p className="story-copy text-lg mt-6 text-muted-foreground">{office.data.text}</p>{office.data.image && <img src={office.data.image} alt={office.data.title} className="w-full aspect-[16/7] object-cover mt-8" />}
-      {leaders.length > 0 && <section className="mt-12"><h2 className="text-2xl font-semibold mb-6">{office.data.teamTitle || t('Viongozi wa ofisi', 'Office leadership')}</h2><div className="resource-card-grid">{leaders.map(l => <article key={l.id} className="resource-card">{l.data.image && <img src={l.data.image} alt={l.data.title} className="w-full aspect-[10/7] object-cover object-top" />}<div className="resource-card-body"><h3 className="text-xl font-semibold">{l.data.title}</h3><p className="mt-2 text-primary">{l.data.position}</p><p className="story-copy mt-3 text-sm whitespace-pre-line">{l.data.bio}</p></div></article>)}</div></section>}
+  const leaders = office ? officeLeaders(office, byKind('leader')) : [];
+  return <div className="ectf resource-page min-h-screen bg-background"><ChurchHeader /><main className="max-w-6xl mx-auto px-6 py-8 md:py-10">
+    <nav aria-label={t('Njia ya ukurasa', 'Breadcrumb')} className="flex flex-wrap items-center gap-2 text-xs uppercase text-muted-foreground"><Link to="/" className="font-semibold hover:text-primary">{t('Mwanzo', 'Home')}</Link><ChevronRight className="w-3.5 h-3.5" /><Link to="/about" className="font-semibold hover:text-primary">{t('Kuhusu', 'About')}</Link><ChevronRight className="w-3.5 h-3.5" /><Link to="/team" className="font-semibold hover:text-primary">{t('Uongozi', 'Governance')}</Link>{office && <><ChevronRight className="w-3.5 h-3.5" /><span aria-current="page">{office.data.title}</span></>}</nav>
+    {office ? <><h1 className="text-4xl font-semibold mt-10 mb-7">{office.data.title}</h1>
+      {leaders.length > 0 && <section aria-label={office.data.teamTitle || t('Viongozi wa ofisi', 'Office leadership')} className="space-y-7">{leaders.map(l => <article key={l.id} className="grid grid-cols-[88px_minmax(0,1fr)] sm:grid-cols-[144px_minmax(0,1fr)] gap-4 sm:gap-7 items-start">{l.data.image ? <img src={l.data.image} alt={l.data.title} className="w-full aspect-square object-cover object-top" /> : <div className="aspect-square bg-secondary text-primary grid place-items-center"><UserRound className="w-14 h-14" aria-hidden="true" /></div>}<div className="min-w-0 py-0.5"><h2 className="text-base font-bold break-words">{l.data.title}</h2><p className="mt-1 text-muted-foreground break-words">{l.data.position}</p><p className="story-copy mt-3 text-sm leading-relaxed whitespace-pre-line break-words">{l.data.bio}</p></div></article>)}</section>}
+      {(office.data.text || office.data.image) && <section className="mt-10">{office.data.text && <p className="story-copy leading-relaxed text-muted-foreground">{office.data.text}</p>}{office.data.image && <img src={office.data.image} alt={office.data.title} className="w-full aspect-[16/7] object-cover mt-6" />}</section>}
       <section className="mt-14"><h2 className="text-3xl font-semibold mb-8">{office.data.serveTitle || t('Jinsi tunavyohudumu', 'How we serve')}</h2><div className="space-y-8 max-w-4xl">{[['roleTitle','roleText'],['aboutTitle','aboutText'],['functionsTitle','functionsText']].map(([title, text]) => office.data[text] && <article key={text} className="border-l border-border pl-6"><h3 className="text-xl font-semibold">{office.data[title]}</h3><div className="story-copy whitespace-pre-line mt-4">{office.data[text]}</div></article>)}</div></section>
       {office.data.body && <div className="story-copy whitespace-pre-line mt-10">{office.data.body}</div>}
       <Button asChild variant="outline" className="mt-10"><Link to="/contacts">{t('Wasiliana nasi', 'Contact us')}<ArrowRight /></Link></Button>
