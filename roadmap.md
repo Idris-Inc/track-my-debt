@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Active
+- [ ] Match governance office pages to the portrait-list reference, preserve How we serve, and extend editable navigation/dropdown/footer links
 - [x] Move the shared department/ministry dropdown from About to Ministries; desktop/mobile verified and six navigation/directory tests passed
 - [x] Fix registration form losing standard fields when custom fields saved (safety-net merge + seeded core fields); verified public form shows all five fields
 - [x] Redesign admin area: card-based Dashboard overview, content cards with photo thumbnails, card-wrapped editor with Back button
