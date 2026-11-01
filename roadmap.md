@@ -1,6 +1,9 @@
 # Roadmap
 
 ## Active
+- [x] Fix registration form losing standard fields when custom fields saved (safety-net merge + seeded core fields); verified public form shows all five fields
+- [x] Redesign admin area: card-based Dashboard overview, content cards with photo thumbnails, card-wrapped editor with Back button
+- [ ] Verify the new admin dashboard while signed in — administrator session unavailable; sign-in screen and build verified
 - [x] Admin-designed event registration form fields (add/rename/reorder/require fields; extra answers saved with the registration); merged departments & ministries directory on About; confirmed menu links can be added, renamed, shown/hidden and deleted
 - [ ] Verify signed-in registration form design and menu editing — no matching administrator account; public dynamic form logic covered by tests
 - [x] Narrow identity strip; add editable governance offices and How we serve sections; merge department/ministry presentation; add secure event registration with admin viewing and printing
