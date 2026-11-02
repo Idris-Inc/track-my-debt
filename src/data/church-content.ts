@@ -129,7 +129,7 @@ export function governanceNavigation(items: ContentItem[], offices: ContentItem[
   return children.length ? children : offices.map(item => ({ ...item, data: { ...item.data, href: `/about/leadership/${item.data.slug}` } }));
 }
 export function navigationChildren(item: ContentItem, items: ContentItem[], offices: ContentItem[]): ContentItem[] {
-  const direct = items.filter(child => child.id !== item.id && (child.data.parent === item.id || child.data.parent === item.data.href));
+  const direct = items.filter(child => child.id !== item.id && !['/departments', '/ministries'].includes(child.data.href) && (child.data.parent === item.id || child.data.parent === item.data.href));
   const special = item.data.href === '/about' ? aboutNavigation(items) : item.data.href === '/team' ? governanceNavigation(items, offices) : [];
   return [...new Map([...special, ...direct].map(child => [child.id, child])).values()];
 }
