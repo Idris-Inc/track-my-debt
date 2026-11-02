@@ -1,7 +1,7 @@
 # Architecture Rules
 
 - A single app-level Adventist identity rail reserves right-side space on public pages only; scroll opacity is frame-throttled and respects reduced motion, leaving page content and staff layouts unchanged.
-- Governance offices use bilingual `governance` content and `/about/leadership/:slug`; navigation derives from published offices unless explicit Governance child links exist, so admins control both pages and menus.
+- Governance office pages use portrait rows linked by office ID (legacy slug supported), with consistent How we serve structure and office-specific bilingual content. Menus derive from published offices unless explicit children exist.
 - Departments and ministries share one public directory and admin list while preserving stored kinds, IDs and legacy detail URLs to avoid data loss and permission changes.
 - Event registration is enabled explicitly in event content; public submissions use a validated database function, and registration details remain church-admin-only with printing restricted to the loaded report.
 
@@ -18,7 +18,7 @@
 - Department categories (`departmentcategory`) own directory headings; departments and ministries reference them through `category`, with legacy `group` matching for existing content. One shared directory resolver powers the navigation and category-banded department listing so both stay consistent.
 - Home search results (`searchlink`) and footer-only useful links (`footerlink`) are independent church_content kinds; events render inside News (/news#events) so News & Events stay one destination.
 - The app-level SiteFavicon derives a padded 64px browser icon from the published site-settings logo and refreshes when its signed URL changes; no separate static emblem overrides it.
-- Church navigation nests history and Governance beneath About; the shared department/ministry directory has a separate Ministries dropdown with editable categories and trees, retaining legacy detail URLs and custom labels; public staff-entry links target `/admin`.
+- Navigation supports cycle-safe trees by parent ID or legacy URL, with safe internal/external links shared by header/footer. History and Governance nest under About; Ministries keeps category trees and legacy URLs; staff links target `/admin`.
 - Staff accounts are created/enabled/disabled through the `manage-staff` edge function (admin-only, service role); `church_staff.active` gates every staff permission check so disabled staff lose access even with a live session.
 - Departments form a tree via an optional `parent` content id within each group; admin "View" opens an in-admin preview overlay instead of a new tab.
 - Public inner pages share resource-page typography and image-led directory cards without a secondary navigation band; News owns the story feed while `/events/:id` renders event photos and details from the same editor-managed content.

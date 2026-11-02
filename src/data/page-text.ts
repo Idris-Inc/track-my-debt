@@ -1,5 +1,8 @@
 // Generated from t(sw, en) calls in public pages; admins override these under "Page wording".
 export const pageText: [string, string][] = [
+["Njia ya ukurasa", "Breadcrumb"],
+["Mwanzo", "Home"],
+["Kuhusu", "About"],
 ["Jisajili", "Register"],
 ["Usajili wa tukio", "Event registration"],
 ["Usajili haujafunguliwa kwa tukio hili.", "Registration is not open for this event."],

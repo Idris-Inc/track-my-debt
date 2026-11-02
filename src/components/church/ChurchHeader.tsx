@@ -3,8 +3,9 @@ import { Link, useLocation } from "react-router-dom";
 import { ChevronDown, Facebook, Instagram, Menu, MessageCircle, Twitter, X, Youtube } from "lucide-react";
 import { useEffect } from 'react';
 import { Button } from "@/components/ui/button";
-import { aboutNavigation, governanceNavigation, churchNavigation, useChurchContent, useLang } from "@/data/church-content";
+import { navigationChildren, churchNavigation, useChurchContent, useLang } from "@/data/church-content";
 import MinistryMenuGroups from './MinistryMenuGroups';
+import SiteMenuLinks, { SiteMenuLink } from './SiteMenuLinks';
 
 
 type ChurchHeaderProps = { overlay?: boolean; floating?: boolean };
@@ -21,13 +22,13 @@ export default function ChurchHeader({ overlay = false, floating = false }: Chur
   const { byKind } = useChurchContent();
   const brand = byKind("brand")[0]?.data;
   const live = byKind("live")[0]?.data;
-  const links = churchNavigation(byKind("nav")).map((item) => ({ label: item.data.title, href: item.data.href || "/" }));
+  const navItems = byKind("nav");
+  const offices = byKind("governance");
+  const links = churchNavigation(navItems);
   const footer = byKind("footer")[0]?.data ?? {};
   const { lang, setLang, t } = useLang();
   const socials = [{ k: "facebook", I: Facebook }, { k: "youtube", I: Youtube }, { k: "instagram", I: Instagram }, { k: "x", I: Twitter }, { k: "whatsapp", I: MessageCircle }].filter(({ k }) => /^https:\/\//.test(footer[k] || ""));
   const ink = overlay ? "text-primary-foreground" : "text-foreground";
-  const aboutLinks = aboutNavigation(byKind("nav"));
-  const governanceLinks = governanceNavigation(byKind('nav'), byKind('governance'));
 
   return (<>
     <header className={`${floating ? "absolute inset-x-3 top-3 md:inset-x-6 md:top-6 bg-card text-card-foreground rounded-md" : overlay ? "absolute inset-x-0 top-0" : "relative bg-card border-b border-border"} z-30`}>
@@ -46,19 +47,19 @@ export default function ChurchHeader({ overlay = false, floating = false }: Chur
           </span>
         </Link>
         <nav className="hidden lg:flex items-center gap-5 xl:gap-7 text-sm font-semibold" aria-label="Primary navigation">
-          {links.map((item) => item.href === "/about" ? <div key={item.label} className="relative group">
-            <Link to="/about" className="flex items-center gap-1 opacity-85 hover:opacity-100 hover:text-accent transition-colors py-6" aria-haspopup="true">{item.label}<ChevronDown className="w-4 h-4" /></Link>
-            <div className="absolute right-0 top-full invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-opacity">
-              <div className="w-[360px] max-w-[80vw] max-h-[65vh] overflow-y-auto bg-card text-card-foreground border border-border shadow-xl rounded-md p-5 grid gap-5">
-                 {aboutLinks.map(entry => entry.data.href === '/team' ? <div key={entry.id}><Link to="/team" className="flex items-center gap-2 text-sm p-2 font-semibold hover:text-primary">{entry.data.title}<ChevronDown className="w-4 h-4" /></Link><div className="border-l border-border ml-2 pl-2">{governanceLinks.map(child => <Link key={child.id} to={child.data.href} className="block text-sm p-2 hover:bg-secondary hover:text-primary">{child.data.title}</Link>)}</div></div> : <Link key={entry.id} to={entry.data.href} className="block text-sm p-2 rounded-sm hover:bg-secondary hover:text-primary">{entry.data.title}</Link>)}
+          {links.map(item => {
+            const children = navigationChildren(item, navItems, offices);
+            const directory = item.data.href === '/departments';
+            return children.length || directory ? <div key={item.id} className="relative group">
+              <div className="flex items-center gap-1 py-6"><SiteMenuLink item={item} className="opacity-85 hover:opacity-100 hover:text-accent transition-colors" /><ChevronDown className="w-4 h-4" /></div>
+              <div className="absolute right-0 top-full invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-opacity">
+                <div className={`${directory ? 'w-[620px] grid grid-cols-2' : 'w-[360px]'} max-w-[80vw] max-h-[65vh] overflow-y-auto bg-card text-card-foreground border border-border shadow-xl rounded-md p-5 gap-5`}>
+                  {directory && <MinistryMenuGroups />}
+                  <SiteMenuLinks entries={children} items={navItems} offices={offices} />
+                </div>
               </div>
-            </div>
-          </div> : item.href === '/departments' ? <div key={item.label} className="relative group">
-            <Link to={item.href} className="flex items-center gap-1 opacity-85 hover:opacity-100 hover:text-accent transition-colors py-6" aria-haspopup="true">{item.label}<ChevronDown className="w-4 h-4" /></Link>
-            <div className="absolute right-0 top-full invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-opacity">
-              <div className="w-[620px] max-w-[80vw] max-h-[65vh] overflow-y-auto bg-card text-card-foreground border border-border shadow-xl rounded-md p-5 grid grid-cols-2 gap-5"><MinistryMenuGroups /></div>
-            </div>
-          </div> : <Link key={item.label} to={item.href} className="opacity-85 hover:opacity-100 hover:text-accent transition-colors">{item.label}</Link>)}
+            </div> : <SiteMenuLink key={item.id} item={item} className="opacity-85 hover:opacity-100 hover:text-accent transition-colors" />;
+          })}
           <Button asChild className="bg-accent text-accent-foreground hover:bg-accent/90"><Link to="/live">{live?.isLive === "yes" && <span className="w-2 h-2 rounded-full bg-destructive animate-pulse" />}{live?.buttonLabel || t("Tazama Mubashara", "Watch Live")}</Link></Button>
         </nav>
         <Button variant="ghost" size="icon" className="lg:hidden shrink-0 text-current" aria-expanded={open} aria-label={open ? t("Funga menyu", "Close menu") : t("Fungua menyu", "Open menu")} onClick={() => setOpen((value) => !value)}>
@@ -67,7 +68,15 @@ export default function ChurchHeader({ overlay = false, floating = false }: Chur
       </div>
       {open && (
         <nav className="lg:hidden mx-4 mb-4 bg-card text-card-foreground border border-border shadow-xl p-3 max-h-[70vh] overflow-y-auto" aria-label="Mobile navigation">
-          {links.map((item) => <div key={item.label}><Link to={item.href} onClick={() => setOpen(false)} className="block px-3 py-3 hover:bg-muted font-semibold">{item.label}</Link>{item.href === '/about' && <div className="pl-4 border-l border-border ml-3">{aboutLinks.map(entry => <Link key={entry.id} to={entry.data.href} onClick={() => setOpen(false)} className="block px-3 py-2 text-sm hover:bg-muted">{entry.data.title}</Link>)}{governanceLinks.length > 0 && <details><summary className="py-2 px-3 text-sm font-semibold cursor-pointer">{aboutLinks.find(e => e.data.href === '/team')?.data.title || t('Uongozi', 'Governance')}</summary>{governanceLinks.map(entry => <Link key={entry.id} to={entry.data.href} onClick={() => setOpen(false)} className="block px-5 py-2 text-sm hover:bg-muted">{entry.data.title}</Link>)}</details>}</div>}{item.href === '/departments' && <div className="pl-4 border-l border-border ml-3"><MinistryMenuGroups mobile onNavigate={() => setOpen(false)} /></div>}</div>)}
+          {links.map(item => {
+            const children = navigationChildren(item, navItems, offices);
+            return <div key={item.id}><SiteMenuLink item={item} onNavigate={() => setOpen(false)} className="block px-3 py-3 hover:bg-muted font-semibold" />
+              {(children.length > 0 || item.data.href === '/departments') && <div className="pl-4 border-l border-border ml-3">
+                {item.data.href === '/departments' && <MinistryMenuGroups mobile onNavigate={() => setOpen(false)} />}
+                <SiteMenuLinks entries={children} items={navItems} offices={offices} onNavigate={() => setOpen(false)} />
+              </div>}
+            </div>;
+          })}
           <Button asChild className="w-full bg-accent text-accent-foreground mt-2"><Link to="/live" onClick={() => setOpen(false)}>{live?.buttonLabel || t("Tazama Mubashara", "Watch Live")}</Link></Button>
         </nav>
       )}
