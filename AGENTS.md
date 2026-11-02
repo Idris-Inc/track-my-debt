@@ -1,7 +1,7 @@
 # Architecture Rules
 
 - A single app-level Adventist identity rail reserves right-side space on public pages only; scroll opacity is frame-throttled and respects reduced motion, leaving page content and staff layouts unchanged.
-- Governance office pages use portrait rows linked by office ID (legacy slug supported), with consistent How we serve structure and office-specific bilingual content. Menus derive from published offices unless explicit children exist.
+- Governance office pages lead with office content and the shared How we serve structure, then a horizontally scrollable leader strip (cards linked by office ID, legacy slug supported). Menus derive from published offices unless explicit children exist.
 - Departments and ministries share one public directory and admin list while preserving stored kinds, IDs and legacy detail URLs to avoid data loss and permission changes.
 - Event registration is enabled explicitly in event content; public submissions use a validated database function, and registration details remain church-admin-only with printing restricted to the loaded report.
 
