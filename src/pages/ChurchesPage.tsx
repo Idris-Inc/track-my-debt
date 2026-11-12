@@ -13,7 +13,7 @@ export default function ChurchesPage() {
     <main className="max-w-7xl mx-auto px-6 py-14"><p className="text-primary text-xs font-semibold mb-3">{t('PATA JUMUIYA YAKO', 'FIND YOUR COMMUNITY')}</p><h1 className="text-4xl font-semibold">{t('Makanisa ya ECF', 'Churches in ECF')}</h1>
       <div className="relative mt-8 max-w-xl"><Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" /><input type="search" aria-label={t('Tafuta makanisa', 'Search churches')} value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('Tafuta kwa kanisa, mtaa, mchungaji au mji…', 'Search by church, district, pastor or town…')} className="w-full h-12 rounded-sm border border-border bg-background pl-12 pr-4 focus:outline-none focus:ring-2 focus:ring-ring" /></div>
       {shown.length ? <div className="resource-card-grid mt-10">{shown.map(({ id, data }) => <article key={id} className="resource-card overflow-hidden">
-        {data.image && <img src={data.image} alt={data.title} loading="lazy" className="w-full aspect-[10/7] object-cover" />}
+        {data.image && <img src={data.image} alt={data.title} loading="lazy" className="w-full aspect-[10/7] object-contain bg-secondary" />}
         <div className="resource-card-body"><p className="text-xs text-primary font-semibold">{data.district}</p><h2 className="text-lg font-semibold mt-1">{data.title}</h2>
           <p className="text-sm text-muted-foreground mt-3 flex gap-2"><MapPin className="w-4 h-4 shrink-0 mt-0.5" />{data.location}</p>
           {data.worshipTime && <p className="text-sm text-muted-foreground mt-2 flex gap-2"><Clock className="w-4 h-4 shrink-0 mt-0.5" />{data.worshipTime}</p>}
