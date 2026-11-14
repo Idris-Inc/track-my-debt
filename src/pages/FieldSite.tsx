@@ -111,6 +111,23 @@ export default function FieldSite() {
               {stories[0] && <article className="group"><Link to={`/news/${stories[0].id}`}><img src={stories[0].image} alt={stories[0].title} loading="lazy" className="w-full aspect-[16/9] object-contain bg-primary-foreground/10 rounded-sm" /><p className="text-xs text-accent mt-6 flex items-center gap-2"><BookOpen className="w-4 h-4" />{stories[0].category}{stories[0].date && ` · ${stories[0].date}`}</p><h3 className="text-2xl md:text-3xl font-semibold mt-4 leading-snug group-hover:underline">{stories[0].title}</h3><p className="story-copy mt-4 opacity-80 leading-relaxed">{stories[0].text}</p></Link></article>}
               <aside aria-label="Latest news"><h3 className="text-sm font-semibold pb-5 border-b border-primary-foreground/25">{t('HABARI MPYA', 'LATEST NEWS')}</h3><div className="flex gap-5 overflow-x-auto pb-4 snap-x snap-mandatory lg:snap-none">{stories.slice(1).map(story => <article key={story.id} className="shrink-0 w-64 snap-start"><Link to={`/news/${story.id}`} className="group block"><img src={story.image} alt="" loading="lazy" className="aspect-[8/5] w-full object-cover rounded-sm" /><h4 className="text-base font-medium leading-snug mt-4 group-hover:underline">{story.title}</h4><p className="text-xs opacity-70 mt-2">{story.category}</p></Link></article>)}</div></aside>
             </div>
+            {events.length > 0 && (
+              <div className="mt-12">
+                <div className="flex flex-wrap justify-between items-center gap-3 pb-5 border-b border-primary-foreground/25 mb-6"><h3 className="text-sm font-semibold">{t('MATUKIO', 'EVENTS')}</h3><Button asChild variant="ghost" className="text-primary-foreground hover:bg-primary-foreground/10"><Link to="/news#events">{t('Matukio yote', 'All events')}<ArrowRight /></Link></Button></div>
+                <div className="flex gap-5 overflow-x-auto pb-4 snap-x snap-mandatory">
+                  {events.map((event) => (
+                    <article key={event.id} className="shrink-0 w-64 snap-start">
+                      <Link to={`/events/${event.id}`} className="group block">
+                        {event.image ? <img src={event.image} alt="" loading="lazy" className="aspect-[8/5] w-full object-cover rounded-sm" /> : <div className="aspect-[8/5] w-full rounded-sm bg-primary-foreground/10 flex flex-col items-center justify-center"><span className="text-3xl font-semibold text-accent">{event.day}</span><span className="text-xs opacity-70 mt-1">{event.month}</span></div>}
+                        <h4 className="text-base font-medium leading-snug mt-4 group-hover:underline">{event.title}</h4>
+                        <p className="text-xs opacity-70 mt-2 flex items-center gap-1.5"><CalendarDays className="w-3 h-3 shrink-0" />{event.date || `${event.day} ${event.month}`}</p>
+                        {event.place && <p className="text-xs opacity-70 mt-1 flex items-center gap-1.5"><MapPin className="w-3 h-3 shrink-0" />{event.place}</p>}
+                      </Link>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         </section>
         <section id="ministries" className="section-anchor max-w-7xl mx-auto px-6 md:px-8 py-16 md:py-20">
