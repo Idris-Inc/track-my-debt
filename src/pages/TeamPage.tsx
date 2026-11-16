@@ -1,3 +1,4 @@
+import SocialLinks from '@/components/church/SocialLinks';
 import SiteFooter from '@/components/church/SiteFooter';
 import { useState } from 'react';
 import { Facebook, Instagram, Mail, Phone, Twitter, Youtube, RotateCcw, ArrowUpRight } from 'lucide-react';
@@ -6,14 +7,6 @@ import { Button } from '@/components/ui/button';
 import { useChurchContent, useLang, type ContentData } from '@/data/church-content';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-
-function Socials({ data }: { data: ContentData }) {
-  const list = [
-    { key: 'facebook', icon: Facebook, label: 'Facebook' }, { key: 'instagram', icon: Instagram, label: 'Instagram' },
-    { key: 'x', icon: Twitter, label: 'X' }, { key: 'youtube', icon: Youtube, label: 'YouTube' },
-  ].filter((item) => /^https:\/\//.test(data[item.key] || ''));
-  return <div className="flex gap-2">{list.map(({ key, icon: Icon, label }) => <a key={key} href={data[key]} target="_blank" rel="noopener noreferrer" aria-label={`${data.title} on ${label}`} onClick={(e) => e.stopPropagation()} className="w-9 h-9 grid place-items-center rounded-full border border-current/30 hover:bg-accent hover:text-accent-foreground"><Icon className="w-4 h-4" /></a>)}</div>;
-}
 
 function LeaderCard({ data, prominent }: { data: ContentData; prominent: boolean }) {
   const [flipped, setFlipped] = useState(false);
@@ -30,7 +23,7 @@ function LeaderCard({ data, prominent }: { data: ContentData; prominent: boolean
         <div className="flex justify-between items-start gap-4"><div className="min-w-0"><p className="text-accent text-sm font-semibold break-words">{data.position}</p><h2 className="text-2xl font-semibold mt-2 break-words">{data.title}</h2></div><Button type="button" variant="ghost" size="icon" className="shrink-0 text-primary-foreground hover:bg-primary-foreground/10" aria-label={`${t('Funga maelezo ya', 'Close details for')} ${data.title}`} onClick={() => setFlipped(false)}><RotateCcw /></Button></div>
         <p className="story-copy text-base leading-relaxed mt-6 whitespace-pre-line break-words [overflow-wrap:anywhere] max-w-prose">{data.bio || t('Maelezo yatapatikana hivi karibuni.', 'Profile details coming soon.')}</p>
         <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm mt-6 break-all">{data.email && <a href={`mailto:${data.email}`} className="flex items-center gap-2"><Mail className="w-4 h-4 shrink-0 text-accent" />{data.email}</a>}{data.phone && <a href={`tel:${data.phone}`} className="flex items-center gap-2"><Phone className="w-4 h-4 shrink-0 text-accent" />{data.phone}</a>}</div>
-        <div className="mt-5"><Socials data={data} /></div>
+        <div className="mt-5"><SocialLinks data={data} /></div>
       </div></div>
     </div>
   </article>;

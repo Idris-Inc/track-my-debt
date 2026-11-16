@@ -1,5 +1,9 @@
 # Architecture Rules
 
+<!-- LOVABLE:BEGIN -->
+- Flexible social links are JSON in existing content; giving accounts use flat prefixed fields so signed image renewal and one-save editing reuse existing permissions.
+<!-- LOVABLE:END -->
+
 - Shared ScrollRow keeps native scrollbars hidden with persistent arrow controls; opt-in automatic advancement pauses for interaction, offscreen/hidden pages and reduced motion so reading remains accessible.
 
 - A single app-level Adventist identity rail reserves right-side space on public pages only; scroll opacity is frame-throttled and respects reduced motion, leaving page content and staff layouts unchanged.

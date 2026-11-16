@@ -1,3 +1,4 @@
+import SocialLinks from './SocialLinks';
 import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowUpRight, Facebook, Instagram, Mail, MapPin, Phone, Youtube } from 'lucide-react';
@@ -23,7 +24,7 @@ export default function SiteFooter() {
     const ref = document.referrer && !document.referrer.startsWith(window.location.origin) ? document.referrer.slice(0, 500) : null;
     supabase.from('page_views').insert({ path: pathname.slice(0, 300), referrer: ref, visitor_id: visitorId(), device: window.innerWidth < 768 ? 'mobile' : 'desktop' }).then(() => {});
   }, [pathname]);
-  const socials = [{ k: 'facebook', I: Facebook }, { k: 'youtube', I: Youtube }, { k: 'instagram', I: Instagram }].filter(({ k }) => /^https:\/\//.test(footer[k] || ''));
+
   const strip = [...partners, ...partners];
   return <>
   {partners.length > 0 && <section aria-label={t('Washirika na kampeni', 'Partners and initiatives')} className="py-8 overflow-hidden">
@@ -32,7 +33,7 @@ export default function SiteFooter() {
   <footer className="section-anchor bg-ocean text-primary-foreground">
     <div className="max-w-7xl mx-auto px-6 md:px-8 py-14 grid md:grid-cols-2 lg:grid-cols-4 gap-10">
       <div><p className="text-2xl font-semibold">{footer.title}</p><p className="text-sm opacity-80 mt-3">{footer.subtitle}</p><p className="story-copy mt-5 text-sm opacity-80">{footer.text}</p>
-        {socials.length > 0 && <div className="flex gap-2 mt-5">{socials.map(({ k, I }) => <a key={k} href={footer[k]} target="_blank" rel="noopener noreferrer" aria-label={k} className="w-9 h-9 rounded-full border border-primary-foreground/20 grid place-items-center hover:bg-primary-foreground/10"><I className="w-4 h-4" /></a>)}</div>}</div>
+        <div className="mt-5"><SocialLinks data={footer} /></div></div>
       <div><h2 className="font-semibold mb-4">{t('Gundua', 'Explore')}</h2><div className="grid grid-cols-2 gap-3 text-sm">{nav.map((item) => <SiteMenuLink key={item.id} item={item} className="hover:underline break-words" />)}<Link to="/live" className="hover:underline">{t('Tazama mubashara', 'Watch live')}</Link><a href="/#prayer" className="hover:underline">{t('Maombi', 'Prayer')}</a></div></div>{usefulLinks.length > 0 && <div><h2 className="font-semibold mb-4">{t('Viungo vingine muhimu', 'Other useful links')}</h2><div className="space-y-1 text-sm">{usefulLinks.map(item => <a key={item.id} href={safeLink(item.data.href)} target={item.data.href.startsWith("https://") ? "_blank" : undefined} rel="noopener noreferrer" className="group flex items-center gap-3 py-3 border-b border-primary-foreground/20 hover:text-accent min-w-0">{item.data.image && <img src={item.data.image} alt="" className="h-10 w-14 shrink-0 object-contain" />}<span className="flex-1 break-words group-hover:underline">{item.data.title}</span><ArrowUpRight className="w-4 h-4 shrink-0 opacity-60" /></a>)}</div></div>}
       <div><h2 className="font-semibold mb-4">{t('Wasiliana nasi', 'Contact us')}</h2><div className="space-y-3 text-sm opacity-80">
         {footer.address && <p className="flex gap-2"><MapPin className="w-4 h-4 shrink-0 mt-0.5" />{footer.address}</p>}

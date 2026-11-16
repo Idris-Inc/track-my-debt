@@ -85,7 +85,7 @@ defaults.push(...[
   ['notes', 'Maelezo ya ziada', 'Additional details', 'textarea', 'no', 4],
 ].map(([field, title, title_en, type, required, position]) => ({ id: `regfield-${field}`, kind: 'registrationfield', position: position as number, published: true, data: { field: field as string, title: title as string, title_en: title_en as string, type: type as string, required: required as string, options: '', placeholder: '' } })));
 
-export const textKey = (key: string) => !/(image|href|link|slug|email|phone|facebook|instagram|youtube|whatsapp|^x$|isLive|featured|^slug$|icon|album|day|date|time|position|animation|^category$|^parent$|^legacyGroup$|^office$|^registrationMode$|^field$|^type$|^required$)/i.test(key) && !key.endsWith('_en');
+export const textKey = (key: string) => !key.startsWith('givingAccount_') && key !== 'socialLinks' && !/(image|href|link|slug|email|phone|facebook|instagram|youtube|whatsapp|^x$|isLive|featured|^slug$|icon|album|day|date|time|position|animation|^category$|^parent$|^legacyGroup$|^office$|^registrationMode$|^field$|^type$|^required$)/i.test(key) && !key.endsWith('_en');
 // Every fixed page phrase written as t(sw, en) can be overridden by admins via the "pagetext" content item.
 export const tKey = (en: string) => `tx_${en.toLowerCase().replace(/[aeiou]/g, '').replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 48)}`;
 export const pageTextLabels: Record<string, string> = Object.fromEntries(pageText.map(([, en]) => [tKey(en), en]));
@@ -154,7 +154,7 @@ export async function resolveContent(items: ContentItem[]) {
     const { data } = await supabase.storage.from('church-media').createSignedUrls(paths.slice(i, i + 100), 3600);
     data?.forEach((row) => { if (row.path && row.signedUrl) urls[row.path] = row.signedUrl; });
   }
-  return items.map((item) => ({ ...item, data: Object.fromEntries(Object.entries(item.data).map(([k, v]) => [k, typeof v === 'string' && v.startsWith('storage:') ? urls[v.slice(8)] ?? (['bankDetailsImage', 'mobileDetailsImage'].includes(k) ? '' : photos.group) : v])) }));
+  return items.map((item) => ({ ...item, data: Object.fromEntries(Object.entries(item.data).map(([k, v]) => [k, typeof v === 'string' && v.startsWith('storage:') ? urls[v.slice(8)] ?? ((['bankDetailsImage', 'mobileDetailsImage'].includes(k) || /^givingAccount_.*_image$/.test(k)) ? '' : photos.group) : v])) }));
 }
 export function useChurchContent() {
   const query = useQuery({ queryKey: ['church-content'], queryFn: async () => {

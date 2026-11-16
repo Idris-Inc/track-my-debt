@@ -1,3 +1,4 @@
+import SocialLinks from './SocialLinks';
 import { useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ChevronDown, Facebook, Instagram, Menu, MessageCircle, Twitter, X, Youtube } from "lucide-react";
@@ -38,14 +39,14 @@ export default function ChurchHeader({ overlay = false, floating = false }: Chur
   const links = churchNavigation(navItems);
   const footer = byKind("footer")[0]?.data ?? {};
   const { lang, setLang, t } = useLang();
-  const socials = [{ k: "facebook", I: Facebook }, { k: "youtube", I: Youtube }, { k: "instagram", I: Instagram }, { k: "x", I: Twitter }, { k: "whatsapp", I: MessageCircle }].filter(({ k }) => /^https:\/\//.test(footer[k] || ""));
+
   const ink = "text-foreground";
 
   return (<>
     {!floating && !overlay && <div aria-hidden="true" style={{ height: headerHeight }} />}
     <header ref={headerRef} className={`church-fixed-header ${floating ? "top-3 md:top-6 bg-card text-card-foreground rounded-md" : "top-0 bg-card text-card-foreground border-b border-border"} ${open ? 'z-[60]' : 'z-40'}`}>
-      <div className={`max-w-7xl mx-auto px-4 md:px-6 pt-2 flex items-center justify-end gap-1 text-xs ${floating ? "text-foreground" : ink}`}>
-        {socials.map(({ k, I }) => <a key={k} href={footer[k]} target="_blank" rel="noopener noreferrer" aria-label={k} className="w-7 h-7 grid place-items-center rounded-full opacity-75 hover:opacity-100 hover:text-accent"><I className="w-3.5 h-3.5" /></a>)}
+      <div className={`max-w-7xl mx-auto px-4 md:px-6 pt-2 flex flex-wrap items-center justify-end gap-1 text-xs ${floating ? "text-foreground" : ink}`}>
+        <SocialLinks data={footer} compact />
         <div className="ml-2 flex border border-current/30 rounded-full overflow-hidden" role="group" aria-label={t("Lugha", "Language")}>
           {(["sw", "en"] as const).map((code) => <button key={code} type="button" aria-pressed={lang === code} onClick={() => setLang(code)} className={`px-2.5 py-0.5 font-semibold ${lang === code ? "bg-accent text-accent-foreground" : "opacity-75 hover:opacity-100"}`}>{code === "sw" ? "SW" : "EN"}</button>)}
         </div>

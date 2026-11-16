@@ -1,6 +1,8 @@
 # Roadmap
 
 ## Active
+- [x] Add flexible social links in navigation/footer/leader profiles and multiple giving accounts in one Homepage save; six tests pass and public desktop/mobile layouts show no overflow.
+- [ ] Verify saving additional social links and giving accounts as administrator — no matching administrator session available.
 - [x] Sweep Give links in desktop/mobile menus, dropdowns, footer, homepage search, quick links and custom links; preserve payment-image uploads/display and prevent unrelated-photo fallbacks when an account image is unavailable.
 - [x] Add bank/mobile account image uploads with uncropped display; Give navigation works across pages and repeated clicks on desktop/mobile; eight tests passed.
 - [ ] Verify bank/mobile image saving as administrator — no auth account matches the requesting user; requires administrator sign-in.
