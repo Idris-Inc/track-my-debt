@@ -1,6 +1,8 @@
 # Roadmap
 
 ## Active
+- [x] Add editable bank/mobile giving details under Homepage and keep public navigation fixed while scrolling; desktop/mobile public checks and 12 tests passed.
+- [ ] Publish verified bank/mobile giving accounts and verify administrator saving — account details not supplied; no administrator session matches the requesting user.
 - [x] Widen desktop homepage cards and Spotlight news/events; add accessible automatic scrolling and more obvious mobile controls while hiding scrollbars — five tests and desktop/mobile browser checks passed.
 - [x] Match governance office pages to the portrait-list reference, preserve How we serve, and extend editable navigation/dropdown/footer links; 11 tests and desktop/mobile public navigation passed
 - [ ] Verify saving new menu/dropdown/footer links as administrator — no auth account matches the requesting user; requires administrator sign-in in preview

@@ -1,5 +1,6 @@
 // Generated from t(sw, en) calls in public pages; admins override these under "Page wording".
 export const pageText: [string, string][] = [
+["Maelezo ya akaunti bado hayajawekwa. Wasiliana nasi kabla ya kutuma mchango.", "Account details have not been published yet. Contact us before sending a contribution."],
 ["Njia ya ukurasa", "Breadcrumb"],
 ["Mwanzo", "Home"],
 ["Kuhusu", "About"],
