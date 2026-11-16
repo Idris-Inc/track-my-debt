@@ -30,6 +30,7 @@ import SitePromotions from "./components/church/SitePromotions";
 import AdventistIdentityRail from "./components/church/AdventistIdentityRail";
 import GovernancePage from './pages/GovernancePage';
 import EventRegistrationPage from './pages/EventRegistrationPage';
+import HashNavigation from './components/church/HashNavigation';
 
 const queryClient = new QueryClient();
 
@@ -40,6 +41,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <HashNavigation />
         <AdventistIdentityRail />
         <SiteFavicon />
         <SitePromotions />

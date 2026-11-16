@@ -1,6 +1,8 @@
 # Roadmap
 
 ## Active
+- [x] Add bank/mobile account image uploads with uncropped display; Give navigation works across pages and repeated clicks on desktop/mobile; eight tests passed.
+- [ ] Verify bank/mobile image saving as administrator — no auth account matches the requesting user; requires administrator sign-in.
 - [x] Add editable bank/mobile giving details under Homepage and keep public navigation fixed while scrolling; desktop/mobile public checks and 12 tests passed.
 - [ ] Publish verified bank/mobile giving accounts and verify administrator saving — account details not supplied; no administrator session matches the requesting user.
 - [x] Widen desktop homepage cards and Spotlight news/events; add accessible automatic scrolling and more obvious mobile controls while hiding scrollbars — five tests and desktop/mobile browser checks passed.
