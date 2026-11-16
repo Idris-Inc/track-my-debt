@@ -154,7 +154,7 @@ export async function resolveContent(items: ContentItem[]) {
     const { data } = await supabase.storage.from('church-media').createSignedUrls(paths.slice(i, i + 100), 3600);
     data?.forEach((row) => { if (row.path && row.signedUrl) urls[row.path] = row.signedUrl; });
   }
-  return items.map((item) => ({ ...item, data: Object.fromEntries(Object.entries(item.data).map(([k, v]) => [k, typeof v === 'string' && v.startsWith('storage:') ? urls[v.slice(8)] ?? photos.group : v])) }));
+  return items.map((item) => ({ ...item, data: Object.fromEntries(Object.entries(item.data).map(([k, v]) => [k, typeof v === 'string' && v.startsWith('storage:') ? urls[v.slice(8)] ?? (['bankDetailsImage', 'mobileDetailsImage'].includes(k) ? '' : photos.group) : v])) }));
 }
 export function useChurchContent() {
   const query = useQuery({ queryKey: ['church-content'], queryFn: async () => {

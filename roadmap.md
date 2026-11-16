@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Active
+- [x] Sweep Give links in desktop/mobile menus, dropdowns, footer, homepage search, quick links and custom links; preserve payment-image uploads/display and prevent unrelated-photo fallbacks when an account image is unavailable.
 - [x] Add bank/mobile account image uploads with uncropped display; Give navigation works across pages and repeated clicks on desktop/mobile; eight tests passed.
 - [ ] Verify bank/mobile image saving as administrator — no auth account matches the requesting user; requires administrator sign-in.
 - [x] Add editable bank/mobile giving details under Homepage and keep public navigation fixed while scrolling; desktop/mobile public checks and 12 tests passed.
