@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Active
+- [x] Widen desktop homepage cards and Spotlight news/events; add accessible automatic scrolling and more obvious mobile controls while hiding scrollbars — five tests and desktop/mobile browser checks passed.
 - [x] Match governance office pages to the portrait-list reference, preserve How we serve, and extend editable navigation/dropdown/footer links; 11 tests and desktop/mobile public navigation passed
 - [ ] Verify saving new menu/dropdown/footer links as administrator — no auth account matches the requesting user; requires administrator sign-in in preview
 - [x] Move the shared department/ministry dropdown from About to Ministries; desktop/mobile verified and six navigation/directory tests passed

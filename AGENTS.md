@@ -1,5 +1,7 @@
 # Architecture Rules
 
+- Shared ScrollRow keeps native scrollbars hidden with persistent arrow controls; opt-in automatic advancement pauses for interaction, offscreen/hidden pages and reduced motion so reading remains accessible.
+
 - A single app-level Adventist identity rail reserves right-side space on public pages only; scroll opacity is frame-throttled and respects reduced motion, leaving page content and staff layouts unchanged.
 - Governance office pages lead with office content and the shared How we serve structure, then a horizontally scrollable leader strip (cards linked by office ID, legacy slug supported). Menus derive from published offices unless explicit children exist.
 - Departments and ministries share one public directory and admin list while preserving stored kinds, IDs and legacy detail URLs to avoid data loss and permission changes.
