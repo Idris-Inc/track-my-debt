@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Active
+- [x] Match bank/mobile giving cards to the uploaded image-and-text layout; real saved card checked on desktop/mobile, automatic scrolling verified with a preview-only second account; seven tests pass.
 - [x] Add flexible social links in navigation/footer/leader profiles and multiple giving accounts in one Homepage save; six tests pass and public desktop/mobile layouts show no overflow.
 - [ ] Verify saving additional social links and giving accounts as administrator — no matching administrator session available.
 - [x] Sweep Give links in desktop/mobile menus, dropdowns, footer, homepage search, quick links and custom links; preserve payment-image uploads/display and prevent unrelated-photo fallbacks when an account image is unavailable.

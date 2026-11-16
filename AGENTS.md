@@ -2,6 +2,7 @@
 
 <!-- LOVABLE:BEGIN -->
 - Flexible social links are JSON in existing content; giving accounts use flat prefixed fields so signed image renewal and one-save editing reuse existing permissions.
+- GivingAccounts combines legacy and additional bank/mobile entries in one shared ScrollRow with uncropped images and complete account text so existing administrator content remains readable.
 <!-- LOVABLE:END -->
 
 - Shared ScrollRow keeps native scrollbars hidden with persistent arrow controls; opt-in automatic advancement pauses for interaction, offscreen/hidden pages and reduced motion so reading remains accessible.
