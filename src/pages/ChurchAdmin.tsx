@@ -76,11 +76,11 @@ export default function ChurchAdmin() {
   const [snapshot, setSnapshot] = useState('');
   const [savedAt, setSavedAt] = useState<string | null>(null);
   const [saveError, setSaveError] = useState('');
+  const matches = (k: string) => !find.trim() || `${kindLabels[k]} ${kindHints[k] ?? ''}`.toLowerCase().includes(find.trim().toLowerCase());
+  const [selected, setSelected] = useState<ContentItem | null>(null);
   const dirty = !!selected && JSON.stringify(selected) !== snapshot;
   const leave = (go: () => void) => { if (dirty && !window.confirm('You have unsaved changes. Leave without saving?')) return; go(); };
   useEffect(() => { if (!dirty) return; const h = (e: BeforeUnloadEvent) => { e.preventDefault(); }; window.addEventListener('beforeunload', h); return () => window.removeEventListener('beforeunload', h); }, [dirty]);
-  const matches = (k: string) => !find.trim() || `${kindLabels[k]} ${kindHints[k] ?? ''}`.toLowerCase().includes(find.trim().toLowerCase());
-  const [selected, setSelected] = useState<ContentItem | null>(null);
   const [pendingPhotos, setPendingPhotos] = useState<File[]>([]);
   useEffect(() => { setPendingPhotos([]); }, [selected?.id, kind]);
   const [requests, setRequests] = useState<PrayerRequest[]>([]);
