@@ -62,3 +62,6 @@
 - [ ] Letters: templates -> PDF, track sent/delivered, show on debtor profile
 - [ ] Swahili language switch
 - [x] Admin dashboard title instead of 'Website content'
+
+- [x] Admin: group sections by page + section search
+- [x] Admin: split long edit forms, item search, cleaner look
