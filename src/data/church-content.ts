@@ -69,7 +69,7 @@ Object.assign(defaults.find(i => i.kind === 'cookies')?.data ?? {}, {
 const aboutDefaults = defaults.find(i => i.kind === 'about')?.data;
 if (aboutDefaults) Object.assign(aboutDefaults, { body: '', missionText: '', valuesTitle: 'Kinachotuongoza', valuesTitle_en: 'What guides us', valuesText: 'Kristo kwanza. Jamii moyoni. Tumaini tele.', valuesText_en: 'Christ-centred. Community-minded. Hope-filled.', stat1: '', stat1Label: 'Makanisa', stat1Label_en: 'Churches', stat2: '', stat2Label: 'Washiriki', stat2Label_en: 'Members', stat3: '', stat3Label: 'Mikoa', stat3Label_en: 'Regions', ...Object.fromEntries(['Ukweli wa Biblia|Biblical truth', 'Huduma ya huruma|Compassionate service', 'Jumuiya iliyoungana|Connected community', 'Utume wa Injili|Gospel mission'].flatMap((v, i) => { const [sw, en] = v.split('|'); return [[`value${i+1}Title`, sw], [`value${i+1}Title_en`, en], [`value${i+1}Text`, ''], [`value${i+1}Image`, photos.discussion]]; })) });
 Object.assign(defaults.find(i => i.kind === 'home')?.data ?? {}, { searchPlaceholder: 'Tafuta huduma, habari, tukio au kanisa…', searchPlaceholder_en: 'Find a ministry, story, event or church…', aboutLink: '/about', worshipLink: '/live' });
-Object.assign(defaults.find(i => i.kind === 'home')?.data ?? {}, { bankDetailsTitle: 'Akaunti za benki', bankDetailsTitle_en: 'Bank accounts', bankDetailsText: '', bankDetailsImage: '', mobileDetailsTitle: 'Malipo kwa simu', mobileDetailsTitle_en: 'Mobile money', mobileDetailsText: '', mobileDetailsImage: '', givingInstructionsText: '', givingContactText: '' });
+Object.assign(defaults.find(i => i.kind === 'home')?.data ?? {}, { bankDetailsTitle: 'Akaunti za benki', bankDetailsTitle_en: 'Bank accounts', bankDetailsText: '', bankDetailsImage: '', mobileDetailsTitle: 'Malipo kwa simu', mobileDetailsTitle_en: 'Mobile money', mobileDetailsText: '', mobileDetailsImage: '', givingInstructionsText: '', givingContactText: '', givingBackgroundImage: '' });
 defaults.push({ id: 'nav-history', kind: 'nav', position: 0, published: true, data: { title: 'Historia ya ECF', title_en: 'ECF history', href: '/history', parent: '/about' } });
 for (const item of defaults.filter(i => i.kind === 'nav')) {
   if (item.data.href === '/team') item.data.parent = '/about';
@@ -154,7 +154,7 @@ export async function resolveContent(items: ContentItem[]) {
     const { data } = await supabase.storage.from('church-media').createSignedUrls(paths.slice(i, i + 100), 3600);
     data?.forEach((row) => { if (row.path && row.signedUrl) urls[row.path] = row.signedUrl; });
   }
-  return items.map((item) => ({ ...item, data: Object.fromEntries(Object.entries(item.data).map(([k, v]) => [k, typeof v === 'string' && v.startsWith('storage:') ? urls[v.slice(8)] ?? ((['bankDetailsImage', 'mobileDetailsImage'].includes(k) || /^givingAccount_.*_image$/.test(k)) ? '' : photos.group) : v])) }));
+  return items.map((item) => ({ ...item, data: Object.fromEntries(Object.entries(item.data).map(([k, v]) => [k, typeof v === 'string' && v.startsWith('storage:') ? urls[v.slice(8)] ?? ((['bankDetailsImage', 'mobileDetailsImage', 'givingBackgroundImage'].includes(k) || /^givingAccount_.*_image$/.test(k)) ? '' : photos.group) : v])) }));
 }
 export function useChurchContent() {
   const query = useQuery({ queryKey: ['church-content'], queryFn: async () => {

@@ -61,3 +61,4 @@
 - [ ] Import the real 408-row debt register from the Excel file (editable in Debtors)
 - [ ] Letters: templates -> PDF, track sent/delivered, show on debtor profile
 - [ ] Swahili language switch
+- [x] Admin dashboard title instead of 'Website content'
