@@ -96,16 +96,17 @@ export default function ChurchAdmin() {
   useEffect(() => { if (isAdmin && kind === 'staff') loadStaff(); }, [isAdmin, kind]);
   async function saveStaff(email: string, list: string[]) {
     setBusy(true); const { data, error } = await supabase.rpc('set_church_staff', { _email: email, _kinds: list }); setBusy(false);
-    if (error) setMessage(error.message); else if (data === 'not_found') setMessage('No account with that email yet. Ask them to create an account on this page first.'); else { setMessage(data === 'removed' ? 'Access removed.' : 'Permissions saved.'); setStaffEmail(''); setStaffKinds([]); loadStaff(); }
+    if (error) { setMessage(error.message); toast.error(error.message); } else if (data === 'not_found') setMessage('No account with that email yet. Ask them to create an account on this page first.'); else { setMessage(data === 'removed' ? 'Access removed.' : 'Permissions saved.'); setStaffEmail(''); setStaffKinds([]); loadStaff(); }
   }
   async function staffAction(body: Record<string, unknown>, done: string) {
     setBusy(true); const { data, error } = await supabase.functions.invoke('manage-staff', { body }); setBusy(false);
-    if (error || data?.error) { setMessage(data?.error || 'Action failed. Try again.'); return false; }
-    setMessage(done); loadStaff(); return true;
+    if (error || data?.error) { const t = data?.error || 'Action failed. Try again.'; setMessage(t); toast.error(t); return false; }
+    setMessage(done); toast.success(done); loadStaff(); return true;
   }
   async function toggleNav(item: ContentItem) {
-    const { error } = await supabase.from('church_content').update({ published: !item.published }).eq('id', item.id);
-    if (error) { setMessage(error.message); return; }
+    const { data, error } = await supabase.from('church_content').update({ published: !item.published }).eq('id', item.id).select('id');
+    if (error || !data?.length) { const t = error?.message ?? 'You do not have permission to change this menu link. Nothing changed.'; setMessage(t); toast.error(t); return; }
+    toast.success(item.published ? 'Removed from the menu.' : 'Added to the menu.');
     setItems(all => all.map(i => i.id === item.id ? { ...i, published: !i.published } : i)); client.invalidateQueries({ queryKey: ['church-content'] });
     setMessage(item.published ? 'Removed from the menu.' : 'Added to the menu.');
   }
@@ -151,8 +152,9 @@ export default function ChurchAdmin() {
   useEffect(() => { if (allowed && kind === 'analytics') supabase.from('page_views').select('path,visitor_id,device,referrer,created_at').gte('created_at', new Date(Date.now() - 30 * 864e5).toISOString()).order('created_at', { ascending: false }).limit(5000).then(({ data, error }) => { if (error) setMessage(error.message); else setViews(data ?? []); }); }, [allowed, kind]);
   useEffect(() => { if (allowed && kind === 'requests') supabase.from('prayer_requests').select('*').order('created_at', { ascending: false }).then(({ data, error }) => { if (error) setMessage(error.message); else setRequests(data as PrayerRequest[]); }); }, [allowed, kind]);
   async function moderate(id: string, approve: boolean | null) {
-    const { error } = approve === null ? await supabase.from('prayer_requests').delete().eq('id', id) : await supabase.from('prayer_requests').update({ approved: approve }).eq('id', id);
-    if (error) { setMessage(error.message); return; }
+    const { data, error } = approve === null ? await supabase.from('prayer_requests').delete().eq('id', id).select('id') : await supabase.from('prayer_requests').update({ approved: approve }).eq('id', id).select('id');
+    if (error || !data?.length) { const t = error?.message ?? 'Not changed: you do not have permission or the request no longer exists.'; setMessage(t); toast.error(t); return; }
+    toast.success(approve === null ? 'Request deleted.' : approve ? 'Approved for the wall.' : 'Hidden from the wall.');
     setRequests(r => approve === null ? r.filter(x => x.id !== id) : r.map(x => x.id === id ? { ...x, approved: approve } : x)); client.invalidateQueries({ queryKey: ['prayer-wall'] });
   }
   useEffect(() => {
@@ -273,8 +275,8 @@ export default function ChurchAdmin() {
   }
   async function remove() {
     if (!selected?.id || !window.confirm('Delete this content permanently?')) return;
-    setBusy(true); const { error } = await supabase.from('church_content').delete().eq('id', selected.id);
-    if (error) setMessage(error.message); else { setItems(items.filter((item) => item.id !== selected.id)); setSelected(null); client.invalidateQueries({ queryKey: ['church-content'] }); setMessage('Content deleted.'); } setBusy(false);
+    setBusy(true); const { data: gone, error } = await supabase.from('church_content').delete().eq('id', selected.id).select('id');
+    if (error || !gone?.length) { const t = error?.message ?? 'Not deleted: you do not have permission to delete this.'; setMessage(t); toast.error(t); } else { toast.success('Content deleted.'); setSnapshot('');  setItems(items.filter((item) => item.id !== selected.id)); setSelected(null); client.invalidateQueries({ queryKey: ['church-content'] }); setMessage('Content deleted.'); } setBusy(false);
   }
   const inputClass = 'w-full rounded-sm border border-border bg-background text-foreground px-3 py-2 focus:outline-none focus:ring-2 focus:ring-ring';
   return <div className="ectf min-h-screen bg-secondary">
