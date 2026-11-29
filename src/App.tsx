@@ -25,6 +25,7 @@ import CustomPage from "./pages/CustomPage";
 import GalleryPage from "./pages/GalleryPage";
 import DepartmentsPage from "./pages/DepartmentsPage";
 import SiteFavicon from "./components/church/SiteFavicon";
+import CareersPage from './pages/CareersPage';
 import InformationPage from "./pages/InformationPage";
 import SitePromotions from "./components/church/SitePromotions";
 import AdventistIdentityRail from "./components/church/AdventistIdentityRail";
@@ -51,6 +52,7 @@ const App = () => (
           <Route path="/news/:id" element={<NewsPage />} />
           <Route path="/admin" element={<ChurchAdmin />} />
           <Route path="/contacts" element={<InformationPage kind="contacts" />} />
+          <Route path="/careers" element={<CareersPage />} />
           <Route path="/privacy-policy" element={<InformationPage kind="privacy" />} />
           <Route path="/cookies" element={<InformationPage kind="cookies" />} />
           <Route path="/history" element={<InformationPage kind="history" />} />

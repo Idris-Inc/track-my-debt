@@ -56,6 +56,7 @@ export const defaults: ContentItem[] = [
 for (const [kind, title, title_en] of [['history', 'Historia ya ECF', 'ECF history'], ['contacts', 'Wasiliana nasi', 'Contacts'], ['privacy', 'Sera ya faragha', 'Privacy policy'], ['cookies', 'Vidakuzi', 'Cookies']]) {
   defaults.push({ id: kind, kind, position: 0, published: true, data: { title, title_en, eyebrow: 'East-Coastal Tanzania Field', text: '', body: '', image: kind === 'history' || kind === 'contacts' ? photos.group : '' } });
 }
+defaults.push({ id: 'careers', kind: 'careers', position: 0, published: true, data: { careersOpen: 'yes', title: 'Nafasi za kazi', title_en: 'Careers', eyebrow: 'East-Coastal Tanzania Field', text: 'Jiunge nasi katika kuhudumia jamii za pwani.', text_en: 'Join us in serving coastal communities.', body: '', image: '', emptyText: 'Hakuna nafasi zilizo wazi kwa sasa.', emptyText_en: 'There are no open positions right now.', closedText: 'Ukurasa wa nafasi za kazi haupatikani kwa sasa.', closedText_en: 'The careers page is not available right now.' } });
 Object.assign(defaults.find(i => i.kind === 'privacy')?.data ?? {}, {
   text: 'Maelezo kuhusu taarifa zinazotumwa kupitia tovuti hii.', text_en: 'Information about data submitted through this website.',
   body: 'Maombi na ushuhuda\nMaombi yanatumwa kwa timu ya tovuti kwa ukaguzi. Ukuta wa maombi unaonyesha ujumbe ulioidhinishwa pekee; barua pepe hazionyeshwi hadharani. Chaguo la faragha huficha jina kwenye ukuta wa maombi.\n\nTakwimu za tovuti\nTovuti hurekodi ukurasa uliotembelewa, aina ya kifaa, muda wa ziara, kitambulisho cha kivinjari na tovuti iliyokuelekeza hapa.\n\nHuduma za nje\nViungo na video za huduma nyingine zina sera zao za faragha.',
@@ -110,7 +111,7 @@ function localize(data: ContentData, current: Lang): ContentData {
   for (const key of Object.keys(data)) if (key.endsWith('_en') && data[key]) out[key.slice(0, -3)] = data[key];
   return out;
 }
-export const singletonKinds = ['history', 'contacts', 'privacy', 'cookies', 'newsection', 'pagetext', 'home', 'about', 'brand', 'prayer', 'footer', 'live'];
+export const singletonKinds = ['history', 'contacts', 'privacy', 'cookies', 'careers', 'newsection', 'pagetext', 'home', 'about', 'brand', 'prayer', 'footer', 'live'];
 export function churchNavigation(items: ContentItem[]): ContentItem[] {
   const directory = items.find(item => item.data.href === '/ministries') ?? items.find(item => item.data.href === '/departments');
   return items.filter((item) => item === directory || (!['/ministries', '/departments', '/team', '/history'].includes(item.data.href) && !item.data.parent)).map((item) => ({
@@ -166,7 +167,7 @@ export function useChurchContent() {
   const pageItem = query.data?.find((item) => item.kind === 'pagetext');
   useEffect(() => { setOverrides(pageItem?.data ?? {}); }, [pageItem]);
   const { lang: current } = useLang();
-  const optional = ['promotion', 'newsection', 'album', 'photo', 'stream', 'leader', 'church', 'page', 'footerlink', 'departmentcategory', 'leadergroup', 'governance'];
+  const optional = ['job', 'promotion', 'newsection', 'album', 'photo', 'stream', 'leader', 'church', 'page', 'footerlink', 'departmentcategory', 'leadergroup', 'governance'];
   const byKind = (kind: string) => {
     let found = items.filter((item) => item.kind === kind);
     if (!found.length && !(query.data && optional.includes(kind))) found = defaults.filter((item) => item.kind === kind);
