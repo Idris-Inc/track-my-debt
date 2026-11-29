@@ -228,6 +228,50 @@ export type Database = {
           },
         ]
       }
+      job_applications: {
+        Row: {
+          created_at: string
+          cv_link: string
+          email: string
+          full_name: string
+          id: string
+          job_id: string
+          message: string
+          phone: string
+          status: string
+        }
+        Insert: {
+          created_at?: string
+          cv_link?: string
+          email: string
+          full_name: string
+          id?: string
+          job_id: string
+          message?: string
+          phone?: string
+          status?: string
+        }
+        Update: {
+          created_at?: string
+          cv_link?: string
+          email?: string
+          full_name?: string
+          id?: string
+          job_id?: string
+          message?: string
+          phone?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "job_applications_job_id_fkey"
+            columns: ["job_id"]
+            isOneToOne: false
+            referencedRelation: "church_content"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       letters: {
         Row: {
           body: string
@@ -465,6 +509,17 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      apply_for_job: {
+        Args: {
+          _cv_link: string
+          _email: string
+          _full_name: string
+          _job_id: string
+          _message: string
+          _phone: string
+        }
+        Returns: undefined
+      }
       can_access_debtor: { Args: { _debtor: string }; Returns: boolean }
       can_edit_church_kind: { Args: { _kind: string }; Returns: boolean }
       has_role: {
