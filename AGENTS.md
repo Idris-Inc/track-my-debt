@@ -30,9 +30,9 @@
 - Departments form a tree via an optional `parent` content id within each group; admin "View" opens an in-admin preview overlay instead of a new tab.
 - Public inner pages share resource-page typography and image-led directory cards without a secondary navigation band; News owns the story feed while `/events/:id` renders event photos and details from the same editor-managed content.
 - The homepage All Things New flip panel uses the `newsection` singleton for its static content and the existing story feed for its independently scrollable face.
-- Public floating promotions rotate published entries every 15 seconds with manual navigation in one app-level overlay to avoid stacked ads; dismissal lasts 60 seconds across navigation, staff/auth pages are excluded, and validated JSON animation sequences repeat with per-step seconds while respecting reduced motion and interaction pauses.
+- Floating promotions: one app-level overlay rotating every 15s with manual controls; dismissal lasts 60s; staff/auth pages excluded; JSON animation steps respect reduced motion and pauses.
 
 - Built-in information pages use singleton church_content kinds and the shared editor; all singleton kinds can be created from admin when absent, so fallback page content remains manageable without seeding or permission bypasses.
 - Event registration forms are admin-designed via the `registrationfield` content kind; core keys (full_name, email, phone, church, notes) map to the register_for_event parameters and extra answers are folded into notes so the admin report and printing need no schema change. `mergeRegistrationDefaults` backfills any unsaved core field so a partial saved set never shrinks the public form.
 - The /admin area opens on a card-based Dashboard overview; editing a content item swaps the section's card grid for the editor with a Back button, so keep new sections compatible with both layouts.
-- Careers is the singleton `careers` kind with a `careersOpen` yes/no switch (unpublishing would fall back to defaults); vacancies are the optional `job` kind.
+- Careers: singleton `careers` with `careersOpen` switch (unpublish falls back to defaults); vacancies = optional `job` kind.
