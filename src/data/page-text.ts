@@ -1,5 +1,20 @@
 // Generated from t(sw, en) calls in public pages; admins override these under "Page wording".
 export const pageText: [string, string][] = [
+["Nafasi za kazi", "Careers"],
+["Nafasi zilizo wazi", "Open positions"],
+["Mwisho wa kuomba", "Apply by"],
+["Omba sasa", "Apply now"],
+["Maombi ya kazi", "Job application"],
+["Barua pepe", "Email"],
+["Kiungo cha CV au kazi zako (https://)", "CV or portfolio link (https://)"],
+["Barua ya maombi", "Cover message"],
+["Tuma maombi", "Submit application"],
+["Ghairi", "Cancel"],
+["Asante. Maombi yako yamehifadhiwa kwa ukaguzi.", "Thank you. Your application has been saved for review."],
+["Weka jina na barua pepe sahihi; tumia https:// kwa kiungo cha CV.", "Enter a valid name and email; use https:// for the CV link."],
+["Maombi hayajahifadhiwa. Jaribu tena au wasiliana nasi.", "Your application was not saved. Try again or contact us."],
+["Kiungo kingine cha maombi", "Alternative application link"],
+
 ["Anwani", "Address"],
 ["Mitandao ya kijamii", "Social media"],
 ["Maelezo ya akaunti bado hayajawekwa. Wasiliana nasi kabla ya kutuma mchango.", "Account details have not been published yet. Contact us before sending a contribution."],

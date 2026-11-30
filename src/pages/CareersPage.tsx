@@ -1,4 +1,6 @@
 import { BriefcaseBusiness, CalendarClock, MapPin } from 'lucide-react';
+import { useState } from 'react';
+import JobApplicationForm from '@/components/church/JobApplicationForm';
 import ChurchHeader from '@/components/church/ChurchHeader';
 import SiteFooter from '@/components/church/SiteFooter';
 import { Button } from '@/components/ui/button';
@@ -12,6 +14,7 @@ export default function CareersPage() {
   const page = byKind('careers')[0]?.data ?? {};
   const jobs = byKind('job');
   const open = page.careersOpen !== 'no';
+  const [applying, setApplying] = useState<string | null>(null);
   return <div className="ectf resource-page min-h-screen bg-background"><ChurchHeader />
     <main className="max-w-6xl mx-auto px-6 md:px-8 py-12">
       <p className="text-accent text-sm font-semibold">{page.eyebrow}</p>
@@ -32,7 +35,8 @@ export default function CareersPage() {
             </ul>
             {job.text && <p className="mt-4">{job.text}</p>}
             {job.body && <div className="story-copy whitespace-pre-line text-muted-foreground mt-3">{job.body}</div>}
-            {apply && <Button asChild variant="outline" className="mt-6 self-start"><a href={apply} target="_blank" rel="noreferrer">{job.applyLabel || t('Omba sasa', 'Apply now')}</a></Button>}
+            <div className="mt-6 flex flex-wrap gap-3"><Button variant="outline" onClick={() => setApplying(applying === id ? null : id)}>{job.applyLabel || t('Omba sasa', 'Apply now')}</Button>{apply && <Button asChild variant="link"><a href={apply} target="_blank" rel="noreferrer">{t('Kiungo kingine cha maombi', 'Alternative application link')}</a></Button>}</div>
+            {applying === id && <JobApplicationForm jobId={id} onClose={() => setApplying(null)} />}
           </article>; })}</div>}
       </>}
     </main><SiteFooter /></div>;
