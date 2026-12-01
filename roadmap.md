@@ -1,6 +1,8 @@
 # Roadmap
 
 ## Active
+- [x] Add vacancy application forms and admin review inbox; real submission and review-status persistence verified using a temporary test administrator; test data removed.
+- [ ] Email each application to the owner — blocked by no verified sending domain; needs a paid plan and an owned domain, then notification wiring.
 - [x] Redesign Contacts with a distinct title band, full photo, address and social links; desktop/mobile verified, existing body content preserved. Direct phone/email buttons appear when Footer fields are populated.
 - [x] Match bank/mobile giving cards to the uploaded image-and-text layout; real saved card checked on desktop/mobile, automatic scrolling verified with a preview-only second account; seven tests pass.
 - [x] Add flexible social links in navigation/footer/leader profiles and multiple giving accounts in one Homepage save; six tests pass and public desktop/mobile layouts show no overflow.

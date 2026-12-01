@@ -35,4 +35,4 @@
 - Built-in information pages use singleton church_content kinds and the shared editor; all singleton kinds can be created from admin when absent, so fallback page content remains manageable without seeding or permission bypasses.
 - Event registration forms are admin-designed via the `registrationfield` content kind; core keys (full_name, email, phone, church, notes) map to the register_for_event parameters and extra answers are folded into notes so the admin report and printing need no schema change. `mergeRegistrationDefaults` backfills any unsaved core field so a partial saved set never shrinks the public form.
 - The /admin area opens on a card-based Dashboard overview; editing a content item swaps the section's card grid for the editor with a Back button, so keep new sections compatible with both layouts.
-- Careers: singleton `careers` with `careersOpen` switch (unpublish falls back to defaults); vacancies = optional `job` kind.
+- Careers: singleton `careers`, `careersOpen` switch (unpublish uses defaults); vacancies: optional `job`.
