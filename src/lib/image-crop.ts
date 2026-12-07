@@ -1,12 +1,23 @@
 export type CropRatio = 'none' | '10:7' | '3:4' | '16:9' | '1:1';
 
 export const cropRatioOptions: { value: CropRatio; label: string }[] = [
-  { value: 'none', label: 'Keep whole photo (may leave space in the card)' },
-  { value: '10:7', label: 'Wide card (10:7) — news, departments, churches' },
-  { value: '3:4', label: 'Portrait card (3:4) — leader photos' },
-  { value: '16:9', label: 'Extra wide (16:9) — banners, live stream' },
-  { value: '1:1', label: 'Square (1:1)' },
+  { value: 'none', label: 'Original photo — logos and account details' },
+  { value: '10:7', label: 'Wide card — 1000 × 700 px' },
+  { value: '3:4', label: 'Portrait card — 900 × 1200 px' },
+  { value: '16:9', label: 'Banner / live — 1600 × 900 px' },
+  { value: '1:1', label: 'Square — 1000 × 1000 px' },
 ];
+
+export function recommendedPhotoRatio(kind: string, key: string): CropRatio {
+  if (/logo|bankDetailsImage|mobileDetailsImage|givingAccount_.*_image/i.test(key) || ['partner', 'footerlink', 'quicklink'].includes(kind)) return 'none';
+  if (kind === 'leader') return '3:4';
+  if (['slide', 'live', 'promotion'].includes(kind) || /worship|background/i.test(key)) return '16:9';
+  return '10:7';
+}
+
+export function photoSizeLabel(ratio: CropRatio): string {
+  return cropRatioOptions.find(option => option.value === ratio)?.label || '';
+}
 
 function ratioValue(ratio: CropRatio): number | null {
   if (ratio === 'none') return null;

@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Active
+- [x] Fill fixed photo-card frames without empty bands and show automatic card-shape pixel recommendations before upload; eight cropping tests and desktop/mobile public checks pass.
 - [x] Add vacancy application forms and admin review inbox; real submission and review-status persistence verified using a temporary test administrator; test data removed.
 - [ ] Email each application to the owner — blocked by no verified sending domain; needs a paid plan and an owned domain, then notification wiring.
 - [x] Redesign Contacts with a distinct title band, full photo, address and social links; desktop/mobile verified, existing body content preserved. Direct phone/email buttons appear when Footer fields are populated.

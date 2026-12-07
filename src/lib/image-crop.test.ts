@@ -1,5 +1,22 @@
 import { describe, expect, it } from 'vitest';
-import { centerCrop } from './image-crop';
+import { centerCrop, recommendedPhotoRatio } from './image-crop';
+
+describe('upload recommendations', () => {
+  it('matches portrait leader frames', () => {
+    expect(recommendedPhotoRatio('leader', 'image')).toBe('3:4');
+  });
+  it('matches wide directory frames', () => {
+    expect(recommendedPhotoRatio('department', 'image')).toBe('10:7');
+  });
+  it('matches live video frames', () => {
+    expect(recommendedPhotoRatio('live', 'image')).toBe('16:9');
+  });
+  it('never crops payment instructions or logos', () => {
+    expect(recommendedPhotoRatio('homepage', 'bankDetailsImage')).toBe('none');
+    expect(recommendedPhotoRatio('homepage', 'givingAccount_123_image')).toBe('none');
+    expect(recommendedPhotoRatio('settings', 'logo')).toBe('none');
+  });
+});
 
 describe('centerCrop', () => {
   it('returns the full frame when ratio is none', () => {
