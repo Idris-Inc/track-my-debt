@@ -140,7 +140,7 @@
 /* Fill fixed photo frames; natural-size logos, account instructions and gallery viewers remain untouched. */
 .ectf img.object-contain:is([class*="aspect-"], [class*="h-["], .h-full) {
   object-fit: cover;
-  object-position: center top;
+  object-position: center;
 }
 @media print {
   body:has(.registration-report) { background: transparent; color: hsl(var(--foreground)); }
@@ -200,7 +200,7 @@
 :is(.resource-page .ectf, .ectf.resource-page) main > section { scroll-margin-top: 2rem; }
 :is(.resource-page .ectf, .ectf.resource-page) main .news-resources h1 { border: 0; padding-bottom: 0; }
 .ectf.site-promotion { --shadow-promotion: 0 12px 44px hsl(var(--ocean-deep) / 0.2); box-shadow: var(--shadow-promotion); }
-.promotion-compact .promotion-effect > a { aspect-ratio: 16 / 7; }
+.promotion-compact .promotion-effect > a { aspect-ratio: 16 / 10; }
 .promotion-compact .promotion-effect > div:last-child { padding: .75rem; }
 .promotion-compact h2 { font-size: 1rem; margin-top: .375rem; }
 .promotion-compact .story-copy { font-size: .75rem; line-height: 1.45; margin-top: .375rem; }

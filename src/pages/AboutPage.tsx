@@ -16,7 +16,7 @@ export default function AboutPage() {
   return <div className="ectf resource-page min-h-screen bg-background"><ChurchHeader /><main className="max-w-6xl mx-auto px-6 md:px-8 py-12">
     <p className="text-accent font-semibold text-sm">{t('Kuhusu ECF', 'About ECF')}</p><h1 className="text-4xl font-semibold mt-3">{about.title}</h1>
     <p className="story-copy text-lg text-muted-foreground mt-5 max-w-3xl">{about.text}</p>
-    {about.image && <img src={about.image} alt={about.title} className="w-full aspect-[16/9] max-h-[480px] object-contain bg-secondary mt-8" />}
+    {about.image && <img src={about.image} alt={about.title} className="w-full aspect-[16/9] object-contain bg-secondary mt-8" />}
     {about.body && <p className="story-copy whitespace-pre-line mt-8 text-lg">{about.body}</p>}
     <section className="py-10 border-b border-border"><p className="text-sm text-accent font-semibold">{t('Utume wetu', 'Our mission')}</p><h2 className="text-2xl font-semibold mt-3">{about.mission}</h2>{about.missionText && <p className="story-copy mt-4 text-muted-foreground">{about.missionText}</p>}
       {stats.length > 0 && <dl className="grid sm:grid-cols-3 gap-8 mt-8">{stats.map(i => <div key={i}><dt className="text-3xl text-primary font-semibold">{about[`stat${i}`]}</dt><dd className="text-muted-foreground mt-2">{about[`stat${i}Label`]}</dd></div>)}</dl>}

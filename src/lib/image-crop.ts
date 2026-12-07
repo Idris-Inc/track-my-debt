@@ -1,18 +1,48 @@
-export type CropRatio = 'none' | '10:7' | '3:4' | '16:9' | '1:1';
+export type CropRatio = 'none' | '10:7' | '3:4' | '16:9' | '16:10' | '16:7' | '8:5' | '3:2' | '4:3' | '1:1';
 
 export const cropRatioOptions: { value: CropRatio; label: string }[] = [
   { value: 'none', label: 'Original photo — logos and account details' },
   { value: '10:7', label: 'Wide card — 1000 × 700 px' },
   { value: '3:4', label: 'Portrait card — 900 × 1200 px' },
   { value: '16:9', label: 'Banner / live — 1600 × 900 px' },
+  { value: '16:10', label: 'Promotion — 1600 × 1000 px' },
+  { value: '16:7', label: 'Office banner — 1600 × 700 px' },
+  { value: '8:5', label: 'Spotlight card — 1600 × 1000 px' },
+  { value: '3:2', label: 'Article photo — 1500 × 1000 px' },
+  { value: '4:3', label: 'Related department — 1200 × 900 px' },
   { value: '1:1', label: 'Square — 1000 × 1000 px' },
 ];
 
 export function recommendedPhotoRatio(kind: string, key: string): CropRatio {
-  if (/logo|bankDetailsImage|mobileDetailsImage|givingAccount_.*_image/i.test(key) || ['partner', 'footerlink', 'quicklink'].includes(kind)) return 'none';
+  if (/logo|bankDetailsImage|mobileDetailsImage|givingAccount_.*_image/i.test(key) || ['partner', 'footerlink', 'quicklink', 'photo', 'contacts'].includes(kind)) return 'none';
+  if (key === 'pastorImage' || kind === 'shortcut') return '1:1';
   if (kind === 'leader') return '3:4';
-  if (['slide', 'live', 'promotion'].includes(kind) || /worship|background/i.test(key)) return '16:9';
+  if (kind === 'promotion') return '16:10';
+  if (kind === 'governance') return '16:7';
+  if (kind === 'about' && /^value\d+Image$/.test(key)) return '10:7';
+  if (['slide', 'live', 'event', 'about', 'history', 'contacts', 'privacy', 'cookies', 'careers', 'page'].includes(kind) || kind === 'home' && !/DetailsImage|givingAccount/.test(key) || /worship|background/i.test(key)) return '16:9';
   return '10:7';
+}
+
+/** One upload can appear in several frames; list those honestly rather than promising one fixed display size. */
+export function photoFrameRatios(kind: string, key: string): CropRatio[] {
+  const primary = recommendedPhotoRatio(kind, key);
+  if (primary === 'none') return ['none'];
+  if (kind === 'story') return ['10:7', '16:9', '8:5', '3:2', '1:1'];
+  if (kind === 'event') return ['16:9', '8:5', '3:2'];
+  if (kind === 'governance') return ['16:7', '10:7'];
+  if (kind === 'slide') return ['16:9', '4:3'];
+  if (['department', 'ministry'].includes(kind)) return ['10:7', '16:9', '4:3'];
+  return [primary];
+}
+
+export function photoUploadGuidance(kind: string, key: string, choice: CropRatio | 'auto'): string {
+  const recommended = recommendedPhotoRatio(kind, key);
+  if (recommended === 'none') return kind === 'photo' ? 'Keep the original dimensions for the full-photo viewer. Gallery tiles fill their frames with a centred crop; batch uploads preserve the original too.' : 'No fixed dimensions: the frame follows the original image. The original photo, logo or account details are kept whole.';
+  const frames = photoFrameRatios(kind, key).map(ratio => photoSizeLabel(ratio)).join('; ');
+  const responsive = kind === 'slide' || kind === 'prayer' || kind === 'home' && key !== 'worshipImage';
+  const selected = choice === 'auto' ? recommended : choice;
+  return `Recommended source: ${photoSizeLabel(recommended)}. ${responsive ? 'The background frame changes with screen size and text; keep important details near the centre.' : `Display frames (proportional reference sizes): ${frames}.`} ${selected === 'none' ? 'Original upload is preserved; the displayed photo still fills its frame.' : `Upload crop: ${photoSizeLabel(selected)}. Cropping is centred; keep faces and important details near the centre.`}`;
 }
 
 export function photoSizeLabel(ratio: CropRatio): string {

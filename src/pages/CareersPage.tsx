@@ -21,7 +21,7 @@ export default function CareersPage() {
       <h1 className="text-4xl font-semibold mt-3">{page.title}</h1>
       {!open ? <p className="story-copy text-lg text-muted-foreground mt-6">{page.closedText}</p> : <>
         {page.text && <p className="story-copy text-lg text-muted-foreground mt-5 max-w-3xl">{page.text}</p>}
-        {page.image && <img src={page.image} alt={page.title} className="w-full max-h-[420px] aspect-[16/9] object-contain bg-secondary mt-8" />}
+        {page.image && <img src={page.image} alt={page.title} className="w-full aspect-[16/9] object-contain bg-secondary mt-8" />}
         {page.body && <div className="story-copy whitespace-pre-line text-lg mt-8 max-w-3xl">{page.body}</div>}
         <h2 className="text-2xl font-semibold mt-12 mb-5">{t('Nafasi zilizo wazi', 'Open positions')}</h2>
         {!loading && !jobs.length ? <p className="text-muted-foreground">{page.emptyText}</p> :

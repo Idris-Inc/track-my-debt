@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { centerCrop, recommendedPhotoRatio } from './image-crop';
+import { centerCrop, recommendedPhotoRatio, photoFrameRatios } from './image-crop';
 
 describe('upload recommendations', () => {
   it('matches portrait leader frames', () => {
@@ -15,6 +15,26 @@ describe('upload recommendations', () => {
     expect(recommendedPhotoRatio('homepage', 'bankDetailsImage')).toBe('none');
     expect(recommendedPhotoRatio('homepage', 'givingAccount_123_image')).toBe('none');
     expect(recommendedPhotoRatio('settings', 'logo')).toBe('none');
+  });
+});
+
+describe('frame-specific upload dimensions', () => {
+  it('uses the same 16:10 photo in compact and expanded promotions', () => {
+    expect(recommendedPhotoRatio('promotion', 'image')).toBe('16:10');
+  });
+  it('distinguishes an about banner from its value cards', () => {
+    expect(recommendedPhotoRatio('about', 'image')).toBe('16:9');
+    expect(recommendedPhotoRatio('about', 'value1Image')).toBe('10:7');
+  });
+  it('includes each shared news photo frame', () => {
+    expect(photoFrameRatios('story', 'image')).toEqual(['10:7', '16:9', '8:5', '3:2', '1:1']);
+  });
+  it('includes office and directory frames', () => {
+    expect(photoFrameRatios('governance', 'image')).toEqual(['16:7', '10:7']);
+    expect(photoFrameRatios('department', 'image')).toEqual(['10:7', '16:9', '4:3']);
+  });
+  it('preserves logos regardless of manual crop choice', () => {
+    expect(recommendedPhotoRatio('brand', 'logoImage')).toBe('none');
   });
 });
 

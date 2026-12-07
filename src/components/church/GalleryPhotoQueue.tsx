@@ -12,6 +12,7 @@ export default function GalleryPhotoQueue({ files, onChange, busy }: { files: Fi
   }, [files]);
   return <section className="space-y-3 border border-dashed border-border rounded-md p-4">
     <label className="block text-sm font-semibold"><span className="flex items-center gap-2"><Upload className="w-4 h-4" />Photos to save</span>
+      <span className="block mt-2 text-xs font-normal text-muted-foreground">Keep original dimensions for the full-photo viewer. Gallery tiles use centred crops; uploaded originals are preserved.</span>
       <input aria-label="Photos to save" type="file" multiple accept="image/jpeg,image/png,image/webp" disabled={busy} className="block mt-3 max-w-full font-normal" onChange={event => {
         const added = Array.from(event.target.files ?? []);
         const valid = added.filter(file => ['image/jpeg', 'image/png', 'image/webp'].includes(file.type) && file.size <= 20 * 1024 * 1024);
