@@ -1,7 +1,8 @@
 # Roadmap
 
 ## Active
-- [ ] Match remaining photo frames to field-specific upload guidance and verify desktop/mobile rendering.
+- [x] Match remaining photo frames to field-specific upload guidance; 13 crop tests pass and public desktop/mobile frames verified.
+- [ ] Verify upload guidance and uploading while signed in as administrator — no matching administrator session available.
 - [x] Fill fixed photo-card frames without empty bands and show automatic card-shape pixel recommendations before upload; eight cropping tests and desktop/mobile public checks pass.
 - [x] Add vacancy application forms and admin review inbox; real submission and review-status persistence verified using a temporary test administrator; test data removed.
 - [ ] Email each application to the owner — blocked by no verified sending domain; needs a paid plan and an owned domain, then notification wiring.
