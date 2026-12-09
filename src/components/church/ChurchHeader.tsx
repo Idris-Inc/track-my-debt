@@ -63,12 +63,12 @@ export default function ChurchHeader({ overlay = false, floating = false }: Chur
           {links.map(item => {
             const children = navigationChildren(item, navItems, offices);
             const directory = item.data.href === '/departments';
-            return children.length || directory ? <div key={item.id} className="relative group">
+            return children.length || directory ? <div key={item.id} className="group">
               <div className="flex items-center gap-1 py-6"><SiteMenuLink item={item} className="opacity-85 hover:opacity-100 hover:text-accent transition-colors" /><ChevronDown className="w-4 h-4" /></div>
-              <div className="absolute right-0 top-full invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-opacity">
-                <div className={`${directory ? 'w-[620px] grid grid-cols-2' : 'w-[360px]'} max-w-[80vw] max-h-[65vh] overflow-y-auto bg-card text-card-foreground border border-border shadow-xl rounded-md p-5 gap-5`}>
+              <div className="absolute left-0 right-0 top-full px-6 invisible opacity-0 pointer-events-none group-hover:visible group-hover:opacity-100 group-hover:pointer-events-auto group-focus-within:visible group-focus-within:opacity-100 group-focus-within:pointer-events-auto transition-opacity motion-reduce:transition-none">
+                <div className="max-w-7xl mx-auto grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] items-start max-h-[65vh] overflow-y-auto bg-card text-card-foreground border border-border border-t-2 border-t-accent shadow-xl rounded-b-md p-8 gap-8">
                   {directory && <MinistryMenuGroups />}
-                  <SiteMenuLinks entries={children} items={navItems} offices={offices} />
+                  <SiteMenuLinks entries={children} items={navItems} offices={offices} expanded />
                 </div>
               </div>
             </div> : <SiteMenuLink key={item.id} item={item} className="opacity-85 hover:opacity-100 hover:text-accent transition-colors" />;
