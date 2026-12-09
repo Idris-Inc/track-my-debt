@@ -15,10 +15,9 @@ export const cropRatioOptions: { value: CropRatio; label: string }[] = [
 
 export function recommendedPhotoRatio(kind: string, key: string): CropRatio {
   if (/logo|bankDetailsImage|mobileDetailsImage|givingAccount_.*_image/i.test(key) || ['partner', 'footerlink', 'quicklink', 'photo', 'contacts'].includes(kind)) return 'none';
+  if (['leader', 'governance'].includes(kind)) return 'none';
   if (key === 'pastorImage' || kind === 'shortcut') return '1:1';
-  if (kind === 'leader') return '3:4';
   if (kind === 'promotion') return '16:10';
-  if (kind === 'governance') return '16:7';
   if (kind === 'about' && /^value\d+Image$/.test(key)) return '10:7';
   if (['slide', 'live', 'event', 'about', 'history', 'contacts', 'privacy', 'cookies', 'careers', 'page'].includes(kind) || kind === 'home' && !/DetailsImage|givingAccount/.test(key) || /worship|background/i.test(key)) return '16:9';
   return '10:7';
@@ -30,7 +29,6 @@ export function photoFrameRatios(kind: string, key: string): CropRatio[] {
   if (primary === 'none') return ['none'];
   if (kind === 'story') return ['10:7', '16:9', '8:5', '3:2', '1:1'];
   if (kind === 'event') return ['16:9', '8:5', '3:2'];
-  if (kind === 'governance') return ['16:7', '10:7'];
   if (kind === 'slide') return ['16:9', '4:3'];
   if (['department', 'ministry'].includes(kind)) return ['10:7', '16:9', '4:3'];
   return [primary];
@@ -38,6 +36,7 @@ export function photoFrameRatios(kind: string, key: string): CropRatio[] {
 
 export function photoUploadGuidance(kind: string, key: string, choice: CropRatio | 'auto'): string {
   const recommended = recommendedPhotoRatio(kind, key);
+  if (['leader', 'governance'].includes(kind)) return 'No fixed width or height required: the card follows the original photo proportions and displays the whole image without cropping. Previously cropped uploads must be replaced with the original photo.';
   if (recommended === 'none') return kind === 'photo' ? 'Keep the original dimensions for the full-photo viewer. Gallery tiles fill their frames with a centred crop; batch uploads preserve the original too.' : 'No fixed dimensions: the frame follows the original image. The original photo, logo or account details are kept whole.';
   const frames = photoFrameRatios(kind, key).map(ratio => photoSizeLabel(ratio)).join('; ');
   const responsive = kind === 'slide' || kind === 'prayer' || kind === 'home' && key !== 'worshipImage';

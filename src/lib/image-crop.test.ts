@@ -2,8 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { centerCrop, recommendedPhotoRatio, photoFrameRatios } from './image-crop';
 
 describe('upload recommendations', () => {
-  it('matches portrait leader frames', () => {
-    expect(recommendedPhotoRatio('leader', 'image')).toBe('3:4');
+  it('preserves both leader portraits without cropping', () => {
+    expect(recommendedPhotoRatio('leader', 'image')).toBe('none');
+    expect(recommendedPhotoRatio('leader', 'image2')).toBe('none');
   });
   it('matches wide directory frames', () => {
     expect(recommendedPhotoRatio('department', 'image')).toBe('10:7');
@@ -30,7 +31,7 @@ describe('frame-specific upload dimensions', () => {
     expect(photoFrameRatios('story', 'image')).toEqual(['10:7', '16:9', '8:5', '3:2', '1:1']);
   });
   it('includes office and directory frames', () => {
-    expect(photoFrameRatios('governance', 'image')).toEqual(['16:7', '10:7']);
+    expect(photoFrameRatios('governance', 'image')).toEqual(['none']);
     expect(photoFrameRatios('department', 'image')).toEqual(['10:7', '16:9', '4:3']);
   });
   it('preserves logos regardless of manual crop choice', () => {
