@@ -25,6 +25,7 @@ export type Database = {
           outcome: string | null
           type: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -60,6 +61,7 @@ export type Database = {
           created_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           user_id: string
@@ -72,15 +74,16 @@ export type Database = {
       }
       church_content: {
         Row: {
-          data: Json
+          data: NonNullable<Json>
           id: string
           kind: string
           position: number
           published: boolean
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           kind: string
           position?: number
@@ -88,7 +91,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           kind?: string
           position?: number
@@ -106,6 +109,7 @@ export type Database = {
           full_name: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           allowed_kinds?: string[]
@@ -145,6 +149,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           assigned_to?: string | null
@@ -198,6 +203,7 @@ export type Database = {
           notes: string
           phone: string
         }
+        ComputedFields: never
         Insert: {
           church?: string
           created_at?: string
@@ -240,6 +246,7 @@ export type Database = {
           phone: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           cv_link?: string
@@ -288,6 +295,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           channel?: string | null
@@ -338,6 +346,7 @@ export type Database = {
           signatory: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address?: string
           company?: string
@@ -367,6 +376,7 @@ export type Database = {
           referrer: string | null
           visitor_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           device?: string | null
@@ -396,6 +406,7 @@ export type Database = {
           method: string
           reference: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -438,6 +449,7 @@ export type Database = {
           name: string | null
           prayed_count: number
         }
+        ComputedFields: never
         Insert: {
           approved?: boolean
           created_at?: string
@@ -470,6 +482,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string
@@ -492,6 +505,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -529,12 +543,12 @@ export type Database = {
         }
         Returns: boolean
       }
-      is_church_admin: { Args: never; Returns: boolean }
-      is_church_editor: { Args: never; Returns: boolean }
+      is_church_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_church_editor: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_staff: { Args: { _user_id: string }; Returns: boolean }
       pray_for: { Args: { _id: string }; Returns: number }
       prayer_wall: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           created_at: string
           display_name: string
