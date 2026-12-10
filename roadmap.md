@@ -1,7 +1,8 @@
 # Roadmap
 
 ## Active
-- [ ] Diagnose Vercel Admin Dashboard access — awaiting the Vercel site address and visible error.
+- [x] Diagnose Vercel Admin Dashboard access — homepage returns 200 but /admin returns Vercel 404; added the missing SPA rewrite.
+- [ ] Verify /admin on www.ecfadventist.or.tz after Vercel redeployment — requires the updated code to be deployed on Vercel.
 - [x] Match remaining photo frames to field-specific upload guidance; 13 crop tests pass and public desktop/mobile frames verified.
 - [ ] Verify upload guidance and uploading while signed in as administrator — no matching administrator session available.
 - [x] Fill fixed photo-card frames without empty bands and show automatic card-shape pixel recommendations before upload; eight cropping tests and desktop/mobile public checks pass.
