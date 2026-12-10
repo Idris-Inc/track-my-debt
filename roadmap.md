@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Active
+- [ ] Diagnose Vercel Admin Dashboard access — awaiting the Vercel site address and visible error.
 - [x] Match remaining photo frames to field-specific upload guidance; 13 crop tests pass and public desktop/mobile frames verified.
 - [ ] Verify upload guidance and uploading while signed in as administrator — no matching administrator session available.
 - [x] Fill fixed photo-card frames without empty bands and show automatic card-shape pixel recommendations before upload; eight cropping tests and desktop/mobile public checks pass.
