@@ -36,7 +36,8 @@ export function photoFrameRatios(kind: string, key: string): CropRatio[] {
 
 export function photoUploadGuidance(kind: string, key: string, choice: CropRatio | 'auto'): string {
   const recommended = recommendedPhotoRatio(kind, key);
-  if (['leader', 'governance'].includes(kind)) return 'No fixed width or height required: the card follows the original photo proportions and displays the whole image without cropping. Previously cropped uploads must be replaced with the original photo.';
+  if (kind === 'governance') return 'Use a wide landscape photo, ideally 1600 × 700 px, for the office hero. Originals are preserved; the responsive banner crops to fill its frame, favouring the upper part of the photo. Keep faces away from the edges.';
+  if (kind === 'leader') return 'No fixed width or height required: the card follows the original photo proportions and displays the whole image without cropping. Previously cropped uploads must be replaced with the original photo.';
   if (recommended === 'none') return kind === 'photo' ? 'Keep the original dimensions for the full-photo viewer. Gallery tiles fill their frames with a centred crop; batch uploads preserve the original too.' : 'No fixed dimensions: the frame follows the original image. The original photo, logo or account details are kept whole.';
   const frames = photoFrameRatios(kind, key).map(ratio => photoSizeLabel(ratio)).join('; ');
   const responsive = kind === 'slide' || kind === 'prayer' || kind === 'home' && key !== 'worshipImage';
