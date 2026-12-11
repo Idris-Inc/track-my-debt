@@ -131,7 +131,7 @@
 .ectf .font-display { font-family: 'Noto Sans', system-ui, sans-serif; letter-spacing: 0; }
 .church-identity-layout { padding-right: var(--identity-rail-width); }
 .adventist-identity-rail { position: fixed; inset: 0 0 0 auto; width: var(--identity-rail-width); z-index: 40; background: hsl(var(--adventist-identity)); opacity: var(--identity-opacity, 1); transition: opacity 1.2s ease-out; pointer-events: none; }
-.adventist-identity-logo { display: block; width: 76%; height: auto; margin: 20px auto 0; filter: brightness(0) invert(1); }
+.adventist-identity-logo { display: block; width: 76%; height: auto; margin: 20px auto 0; color: hsl(var(--adventist-identity-logo)); }
 .church-identity-layout .site-promotion { right: calc(var(--identity-rail-width) + 1rem); max-width: calc(100vw - var(--identity-rail-width) - 2rem); }
 @media (min-width: 768px) { :root { --identity-rail-width: 56px; } .adventist-identity-logo { width: 70%; margin-top: 24px; } }
 @media (min-width: 1280px) { :root { --identity-rail-width: 72px; } .adventist-identity-logo { width: 70%; margin-top: 20px; } }

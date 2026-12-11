@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
-import adventistLogo from '@/assets/sda-official.svg.asset.json';
+import AdventistSymbol from './AdventistSymbol';
 
 const privatePaths = ['/admin', '/app', '/debtors', '/letters', '/payments', '/reports', '/settings', '/reset-password'];
 
@@ -34,6 +34,6 @@ export default function AdventistIdentityRail() {
 
   if (!visible) return null;
   return <aside ref={rail} className="adventist-identity-rail" aria-label="Seventh-day Adventist Church">
-    <img src={adventistLogo.url} alt="" onError={event => { event.currentTarget.hidden = true; }} className="adventist-identity-logo" />
+    <AdventistSymbol />
   </aside>;
 }
